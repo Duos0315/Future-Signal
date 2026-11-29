@@ -1,30 +1,30 @@
 {
-  "date": "2026-11-28",
-  "id": "FS-20261128",
-  "domain": "GEOMETRY + ARCHITECTURE",
-  "family": "network",
+  "date": "2026-11-29",
+  "id": "FS-20261129",
+  "domain": "OCEANS + SENSORS",
+  "family": "swarm",
   "world": {
     "version": 1,
-    "cycle": "2026-11-28",
-    "biome": "OCEANIC NETWORKS",
-    "anomaly": "Distributed route discovery",
+    "cycle": "2026-11-29",
+    "biome": "MACHINE ECOLOGIES",
+    "anomaly": "Feedback loop amplification",
     "modifier": {
       "parameter": "pressure",
-      "delta": -5,
-      "label": "Distributed route discovery",
-      "description": "A new connection lowers the default pressure setting."
+      "delta": 10,
+      "label": "Feedback loop amplification",
+      "description": "Amplified feedback raises the default pressure setting."
     }
   },
-  "title": "Find the tipping point in minimal surfaces",
-  "hook": "Many systems change gradually until one threshold causes a disproportionate shift. This prompt asks where that threshold might be.",
-  "experiment": "Represent structural modules as nodes and load-transfer connections as links. Remove modules at random and compare the largest connected subsystem as a topology proxy.",
+  "title": "Can low-power sensors work with less control?",
+  "hook": "What changes when coordination is distributed instead of directed from one central point? Separate measurable behavior from the metaphor.",
+  "experiment": "Represent mobile sensors as agents exploring a synthetic ocean-observation grid. Vary agent count, local exploration bias and blocked regions; measure reachable area covered.",
   "variables": [
-    "module count",
-    "connection radius",
-    "module failure rate"
+    "sensor count",
+    "local exploration bias",
+    "unobserved-region density"
   ],
-  "question": "How does connection layout affect continuity in a modular structure?",
-  "caveat": "Connectivity proxy only; it does not calculate stress, deformation, buckling or structural safety.",
+  "question": "How can distributed sensors improve coverage when direct measurements are sparse?",
+  "caveat": "Synthetic coverage analogy only; it does not simulate ocean currents or reconstruct real measurements.",
   "lenses": [
     {
       "role": "Systems mapper",
