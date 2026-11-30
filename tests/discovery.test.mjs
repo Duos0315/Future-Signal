@@ -4,7 +4,7 @@ import {readFile} from "node:fs/promises";
 import {toCsv} from "../scripts/lib/csv.mjs";
 import {SPECIALIST_ROLES,runSpecialistCouncil} from "../scripts/lib/agent-council.mjs";
 import {validateResearchRecord} from "../scripts/lib/research-status.mjs";
-import {TECHNOLOGY_FIELDS,validateTechnologyCatalog} from "../scripts/lib/technology-catalog.mjs";
+import {TECHNOLOGY_FIELDS,TECHNOLOGY_GRAPH_POSITIONS,validateTechnologyCatalog,validateTechnologyGraphPositions} from "../scripts/lib/technology-catalog.mjs";
 import {createAgentTask,validateAgentTask,validateAgentResult,TASK_SCHEMA,RESULT_SCHEMA} from "../scripts/lib/agent-exchange.mjs";
 import {DISCOVERY_FEEDS,parseDiscoveryFeed,decodeXml,fetchDiscoveryFeeds,mergeDiscoveryItems} from "../scripts/lib/discovery-feeds.mjs";
 import {parseResearchSources,validateResearchBackup,mergeResearchRecords} from "../scripts/lib/research-notebook.mjs";
@@ -72,6 +72,8 @@ test("technology atlas controls are present and linked to the browser module",as
  for(const id of ["technology-search","technology-count","technology-fields","technology-detail","technology-network","export-agent-task","import-agent-result","agent-exchange-status","agent-result-preview","discovery-status","discovery-feed-list"])assert.ok(ids.has(id),"missing "+id);
  assert.ok(html.includes('src="technology-universe.js"'));
  assert.ok(module.includes("renderNetwork"));
+ assert.ok(module.includes("TECHNOLOGY_GRAPH_POSITIONS"));
+ assert.ok(module.includes("if(!position)continue"));
  assert.ok(module.includes("validateAgentResult"));
 });
 
@@ -301,4 +303,13 @@ test("mission arcade rewards reflect design, testing and critical evidence miles
  const ids=result.unlocked.map(x=>x.id);
  for(const id of ["blueprint-maker","modular-architect","system-integrator","stress-tester","iterative-researcher","evidence-curator","critical-skeptic","archive-keeper","cycle-complete","world-backup"])assert.ok(ids.includes(id),id);
  assert.ok(result.xpAwarded>200);
+});
+
+
+test("technology graph has one safe coordinate for every catalog field",()=>{
+ assert.equal(validateTechnologyGraphPositions(),true);
+ assert.deepEqual(Object.keys(TECHNOLOGY_GRAPH_POSITIONS).sort(),TECHNOLOGY_FIELDS.map(field=>field.id).sort());
+ assert.equal(validateTechnologyGraphPositions(TECHNOLOGY_FIELDS,{...TECHNOLOGY_GRAPH_POSITIONS,biotech:undefined}),false);
+ assert.equal(validateTechnologyGraphPositions(TECHNOLOGY_FIELDS,{...TECHNOLOGY_GRAPH_POSITIONS,unknown:[100,100]}),false);
+ assert.equal(validateTechnologyGraphPositions(TECHNOLOGY_FIELDS,{...TECHNOLOGY_GRAPH_POSITIONS,biotech:[900,900]}),false);
 });
