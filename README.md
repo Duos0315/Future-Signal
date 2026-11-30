@@ -90,7 +90,7 @@ npm run fetch:discoveries
 - `scripts/lib/technology-catalog.mjs` — technology field catalogue and conceptual graph
 - `scripts/lib/agent-council.mjs` — sequential specialist handoff orchestration
 - `scripts/lib/agent-exchange.mjs` — task/result validation contracts
-- `scripts/lib/research-status.mjs`, `scripts/lib/series-analysis.mjs` and `schemas/research-record.v1.schema.json` — research provenance, annual trend analysis and knowledge/data/evidence states
+- `scripts/lib/research-status.mjs`, `scripts/lib/research-notebook.mjs`, `scripts/lib/series-analysis.mjs` and `schemas/research-record.v1.schema.json` — research provenance, validated multi-source notebook backups, annual trend analysis and knowledge/data/evidence states
 - `scripts/lib/discovery-feeds.mjs`, `scripts/fetch-discoveries.mjs` — public RSS/Atom ingestion
 - `scripts/lib/csv.mjs` — CSV-safe export serialization
 - `scripts/lib/worldbank.mjs` — World Bank Indicators API v2 adapter
