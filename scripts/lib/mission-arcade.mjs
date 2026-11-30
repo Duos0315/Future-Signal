@@ -7,7 +7,7 @@ const definitions=[
  {id:"iterative-researcher",name:"Iterative Researcher",description:"Repeat a blueprint test to compare design iterations.",requirement:"Complete three blueprint tests on one blueprint",reward:35,done:s=>s.blueprints.some(b=>b.tests>=3)},
  {id:"evidence-curator",name:"Evidence Curator",description:"Attach a human-supplied source to a signal.",requirement:"Attach one source reference",reward:20,done:s=>s.evidence.length>=1},
  {id:"critical-skeptic",name:"Critical Skeptic",description:"Attach a source that challenges a hypothesis.",requirement:"Attach a challenging source",reward:30,done:s=>s.evidence.some(item=>item.relation==="challenges")},
- {id:"archive-keeper",name:"Archive Keeper",description:"Build a persistent local history of research actions.",requirement:"Record ten activity entries",reward:25,done:s=>s.events.length>=10},
+ {id:"archive-keeper",name:"Archive Keeper",description:"Build a persistent local history of research actions.",requirement:"Record ten activity entries",reward:25,done:s=>s.events.filter(event=>!String(event?.text||"").startsWith("Achievement unlocked:")).length>=10},
  {id:"cycle-complete",name:"Cycle Complete",description:"Complete all three daily directives in one world cycle.",requirement:"Clear all three daily missions",reward:40,done:s=>["scan","prototype","discover"].every(id=>s.missions.includes(id))},
  {id:"world-backup",name:"World Keeper",description:"Export a backup of your local universe.",requirement:"Export your world record",reward:15,done:s=>s.exportCount>=1}
 ];
