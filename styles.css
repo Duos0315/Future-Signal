@@ -262,3 +262,18 @@ input[type=range]{accent-color:#c7ff57}
 .graph-details ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 24px;margin:0;padding-left:18px}
 .graph-details li{font:9px/1.6 var(--mono);color:#9eacba;overflow-wrap:anywhere}
 @media(max-width:760px){.graph-details ul{grid-template-columns:1fr}}
+
+
+.agent-card details{margin-top:10px;border-top:1px solid #ffffff18;padding-top:8px}
+.agent-card summary{cursor:pointer;color:#a995ff;font:9px var(--mono);letter-spacing:.06em;line-height:1.6}
+.agent-card details ul{padding-left:17px;margin:9px 0 0;display:grid;gap:6px}
+.agent-card details li{font-size:10px;line-height:1.55;color:#b8c1cd}
+.council-quality{margin-top:14px;padding:13px;border:1px solid var(--line);background:#ffffff03}
+.council-quality-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.council-quality-head b,.council-quality-head strong{font:9px var(--mono);letter-spacing:.08em;color:var(--cyan)}
+.council-quality ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 14px;padding:0;margin:12px 0;list-style:none}
+.council-quality li{font-size:10px;line-height:1.5}
+.council-quality li.passed{color:#8fe0bd}
+.council-quality li.needs-input{color:#e6bd7a}
+.council-quality p{font-size:9px;line-height:1.6;color:var(--muted);margin:8px 0 0}
+@media(max-width:760px){.council-quality ul{grid-template-columns:1fr}}
