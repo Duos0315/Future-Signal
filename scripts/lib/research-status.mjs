@@ -8,7 +8,7 @@ export function validateResearchRecord(record){
  const p=record.provenance;
  if(record.dataStatus==="OBSERVED")return record.sources.length>0&&p.isRealObservation===true&&p.isSynthetic===false;
  if(record.dataStatus==="DERIVED")return p.isRealObservation===false&&p.isSynthetic===false&&p.inputRecordIds.length>0&&text(p.method,1000);
- if(record.dataStatus==="IMPUTED")return p.isRealObservation===false&&p.inputRecordIds.length>0&&text(p.method,1000)&&p.assumptions.length>0;
+ if(record.dataStatus==="IMPUTED")return p.isRealObservation===false&&p.isSynthetic===false&&p.inputRecordIds.length>0&&text(p.method,1000)&&p.assumptions.length>0;
  if(record.dataStatus==="SYNTHETIC")return p.isRealObservation===false&&p.isSynthetic===true&&text(p.method,1000)&&text(p.modelVersion,120)&&text(p.seed,200)&&Number.isFinite(Date.parse(p.generatedAt||""));
  if(record.dataStatus==="HYPOTHETICAL")return p.isRealObservation===false&&p.isSynthetic===false&&p.assumptions.length>0;
  return record.dataStatus==="UNKNOWN"&&p.isRealObservation===false&&p.isSynthetic===false&&text(p.unknownReason,1000);
