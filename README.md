@@ -100,7 +100,7 @@ npm run fetch:discoveries
 - `data/discoveries.json` — source-linked, unreviewed discovery leads
 - `schemas/` — versioned external agent task/result JSON schemas
 - `tests/` — zero-dependency Node.js regression tests
-- `scripts/browser-smoke.mjs` — Chromium/Firefox/WebKit end-to-end smoke suite plus a Chromium axe-core WCAG A/AA critical-violation gate (run in pull-request CI)
+- `scripts/browser-smoke.mjs` — Chromium/Firefox/WebKit end-to-end smoke suite including mocked World Bank CSV/JSON exports, plus a Chromium axe-core WCAG A/AA gate blocking critical/serious violations (run in pull-request CI)
 - `scripts/lib/discovery-network.mjs` — typed graph builder for explicit field, archive, research-record and source relationships
 - `docs/TECHNOLOGY_UNIVERSE.md` — technology atlas and graph semantics
 - `docs/DISCOVERY_FEEDS.md` — source ingestion and review policy
