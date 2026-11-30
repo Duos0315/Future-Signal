@@ -129,18 +129,33 @@ Start with bounded, public-data case studies:
 
 Expand to regional and global comparisons only after source coverage and methodology are documented. Do not infer city-level conditions from national averages.
 
+## Technology and discovery completion track
+
+**Implementation branch:** feat/digital-universe-completion. The following capabilities have been added in this branch; they remain release-pending until the pull-request checks and review pass.
+
+- Searchable curated Technology Atlas covering AI, robotics, quantum technologies, IoT, electronics, nanotechnology, energy/climate, space and biotechnology.
+- Interactive conceptual graph with explicit, explained cross-field links.
+- Frontier questions with a visible warning that prompts do not establish originality or absence of prior research.
+- Scheduled RSS/Atom ingestion for selected arXiv, NASA and NIST public feeds. Entries are source-linked leads and remain unreviewed.
+- Versioned external agent task/result JSON schemas, task export and untrusted result import validation.
+- Shared CSV serialization that quotes commas, quotes and embedded newlines while keeping CSV and JSON exports separate.
+- Pull-request CI and safer workflow branch boundaries.
+
+These are bounded static-site capabilities, not autonomous scientific discovery. They do not provide full-text literature review, semantic novelty detection, external agent execution, a persistent backend or independent verification.
+
 ## Current verified baseline
 
-The repository currently contains:
+The existing main branch contains:
 - Static HTML/CSS/JavaScript frontend.
-- Deterministic daily hypothesis prompt generator.
+- Deterministic daily hypothesis-prompt generator and rolling archive.
 - Three synthetic experiment families: network, swarm and bounded-resource/energy.
-- Paired deterministic baseline/intervention comparisons.
-- Browser-local universe progress and evidence entries.
+- Paired deterministic baseline/intervention comparisons and sensitivity analysis.
+- Browser-local universe progress, missions, blueprints and evidence entries.
+- World Bank Indicators API v2 data explorer with CSV/JSON exports.
 - GitHub Actions generation and regression workflow.
 - GitHub Issue Forms for proposals and bug reports.
 
-The current platform does **not** provide a permanent backend, shared identity, multiplayer state, autonomous literature review, validated real-world forecasts or independently verified discoveries.
+The current main branch does **not** provide a permanent backend, shared identity, multiplayer state, autonomous literature review, validated real-world forecasts or independently verified discoveries. The new Technology Atlas, feed collector and agent interchange are being proposed separately on the implementation branch and must not be described as released until merged and deployed.
 
 ## Change control
 
