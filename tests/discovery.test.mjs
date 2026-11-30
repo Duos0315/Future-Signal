@@ -157,3 +157,11 @@ test("discovery parser supports RDF-style arXiv item URLs and upgrades trusted H
  assert.equal(items[0].url,"https://arxiv.org/abs/2601.01011");
  assert.equal(items[0].title,"ArXiv RDF example");
 });
+
+test("Atom feed parser falls back to a trusted canonical entry ID when link is omitted",()=>{
+ const source=DISCOVERY_FEEDS.find(x=>x.id==="arxiv-quantum");
+ const xml='<feed><entry><id>http://arxiv.org/abs/2601.01012</id><title>Quantum entry ID fallback</title><published>2026-11-30T04:00:00Z</published><summary>Example.</summary></entry></feed>';
+ const items=parseDiscoveryFeed(xml,source);
+ assert.equal(items.length,1);
+ assert.equal(items[0].url,"https://arxiv.org/abs/2601.01012");
+});
