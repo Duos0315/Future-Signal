@@ -19,10 +19,11 @@ export function parseDiscoveryFeed(xml,source,{limit=30}={}){
  if(!source||!source.id||!Array.isArray(source.hosts)||!source.hosts.length)throw new TypeError("A source definition is required");
  if(!Number.isInteger(limit)||limit<1||limit>100)throw new RangeError("Feed item limit must be from 1 to 100");
  if(!/<(?:rss|feed|rdf:RDF)\b/i.test(xml))throw new Error("Feed response is not RSS/Atom XML");
- const blocks=[...xml.matchAll(/<(item|entry)\b[^>]*>([\s\S]*?)<\/\1>/gi)].map(m=>m[2]);
+ const blocks=[...xml.matchAll(/<(item|entry)\b([^>]*)>([\s\S]*?)<\/\1>/gi)].map(m=>({attributes:m[2],content:m[3]}));
  const items=[];
- for(const block of blocks){
-  const title=tagValue(block,"title"),rawLink=linkValue(block),published=tagValue(block,"pubDate")||tagValue(block,"published")||tagValue(block,"updated")||tagValue(block,"dc:date"),summary=tagValue(block,"description")||tagValue(block,"summary")||tagValue(block,"content");
+ for(const entry of blocks){
+  const block=entry.content;
+  const title=tagValue(block,"title"),rawLink=linkValue(block,entry.attributes),published=tagValue(block,"pubDate")||tagValue(block,"published")||tagValue(block,"updated")||tagValue(block,"dc:date"),summary=tagValue(block,"description")||tagValue(block,"summary")||tagValue(block,"content");
   let url;try{url=new URL(rawLink);}catch{continue;}
   if(url.protocol==="http:"&&source.hosts.includes(url.hostname))url.protocol="https:";
   if(url.protocol!=="https:"||!source.hosts.includes(url.hostname)||!title)continue;
