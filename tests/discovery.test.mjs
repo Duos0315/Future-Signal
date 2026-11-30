@@ -357,3 +357,9 @@ test("unified discovery graph is connected to the app and local notebook lifecyc
  assert.ok(notebook.includes("FUTURE_SIGNAL_RESEARCH_RECORDS=records.slice()"));
  assert.ok(notebook.includes('new Event("future-signal:research-updated")'));
 });
+
+
+test("daily verification workflow is triggered by every top-level browser module",async()=>{
+ const workflow=await readFile(".github/workflows/daily-signal.yml","utf8");
+ for(const path of ["app.js","universe.js","data-explorer.js","technology-universe.js","research-notebook.js","styles.css","index.html"])assert.ok(workflow.includes('"'+path+'"'),"missing workflow path filter for "+path);
+});
