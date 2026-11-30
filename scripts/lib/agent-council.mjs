@@ -4,7 +4,7 @@ const list = value => Array.isArray(value) ? value.map(x => clean(x, "")).filter
 export const SPECIALIST_ROLES = [
   {
     id: "scout", name: "NOVA / SCOUT", title: "HORIZON SCANNER",
-    prompt: signal => "RESEARCH INTAKE: " + clean(signal.domain, "unknown domain") + ". Frontier question: " + clean(signal.question, signal.title) + ". Unknowns to map: " + list(signal.variables).join(", ") + ". Separate established context from unanswered questions; list what primary evidence is still needed.",
+    prompt: signal => "RESEARCH INTAKE: " + clean(signal.domain, "unknown domain") + ". Frontier question: " + clean(signal.question, clean(signal.title, "Define a research question")) + ". Unknowns to map: " + list(signal.variables).join(", ") + ". Separate established context from unanswered questions; list what primary evidence is still needed.",
     fallback: "Map the unknown boundary."
   },
   {
@@ -19,7 +19,7 @@ export const SPECIALIST_ROLES = [
   },
   {
     id: "builder", name: "FORGE / BUILDER", title: "PROTOTYPE DESIGNER",
-    prompt: (signal, prior) => "EXPERIMENT DESIGN: " + clean(signal.experiment, signal.title) + ". Inputs to measure: " + list(signal.variables).join(", ") + ". Council handoffs: " + prior.map(x => x.name + ": " + x.text).join(" | ") + ". Propose a bounded test with a baseline, one changed factor, outcome metric, required evidence and explicit model limitations.",
+    prompt: (signal, prior) => "EXPERIMENT DESIGN: " + clean(signal.experiment, clean(signal.title, "Define an experiment")) + ". Inputs to measure: " + list(signal.variables).join(", ") + ". Council handoffs: " + prior.map(x => x.name + ": " + x.text).join(" | ") + ". Propose a bounded test with a baseline, one changed factor, outcome metric, required evidence and explicit model limitations.",
     fallback: "Turn one variable into a controlled test."
   }
 ];
@@ -85,7 +85,7 @@ export function runSpecialistCouncil(signal, roles = SPECIALIST_ROLES) {
   }
   const outputs = [], seen = new Set();
   for (const role of roles) {
-    if (!role || !/^[a-z0-9-]+$/.test(role.id || "") || seen.has(role.id) || !role.name || !role.title || typeof role.prompt !== "function") {
+    if (!role || typeof role.id !== "string" || !/^[a-z0-9-]{1,40}$/.test(role.id) || seen.has(role.id) || typeof role.name !== "string" || role.name.length > 120 || typeof role.title !== "string" || role.title.length > 120 || typeof role.prompt !== "function") {
       throw new TypeError("Every specialist needs a unique id, name, title and prompt function");
     }
     seen.add(role.id);
