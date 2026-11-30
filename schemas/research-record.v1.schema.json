@@ -1,0 +1,358 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://future-signal.github.io/schemas/research-record.v1.json",
+  "title": "FUTURE//SIGNAL provenance-aware research record",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "recordId",
+    "fieldId",
+    "createdAt",
+    "knowledgeState",
+    "dataStatus",
+    "evidenceStatus",
+    "statement",
+    "sources",
+    "provenance",
+    "limitations"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "recordId": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 120
+    },
+    "fieldId": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "knowledgeState": {
+      "enum": [
+        "ESTABLISHED",
+        "KNOWN_UNKNOWN",
+        "UNMAPPED",
+        "POTENTIAL_UNEXPLORED",
+        "ANOMALY"
+      ]
+    },
+    "dataStatus": {
+      "enum": [
+        "OBSERVED",
+        "DERIVED",
+        "IMPUTED",
+        "SYNTHETIC",
+        "HYPOTHETICAL",
+        "UNKNOWN"
+      ]
+    },
+    "evidenceStatus": {
+      "enum": [
+        "UNREVIEWED",
+        "SOURCE_CHECKED",
+        "METHOD_REVIEWED",
+        "INDEPENDENTLY_REPLICATED"
+      ]
+    },
+    "statement": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 10000
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "title",
+          "url"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          },
+          "sourceType": {
+            "type": "string",
+            "maxLength": 100
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "inputRecordIds",
+        "assumptions",
+        "isRealObservation",
+        "isSynthetic"
+      ],
+      "properties": {
+        "method": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "inputRecordIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 120
+          }
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 2000
+          }
+        },
+        "isRealObservation": {
+          "type": "boolean"
+        },
+        "isSynthetic": {
+          "type": "boolean"
+        },
+        "unknownReason": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "modelVersion": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "seed": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "generatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2000
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "dataStatus": {
+            "const": "OBSERVED"
+          }
+        },
+        "required": [
+          "dataStatus"
+        ]
+      },
+      "then": {
+        "properties": {
+          "sources": {
+            "minItems": 1
+          },
+          "provenance": {
+            "properties": {
+              "isRealObservation": {
+                "const": true
+              },
+              "isSynthetic": {
+                "const": false
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "dataStatus": {
+            "const": "DERIVED"
+          }
+        },
+        "required": [
+          "dataStatus"
+        ]
+      },
+      "then": {
+        "properties": {
+          "provenance": {
+            "properties": {
+              "isRealObservation": {
+                "const": false
+              },
+              "isSynthetic": {
+                "const": false
+              },
+              "method": {
+                "type": "string",
+                "minLength": 1
+              },
+              "inputRecordIds": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "dataStatus": {
+            "const": "IMPUTED"
+          }
+        },
+        "required": [
+          "dataStatus"
+        ]
+      },
+      "then": {
+        "properties": {
+          "provenance": {
+            "properties": {
+              "isRealObservation": {
+                "const": false
+              },
+              "isSynthetic": {
+                "const": false
+              },
+              "method": {
+                "type": "string",
+                "minLength": 1
+              },
+              "inputRecordIds": {
+                "minItems": 1
+              },
+              "assumptions": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "dataStatus": {
+            "const": "SYNTHETIC"
+          }
+        },
+        "required": [
+          "dataStatus"
+        ]
+      },
+      "then": {
+        "properties": {
+          "provenance": {
+            "properties": {
+              "isRealObservation": {
+                "const": false
+              },
+              "isSynthetic": {
+                "const": true
+              },
+              "method": {
+                "type": "string",
+                "minLength": 1
+              },
+              "modelVersion": {
+                "type": "string",
+                "minLength": 1
+              },
+              "seed": {
+                "type": "string",
+                "minLength": 1
+              },
+              "generatedAt": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "dataStatus": {
+            "const": "HYPOTHETICAL"
+          }
+        },
+        "required": [
+          "dataStatus"
+        ]
+      },
+      "then": {
+        "properties": {
+          "provenance": {
+            "properties": {
+              "isRealObservation": {
+                "const": false
+              },
+              "isSynthetic": {
+                "const": false
+              },
+              "assumptions": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "dataStatus": {
+            "const": "UNKNOWN"
+          }
+        },
+        "required": [
+          "dataStatus"
+        ]
+      },
+      "then": {
+        "properties": {
+          "provenance": {
+            "properties": {
+              "isRealObservation": {
+                "const": false
+              },
+              "isSynthetic": {
+                "const": false
+              },
+              "unknownReason": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}
