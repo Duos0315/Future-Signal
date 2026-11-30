@@ -82,6 +82,7 @@ test("discovery collector keeps successful feeds when another source is unavaila
  assert.equal(snapshot.retrievedAt,"2026-11-30T06:17:00.000Z");
  assert.equal(snapshot.items.length,1);
  assert.equal(snapshot.sources.filter(x=>x.status==="ok").length,1);
+ assert.equal(snapshot.sources.find(x=>x.sourceId==="arxiv-ai").itemCount,1);
  assert.equal(snapshot.sources.filter(x=>x.status==="unavailable").length,1);
 });
 test("discovery collector fails closed when every configured feed is unavailable",async()=>{
@@ -146,4 +147,13 @@ test("derived and imputed research records require lineage and method",()=>{
  assert.equal(validateResearchRecord(record),true);
  assert.equal(validateResearchRecord({...record,dataStatus:"IMPUTED"}),false);
  assert.equal(validateResearchRecord({...record,dataStatus:"IMPUTED",provenance:{...record.provenance,assumptions:["Missing at random assumption"]}}),true);
+});
+
+test("discovery parser supports RDF-style arXiv item URLs and upgrades trusted HTTP links",()=>{
+ const source=DISCOVERY_FEEDS.find(x=>x.id==="arxiv-ai");
+ const xml='<rdf:RDF><item rdf:about="http://arxiv.org/abs/2601.01011"><title>ArXiv RDF example</title><dc:date>2026-11-30T04:00:00Z</dc:date><description>Research abstract.</description></item></rdf:RDF>';
+ const items=parseDiscoveryFeed(xml,source);
+ assert.equal(items.length,1);
+ assert.equal(items[0].url,"https://arxiv.org/abs/2601.01011");
+ assert.equal(items[0].title,"ArXiv RDF example");
 });
