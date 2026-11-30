@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://future-signal.github.io/schemas/agent-result.v1.json",
+  "title": "FUTURE//SIGNAL external agent result",
+  "type": "object",
+  "required": [
+    "schema",
+    "schemaVersion",
+    "resultId",
+    "taskId",
+    "generatedAt",
+    "agent",
+    "status",
+    "summary",
+    "findings",
+    "limitations",
+    "permissions"
+  ],
+  "properties": {
+    "schema": {
+      "const": "https://future-signal.github.io/schemas/agent-result.v1.json"
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "resultId": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 120
+    },
+    "taskId": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 120
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "agent": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "status": {
+      "enum": [
+        "completed",
+        "partial",
+        "blocked"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 12000
+    },
+    "findings": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "required": [
+          "claim",
+          "claimType",
+          "sourceUrls"
+        ],
+        "properties": {
+          "claim": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "claimType": {
+            "enum": [
+              "observed",
+              "derived",
+              "inference",
+              "hypothesis",
+              "synthetic",
+              "unknown"
+            ]
+          },
+          "sourceUrls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 2000
+      }
+    },
+    "permissions": {
+      "type": "object",
+      "required": [
+        "externalActionsTaken"
+      ],
+      "properties": {
+        "externalActionsTaken": {
+          "const": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
