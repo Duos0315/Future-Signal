@@ -247,7 +247,7 @@ test("research notebook is wired to provenance validation and local-only persist
  assert.ok(contracts.includes("parseResearchSources"));
  assert.ok(contracts.includes("must use a safe HTTPS URL"));
  assert.ok(module.includes("import-research-records"));
- assert.ok(module.includes("incoming.every(validateResearchRecord)"));
+ assert.ok(contracts.includes("records.every(validateResearchRecord)"));
  assert.ok(html.includes('id="import-research-records"'));
 });
 
