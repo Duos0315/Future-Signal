@@ -69,7 +69,7 @@ try {
   assert.match(worldCsv.suggestedFilename(), /world-bank-PAK-SP\.POP\.TOTL\.csv$/i, "World Bank data CSV must use its own CSV filename");
   const worldCsvText = await readFile(await worldCsv.path(), "utf8");
   assert.match(worldCsvText, /year,value,unit,observation_status,footnote/);
-  assert.match(worldCsvText, /2021,,people/);
+  assert.match(worldCsvText, /"2021","","people"/, "missing observations must remain explicit empty CSV cells");
   const worldJsonPromise = page.waitForEvent("download");
   await page.locator("#export-data-json").click();
   const worldJson = await worldJsonPromise;
