@@ -32,7 +32,7 @@ function renderKnowledgeGraph(){
  distribute(groups.domain,350,38,235);
  distribute(groups.signal,610,38,235);
  distribute(groups.research,350,285,h-35);
- distribute(groups.source,785,285,h-35);
+ distribute(groups.source,735,285,h-35);
  const edgeColors={CONCEPTUAL_FIELD_LINK:"#a995ff66",CLASSIFIED_AS:"#61e6d288",RECORDED_IN_FIELD:"#f2b66d99",CITES_USER_SOURCE:"#8ab8e899"};
  ctx.lineWidth=1.25;
  for(const edge of graph.edges){
