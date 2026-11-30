@@ -36,7 +36,7 @@ test("agent result contract accepts labelled findings and rejects malformed or m
  assert.equal(validateAgentResult({...result,findings:[{claim:"unlabelled",claimType:"fact",sourceUrls:[]}]}),false);
 });
 test("discovery feed parser accepts only HTTPS URLs from the configured source host",()=>{
- const source=DISCOVERY_FEEDS.find(x=>x.id==="arxiv-ai");
+ const source=DISCOVERY_FEEDS.find(x=>x.id==="arxiv-frontier");
  const xml='<?xml version="1.0"?><rss><channel><item><title>Example &amp; discovery</title><link>https://arxiv.org/abs/2601.01234</link><pubDate>Mon, 30 Nov 2026 04:00:00 GMT</pubDate><description><![CDATA[A <b>careful</b> summary.]]></description></item><item><title>Bad host</title><link>https://evil.example/paper</link></item><item><title>Unsafe scheme</title><link>javascript:alert(1)</link></item></channel></rss>';
  const items=parseDiscoveryFeed(xml,source);
  assert.equal(items.length,1);
@@ -46,7 +46,7 @@ test("discovery feed parser accepts only HTTPS URLs from the configured source h
  assert.equal(items[0].dataStatus,"EXTERNAL_SOURCE_METADATA");
 });
 test("feed parser supports Atom links and XML entity decoding",()=>{
- const source=DISCOVERY_FEEDS.find(x=>x.id==="arxiv-quantum");
+ const source=DISCOVERY_FEEDS.find(x=>x.id==="arxiv-frontier");
  const xml='<feed><entry><title>Quantum &lt;systems&gt;</title><link href="https://arxiv.org/abs/2601.01235" rel="alternate"/><updated>2026-11-29T10:00:00Z</updated><summary>Line one &amp; line two</summary></entry></feed>';
  const items=parseDiscoveryFeed(xml,source);
  assert.equal(items.length,1);
@@ -82,7 +82,7 @@ test("discovery collector keeps successful feeds when another source is unavaila
  assert.equal(snapshot.retrievedAt,"2026-11-30T06:17:00.000Z");
  assert.equal(snapshot.items.length,1);
  assert.equal(snapshot.sources.filter(x=>x.status==="ok").length,1);
- assert.equal(snapshot.sources.find(x=>x.sourceId==="arxiv-ai").itemCount,1);
+ assert.equal(snapshot.sources.find(x=>x.sourceId==="arxiv-frontier").itemCount,1);
  assert.equal(snapshot.sources.filter(x=>x.status==="unavailable").length,1);
 });
 test("discovery collector fails closed when every configured feed is unavailable",async()=>{
@@ -150,7 +150,7 @@ test("derived and imputed research records require lineage and method",()=>{
 });
 
 test("discovery parser supports RDF-style arXiv item URLs and upgrades trusted HTTP links",()=>{
- const source=DISCOVERY_FEEDS.find(x=>x.id==="arxiv-ai");
+ const source=DISCOVERY_FEEDS.find(x=>x.id==="arxiv-frontier");
  const xml='<rdf:RDF><item rdf:about="http://arxiv.org/abs/2601.01011"><title>ArXiv RDF example</title><dc:date>2026-11-30T04:00:00Z</dc:date><description>Research abstract.</description></item></rdf:RDF>';
  const items=parseDiscoveryFeed(xml,source);
  assert.equal(items.length,1);
@@ -159,7 +159,7 @@ test("discovery parser supports RDF-style arXiv item URLs and upgrades trusted H
 });
 
 test("Atom feed parser falls back to a trusted canonical entry ID when link is omitted",()=>{
- const source=DISCOVERY_FEEDS.find(x=>x.id==="arxiv-quantum");
+ const source=DISCOVERY_FEEDS.find(x=>x.id==="arxiv-frontier");
  const xml='<feed><entry><id>http://arxiv.org/abs/2601.01012</id><title>Quantum entry ID fallback</title><published>2026-11-30T04:00:00Z</published><summary>Example.</summary></entry></feed>';
  const items=parseDiscoveryFeed(xml,source);
  assert.equal(items.length,1);
