@@ -71,6 +71,8 @@ test("technology atlas controls are present and linked to the browser module",as
  for(const id of ["technology-search","technology-count","technology-fields","technology-detail","technology-network","export-agent-task","import-agent-result","agent-exchange-status","agent-result-preview","discovery-status","discovery-feed-list"])assert.ok(ids.has(id),"missing "+id);
  assert.ok(html.includes('src="technology-universe.js"'));
  assert.ok(module.includes("renderNetwork"));
+ assert.ok(module.includes("TECHNOLOGY_GRAPH_POSITIONS"));
+ assert.ok(module.includes("if(!position)continue"));
  assert.ok(module.includes("validateAgentResult"));
 });
 
