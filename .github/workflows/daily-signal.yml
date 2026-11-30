@@ -6,6 +6,10 @@ on:
       - "app.js"
       - "universe.js"
       - "data-explorer.js"
+      - "technology-universe.js"
+      - "styles.css"
+      - "schemas/**"
+      - "docs/**"
       - "index.html"
       - "scripts/**"
       - "tests/**"
@@ -42,6 +46,11 @@ jobs:
           node --check app.js
           node --check universe.js
           node --check data-explorer.js
+          node --check technology-universe.js
+          node --check scripts/lib/technology-catalog.mjs
+          node --check scripts/lib/agent-exchange.mjs
+          node --check scripts/lib/discovery-feeds.mjs
+          node --check scripts/fetch-discoveries.mjs
           node --check scripts/generate.mjs
           node --check scripts/lib/network.mjs
           node --check scripts/lib/labs.mjs
