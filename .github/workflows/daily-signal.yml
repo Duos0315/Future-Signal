@@ -2,6 +2,7 @@ name: Generate daily signal and verify core
 
 on:
   push:
+    branches: [main]
     paths:
       - "app.js"
       - "universe.js"
