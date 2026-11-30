@@ -8,7 +8,7 @@ FUTURE//SIGNAL is a static digital research and learning ecosystem designed for 
 
 - **Technology Universe:** searchable fields covering AI, robotics, quantum technologies, IoT, electronics, nanotechnology, energy and climate, space, and biotechnology. Each field includes subtopics, frontier questions, trusted starting points and curated conceptual links to adjacent fields.
 - **Discovery Network:** an interactive map of cross-disciplinary conceptual relationships. Links are curated navigation aids, not measured causal relationships or proof of discovery.
-- **Mission Arcade:** daily scan, prototype and discovery missions, local XP progression, side challenges, named system blueprints and stress tests.
+- **Mission Arcade:** daily scan, prototype and discovery missions, local XP progression, eleven permanent achievements, named system blueprints and stress tests.
 - **Simulation Lab:** three deterministic browser-side teaching models — network resilience, swarm exploration and bounded-resource/energy resilience. Runs use seeded trials and support baseline comparisons, one-factor sensitivity analysis, CSV export, JSON reproducibility records and shareable setup URLs.
 - **Agent Collaboration:** four deterministic, transparent specialist roles — NOVA / Scout, ATLAS / Systems Architect, ECHO / Skeptic and FORGE / Builder. Each role receives the earlier handoffs in sequence; they are rule-based software roles, not LLMs or autonomous external workers.
 - **Daily Discoveries:** scheduled collection of source-linked RSS/Atom research leads from selected arXiv, NASA and NIST feeds. Feed items are unreviewed leads, not verified discoveries; preprints may not be peer reviewed.
@@ -87,6 +87,7 @@ npm run fetch:discoveries
 
 - `index.html`, `styles.css` — accessible, responsive application interface
 - `app.js`, `universe.js`, `data-explorer.js`, `technology-universe.js`, `research-notebook.js` — signals, simulations, universe, trend explorer, technology atlas, research notebook and agent exchange
+- `scripts/lib/mission-arcade.mjs` — permanent achievement rules and XP rewards
 - `scripts/lib/technology-catalog.mjs` — technology field catalogue and conceptual graph
 - `scripts/lib/agent-council.mjs` — sequential specialist handoff orchestration
 - `scripts/lib/agent-exchange.mjs` — task/result validation contracts
