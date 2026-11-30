@@ -8,6 +8,7 @@ import {TECHNOLOGY_FIELDS,validateTechnologyCatalog} from "../scripts/lib/techno
 import {createAgentTask,validateAgentTask,validateAgentResult,TASK_SCHEMA,RESULT_SCHEMA} from "../scripts/lib/agent-exchange.mjs";
 import {DISCOVERY_FEEDS,parseDiscoveryFeed,decodeXml,fetchDiscoveryFeeds,mergeDiscoveryItems} from "../scripts/lib/discovery-feeds.mjs";
 import {parseResearchSources,validateResearchBackup,mergeResearchRecords} from "../scripts/lib/research-notebook.mjs";
+import {ARCADE_ACHIEVEMENTS,evaluateAchievements,getAchievementStatus} from "../scripts/lib/mission-arcade.mjs";
 
 test("technology atlas has unique fields, topics, frontier prompts and HTTPS sources",()=>{
  assert.equal(validateTechnologyCatalog(),true);
@@ -279,4 +280,25 @@ test("research record merge deduplicates by ID and only accepts validated record
  assert.equal(merged.length,1);
  assert.equal(merged[0].statement,"Updated statement");
  assert.throws(()=>mergeResearchRecords([base],[{...updated,dataStatus:"SYNTHETIC"}]),/validated research records/);
+});
+
+
+test("mission arcade achievements unlock once and award permanent XP",()=>{
+ const state={achievements:[],agentReports:[{signalId:"FS-1"}],blueprints:[],events:[],evidence:[],missions:[],exportCount:0};
+ const first=evaluateAchievements(state);
+ assert.deepEqual(first.unlocked.map(x=>x.id),["first-scan"]);
+ assert.equal(first.xpAwarded,15);
+ state.achievements.push(...first.unlocked.map(x=>x.id));
+ assert.equal(evaluateAchievements(state).unlocked.length,0);
+ assert.equal(getAchievementStatus(state).length,ARCADE_ACHIEVEMENTS.length);
+ assert.equal(getAchievementStatus(state).find(x=>x.id==="first-scan").unlocked,true);
+});
+
+test("mission arcade rewards reflect design, testing and critical evidence milestones",()=>{
+ const blueprint={components:[{},{},{},{}],connections:[{relation:"cross-link"}],tests:3};
+ const state={achievements:[],agentReports:[],blueprints:[blueprint],events:Array(10).fill({}),evidence:[{relation:"challenges"}],missions:["scan","prototype","discover"],exportCount:1};
+ const result=evaluateAchievements(state);
+ const ids=result.unlocked.map(x=>x.id);
+ for(const id of ["blueprint-maker","modular-architect","system-integrator","stress-tester","iterative-researcher","evidence-curator","critical-skeptic","archive-keeper","cycle-complete","world-backup"])assert.ok(ids.includes(id),id);
+ assert.ok(result.xpAwarded>200);
 });
