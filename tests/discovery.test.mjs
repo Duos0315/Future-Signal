@@ -398,3 +398,13 @@ test("agent council quality gate is visible and saved with local council reports
  assert.ok(universe.includes("o.deliverable.points.map"));
  assert.ok(docs.includes("STRUCTURE_COMPLETE_NOT_VALIDATED"));
 });
+
+
+test("browser smoke suite covers core flows and separate CSV/JSON downloads",async()=>{
+ const smoke=await readFile("scripts/browser-smoke.mjs","utf8"),workflow=await readFile(".github/workflows/verify.yml","utf8");
+ for(const selector of ["#technology-network .technology-node","#run-council","#run-sim","#export-results","#export-experiment-json","#research-record-form","#import-research-records","#export-world"])assert.ok(smoke.includes(selector),selector);
+ assert.ok(smoke.includes("suggestedFilename()"));
+ assert.ok(smoke.includes("pageErrors"));
+ assert.ok(workflow.includes("node scripts/browser-smoke.mjs"));
+ assert.ok(workflow.includes("playwright@1.61.0"));
+});
