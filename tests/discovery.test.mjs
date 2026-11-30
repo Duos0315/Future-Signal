@@ -111,3 +111,10 @@ test("discovery parser rejects HTML error pages and unbounded item limits",()=>{
  assert.throws(()=>parseDiscoveryFeed("<html>rate limited</html>",source),/not RSS\/Atom XML/);
  assert.throws(()=>parseDiscoveryFeed("<rss></rss>",source,{limit:1000}),/limit must be/);
 });
+
+test("CSV serializer neutralizes formula-like untrusted text without altering numeric values",()=>{
+ const csv=toCsv([["text","number"],["=SUM(1,2)",-3],["@cmd","42"]]);
+ assert.ok(csv.includes('"\'=SUM(1,2)"'));
+ assert.ok(csv.includes('"-3"'));
+ assert.ok(csv.includes('"\'@cmd"'));
+});
