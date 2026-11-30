@@ -59,8 +59,8 @@ export function buildDiscoveryNetwork({
   for (const item of signals) {
     const id = text(item?.id), domain = text(item?.domain) || "UNCLASSIFIED";
     if (!id || id.length > 200) continue;
-    const signalId = "signal:" + id, domainId = "domain:" + domain.toLowerCase().replace(/[^a-z0-9-]+/g, "-").slice(0, 80);
-    addNode({ id: signalId, type: "signal", label: text(item.title) || id, detail: text(item.date) || id });
+    const signalId = "signal:" + id, domainKey = domain.toLowerCase().replace(/[^a-z0-9-]+/g, "-").slice(0, 80) || "unclassified", domainId = "domain:" + domainKey;
+    addNode({ id: signalId, type: "signal", label: text(item?.title) || id, detail: text(item?.date) || id });
     addNode({ id: domainId, type: "domain", label: domain.slice(0, 80), detail: "Recorded archive classification" });
     domains.add(domainId);
     addEdge(signalId, domainId, "CLASSIFIED_AS", "Recorded domain label; no scientific relationship inferred");
