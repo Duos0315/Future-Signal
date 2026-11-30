@@ -6,9 +6,7 @@ The scheduled collector retrieves public RSS/Atom metadata from selected researc
 
 ## Current feeds
 
-- arXiv Artificial Intelligence (cs.AI) — Atom API; preprints, not necessarily peer reviewed.
-- arXiv Robotics (cs.RO) — Atom API; preprints, not necessarily peer reviewed.
-- arXiv Quantum Physics (quant-ph) — Atom API; preprints, not necessarily peer reviewed.
+- arXiv Atom API — combined AI (cs.AI), Robotics (cs.RO) and Quantum Physics (quant-ph) query; preprints, not necessarily peer reviewed.
 - NASA news — agency news; inspect the underlying paper or dataset.
 - NIST news — agency news; inspect the underlying technical publication.
 
@@ -26,7 +24,7 @@ GitHub Actions runs .github/workflows/discoveries.yml daily and can be started m
 1. checks the collector syntax,
 2. retrieves feeds with bounded request timeouts,
 3. retains prior entries when a feed is unavailable,
-4. merges by stable item identifier and caps the snapshot,
+4. merges by canonical source URL and caps the snapshot,
 5. commits the snapshot only when it changes.
 
 If every feed is unavailable, the collector fails without replacing the prior snapshot. A successful HTTP response with an empty feed is not a scientific signal.
