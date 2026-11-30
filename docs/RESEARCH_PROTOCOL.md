@@ -13,6 +13,33 @@ Use explicit labels and never silently promote one class into another:
 
 A URL submitted by a user is a reference, not proof. A source may support, challenge or contextualize a claim; that relationship must be justified.
 
+## 1A. Knowledge, data and evidence status
+
+These are separate axes and must not be collapsed into one confidence label.
+
+**Knowledge state**
+- ESTABLISHED — a narrowly scoped statement supported by reviewed evidence.
+- KNOWN_UNKNOWN — a clearly stated question whose answer remains incomplete.
+- UNMAPPED — the field, relationship or coverage area has not yet been systematically mapped.
+- POTENTIAL_UNEXPLORED — a candidate for literature review; novelty is not established.
+- ANOMALY — an observation or pattern that differs from a stated baseline and requires investigation.
+
+**Data state**
+- OBSERVED — a real measurement or source record with provenance.
+- DERIVED — calculated from identified input records and a documented method.
+- IMPUTED — an estimate for missing information, with method and assumptions.
+- SYNTHETIC — computer-generated data with model version, method, seed and generation time.
+- HYPOTHETICAL — an assumed scenario, with explicit assumptions.
+- UNKNOWN — insufficient information to classify or support a claim.
+
+**Evidence review state**
+- UNREVIEWED — not independently checked.
+- SOURCE_CHECKED — the cited source was opened and matched to the record.
+- METHOD_REVIEWED — methods, scope and limitations were inspected.
+- INDEPENDENTLY_REPLICATED — a separate reviewer or process reproduced the result.
+
+The versioned contract is schemas/research-record.v1.schema.json. Its runtime validator is scripts/lib/research-status.mjs. Synthetic records must explicitly set isRealObservation=false and isSynthetic=true; observed records require a source and explicit non-synthetic status. Unknown is a valid result, not a failure to fill a field.
+
 ## 2. Minimum experiment metadata
 
 Every shareable or publishable experiment record should include:
