@@ -12,6 +12,8 @@ export function decodeXml(value=""){
 function tagValue(block,name){const match=block.match(new RegExp("<"+name+"(?:\\s[^>]*)?>([\\s\\S]*?)<\\/"+name+">","i"));return match?decodeXml(match[1]):"";}
 function linkValue(block){
  const atom=block.match(/<link\b[^>]*href=["']([^"']+)["'][^>]*\/?\s*>/i);if(atom)return atom[1].trim();
+ const rdf=block.match(/<item\b[^>]*\brdf:about=["']([^"']+)["']/i);if(rdf)return rdf[1].trim();
+ const about=block.match(/<item\b[^>]*\babout=["']([^"']+)["']/i);if(about)return about[1].trim();
  return tagValue(block,"link");
 }
 export function parseDiscoveryFeed(xml,source,{limit=30}={}){
@@ -24,6 +26,7 @@ export function parseDiscoveryFeed(xml,source,{limit=30}={}){
  for(const block of blocks){
   const title=tagValue(block,"title"),rawLink=linkValue(block),published=tagValue(block,"pubDate")||tagValue(block,"published")||tagValue(block,"updated")||tagValue(block,"dc:date"),summary=tagValue(block,"description")||tagValue(block,"summary")||tagValue(block,"content");
   let url;try{url=new URL(rawLink);}catch{continue;}
+  if(url.protocol==="http:"&&source.hosts.includes(url.hostname))url.protocol="https:";
   if(url.protocol!=="https:"||!source.hosts.includes(url.hostname)||!title)continue;
   const publishedAt=published&&!Number.isNaN(Date.parse(published))?new Date(published).toISOString():null;
   const id=source.id+":"+url.href;
@@ -44,5 +47,5 @@ export async function fetchDiscoveryFeeds({sources=DISCOVERY_FEEDS,fetchImpl=glo
  const successful=results.filter(x=>x.status==="ok");
  if(!successful.length)throw new Error("All discovery feeds were unavailable; existing published data was not changed");
  const retrievedAt=now(),items=successful.flatMap(x=>x.items);
- return {schemaVersion:1,generatedAt:retrievedAt,retrievedAt,notice:"These are source-linked discovery leads, not verified discoveries. Preprints may not be peer reviewed. Review the original source before relying on any claim.",sources:results.map(({sourceId,status,error})=>({sourceId,status,error:error||null})),items:items.sort((a,b)=>(b.publishedAt||"").localeCompare(a.publishedAt||"")).slice(0,100)};
+ return {schemaVersion:1,generatedAt:retrievedAt,retrievedAt,notice:"These are source-linked discovery leads, not verified discoveries. Preprints may not be peer reviewed. Review the original source before relying on any claim.",sources:results.map(({sourceId,status,error,items})=>({sourceId,status,error:error||null,itemCount:items.length})),items:items.sort((a,b)=>(b.publishedAt||"").localeCompare(a.publishedAt||"")).slice(0,100)};
 }
