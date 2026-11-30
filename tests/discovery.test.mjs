@@ -6,7 +6,7 @@ import {SPECIALIST_ROLES,runSpecialistCouncil} from "../scripts/lib/agent-counci
 import {validateResearchRecord} from "../scripts/lib/research-status.mjs";
 import {TECHNOLOGY_FIELDS,validateTechnologyCatalog} from "../scripts/lib/technology-catalog.mjs";
 import {createAgentTask,validateAgentTask,validateAgentResult,TASK_SCHEMA,RESULT_SCHEMA} from "../scripts/lib/agent-exchange.mjs";
-import {DISCOVERY_FEEDS,parseDiscoveryFeed,decodeXml,fetchDiscoveryFeeds} from "../scripts/lib/discovery-feeds.mjs";
+import {DISCOVERY_FEEDS,parseDiscoveryFeed,decodeXml,fetchDiscoveryFeeds,mergeDiscoveryItems} from "../scripts/lib/discovery-feeds.mjs";
 
 test("technology atlas has unique fields, topics, frontier prompts and HTTPS sources",()=>{
  assert.equal(validateTechnologyCatalog(),true);
@@ -165,4 +165,14 @@ test("Atom feed parser falls back to a trusted canonical entry ID when link is o
  const items=parseDiscoveryFeed(xml,source);
  assert.equal(items.length,1);
  assert.equal(items[0].url,"https://arxiv.org/abs/2601.01012");
+});
+
+test("discovery merge deduplicates canonical URLs and prefers fresh source metadata",()=>{
+ const fresh=[{id:"new:https://arxiv.org/abs/1",url:"https://arxiv.org/abs/1",title:"Updated title",publishedAt:"2026-11-30T00:00:00Z"}];
+ const old=[{id:"old:https://arxiv.org/abs/1",url:"https://arxiv.org/abs/1",title:"Old title",publishedAt:"2026-11-29T00:00:00Z"},{id:"old:https://nasa.gov/a",url:"https://nasa.gov/a",title:"NASA item",publishedAt:"2026-11-28T00:00:00Z"}];
+ const merged=mergeDiscoveryItems(fresh,old,{limit:10});
+ assert.equal(merged.length,2);
+ assert.equal(merged.find(x=>x.url==="https://arxiv.org/abs/1").title,"Updated title");
+ assert.equal(merged[0].title,"Updated title");
+ assert.throws(()=>mergeDiscoveryItems({},[]),/collections must be arrays/);
 });
