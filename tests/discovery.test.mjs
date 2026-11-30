@@ -2,6 +2,7 @@ import test from "node:test";
 import {readFile} from "node:fs/promises";
 import {toCsv} from "../scripts/lib/csv.mjs";
 import {SPECIALIST_ROLES,runSpecialistCouncil} from "../scripts/lib/agent-council.mjs";
+import {validateResearchRecord} from "../scripts/lib/research-status.mjs";
 import {TECHNOLOGY_FIELDS,validateTechnologyCatalog} from "../scripts/lib/technology-catalog.mjs";
 import {createAgentTask,validateAgentTask,validateAgentResult,TASK_SCHEMA,RESULT_SCHEMA} from "../scripts/lib/agent-exchange.mjs";
 import {DISCOVERY_FEEDS,parseDiscoveryFeed,decodeXml,fetchDiscoveryFeeds} from "../scripts/lib/discovery-feeds.mjs";
@@ -125,4 +126,20 @@ test("CSV serializer neutralizes formula-like untrusted text without altering nu
  assert.ok(csv.includes('"\'=SUM(1,2)"'));
  assert.ok(csv.includes('"-3"'));
  assert.ok(csv.includes('"\'@cmd"'));
+});
+
+test("research records keep observed, synthetic and unknown data classes separate",()=>{
+ const base={schemaVersion:"1.0.0",recordId:"FS-REC-001",fieldId:"ai",createdAt:"2026-11-30T00:00:00.000Z",knowledgeState:"ESTABLISHED",evidenceStatus:"SOURCE_CHECKED",statement:"Example research record",sources:[{title:"Primary source",url:"https://example.org/data"}],provenance:{inputRecordIds:[],assumptions:[],isRealObservation:true,isSynthetic:false},limitations:["Illustrative test fixture."]};
+ assert.equal(validateResearchRecord({...base,dataStatus:"OBSERVED"}),true);
+ const synthetic={...base,recordId:"FS-REC-002",knowledgeState:"UNMAPPED",dataStatus:"SYNTHETIC",evidenceStatus:"UNREVIEWED",sources:[],provenance:{inputRecordIds:[],assumptions:["Toy scenario"],isRealObservation:false,isSynthetic:true,method:"Seeded teaching model",modelVersion:"1.0",seed:"fixture-1",generatedAt:"2026-11-30T00:00:00.000Z"}};
+ assert.equal(validateResearchRecord(synthetic),true);
+ assert.equal(validateResearchRecord({...base,dataStatus:"OBSERVED",provenance:{...base.provenance,isRealObservation:false,isSynthetic:true}}),false);
+ const unknown={...base,recordId:"FS-REC-003",knowledgeState:"KNOWN_UNKNOWN",dataStatus:"UNKNOWN",evidenceStatus:"UNREVIEWED",sources:[],provenance:{inputRecordIds:[],assumptions:[],isRealObservation:false,isSynthetic:false,unknownReason:"No reliable observation available."}};
+ assert.equal(validateResearchRecord(unknown),true);
+});
+test("derived and imputed research records require lineage and method",()=>{
+ const record={schemaVersion:"1.0.0",recordId:"FS-REC-004",fieldId:"energy",createdAt:"2026-11-30T00:00:00.000Z",knowledgeState:"ESTABLISHED",dataStatus:"DERIVED",evidenceStatus:"UNREVIEWED",statement:"Calculated result",sources:[],provenance:{inputRecordIds:["FS-OBS-001"],assumptions:[],isRealObservation:false,isSynthetic:false,method:"Mean of input observations"},limitations:[]};
+ assert.equal(validateResearchRecord(record),true);
+ assert.equal(validateResearchRecord({...record,dataStatus:"IMPUTED"}),false);
+ assert.equal(validateResearchRecord({...record,dataStatus:"IMPUTED",provenance:{...record.provenance,assumptions:["Missing at random assumption"]}}),true);
 });
