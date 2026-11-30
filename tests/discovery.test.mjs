@@ -89,11 +89,14 @@ test("discovery collector fails closed when every configured feed is unavailable
 test("published task and result schemas are valid JSON and versioned",async()=>{
  const task=JSON.parse(await readFile("schemas/agent-task.v1.schema.json","utf8"));
  const result=JSON.parse(await readFile("schemas/agent-result.v1.schema.json","utf8"));
+ const research=JSON.parse(await readFile("schemas/research-record.v1.schema.json","utf8"));
  assert.equal(task.$schema,"https://json-schema.org/draft/2020-12/schema");
  assert.equal(task.properties.schemaVersion.const,"1.0.0");
  assert.equal(result.properties.schemaVersion.const,"1.0.0");
  assert.ok(task.required.includes("permissions"));
  assert.ok(result.required.includes("findings"));
+ assert.equal(research.properties.dataStatus.enum.includes("SYNTHETIC"),true);
+ assert.equal(research.properties.knowledgeState.enum.includes("POTENTIAL_UNEXPLORED"),true);
 });
 
 test("every conceptual technology edge resolves to a known field",()=>{
