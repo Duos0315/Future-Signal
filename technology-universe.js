@@ -1,9 +1,9 @@
-import { TECHNOLOGY_FIELDS, FRONTIER_NOTICE } from "./scripts/lib/technology-catalog.mjs";
+import { TECHNOLOGY_FIELDS, TECHNOLOGY_GRAPH_POSITIONS, FRONTIER_NOTICE } from "./scripts/lib/technology-catalog.mjs";
 import { createAgentTask, validateAgentResult } from "./scripts/lib/agent-exchange.mjs";
 import { DISCOVERY_FEEDS } from "./scripts/lib/discovery-feeds.mjs";
 const $=id=>document.getElementById(id),NS="http://www.w3.org/2000/svg";
 let activeField=TECHNOLOGY_FIELDS[0],visibleFields=[...TECHNOLOGY_FIELDS];
-const graphPositions={ai:[135,100],robotics:[335,72],quantum:[570,82],iot:[770,160],electronics:[610,280],nanotech:[365,290],energy:[125,275],space:[790,310]};
+const graphPositions=TECHNOLOGY_GRAPH_POSITIONS;
 const escapeHtml=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function renderNetwork(){
  const svg=$("technology-network");if(!svg)return;svg.replaceChildren();
@@ -15,7 +15,8 @@ function renderNetwork(){
   const title=document.createElementNS(NS,"title");title.textContent=field.name+" ↔ "+TECHNOLOGY_FIELDS.find(x=>x.id===edge.fieldId).name+": "+edge.reason;line.append(title);svg.append(line);
  }
  for(const field of TECHNOLOGY_FIELDS){
-  const [x,y]=graphPositions[field.id],group=document.createElementNS(NS,"g");group.setAttribute("class","technology-node"+(field.id===activeField.id?" active":""));group.setAttribute("role","button");group.setAttribute("tabindex","0");group.setAttribute("aria-label","Explore "+field.name);
+  const position=graphPositions[field.id];if(!position)continue;
+  const [x,y]=position,group=document.createElementNS(NS,"g");group.setAttribute("class","technology-node"+(field.id===activeField.id?" active":""));group.setAttribute("role","button");group.setAttribute("tabindex","0");group.setAttribute("aria-label","Explore "+field.name);
   const circle=document.createElementNS(NS,"circle");circle.setAttribute("cx",x);circle.setAttribute("cy",y);circle.setAttribute("r","35");
   const label=document.createElementNS(NS,"text");label.setAttribute("x",x);label.setAttribute("y",y+4);label.textContent=field.short;
   const title=document.createElementNS(NS,"title");title.textContent=field.name;group.append(circle,label,title);
