@@ -143,6 +143,7 @@ Expand to regional and global comparisons only after source coverage and methodo
 - Shared CSV serialization that quotes commas, quotes and embedded newlines, mitigates spreadsheet formula injection, and keeps CSV and JSON exports separate.
 - Pull-request CI and main-only daily publishing workflow boundary.
 - Browser-local research notebook with class-specific provenance requirements and JSON record backups.
+- Unified typed Discovery Network joining conceptual field links, archive classifications, local research records and user-attached source references.
 - World Bank annual-series descriptive statistics, missing-year accounting and an accessible trend line.
 
 These are bounded static-site capabilities, not autonomous scientific discovery. They do not provide full-text literature review, semantic novelty detection, external agent execution, a persistent backend or independent verification.
@@ -151,7 +152,7 @@ These are bounded static-site capabilities, not autonomous scientific discovery.
 
 The current main branch contains:
 - Static HTML/CSS/JavaScript frontend.
-- Searchable nine-field Technology Atlas and interactive conceptual cross-field graph.
+- Searchable nine-field Technology Atlas and interactive conceptual cross-field graph, with typed research-record and source links in the Discovery Network.
 - Frontier research prompts, with no unsupported originality claims.
 - Scheduled RSS/Atom source-lead collector for selected arXiv, NASA and NIST feeds. The checked-in snapshot retrieved 2026-11-30 05:24 UTC contains 100 retained leads; the latest run recorded 50 arXiv, 3 NASA and 40 NIST items, all marked unreviewed.
 - Versioned external agent task/result exchange and provenance-aware research record contracts.
