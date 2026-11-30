@@ -1,3 +1,4 @@
+import test from "node:test";
 import {readFile} from "node:fs/promises";
 import {toCsv} from "../scripts/lib/csv.mjs";
 import {TECHNOLOGY_FIELDS,validateTechnologyCatalog} from "../scripts/lib/technology-catalog.mjs";
