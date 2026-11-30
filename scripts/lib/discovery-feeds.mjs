@@ -18,7 +18,7 @@ export function parseDiscoveryFeed(xml,source,{limit=30}={}){
  if(typeof xml!=="string"||xml.length>5_000_000)throw new TypeError("Feed must be a bounded XML string");
  if(!source||!source.id||!Array.isArray(source.hosts)||!source.hosts.length)throw new TypeError("A source definition is required");
  if(!Number.isInteger(limit)||limit<1||limit>100)throw new RangeError("Feed item limit must be from 1 to 100");
- if(!/<(?:rss|feed|rdf:RDF)\\b/i.test(xml))throw new Error("Feed response is not RSS/Atom XML");
+ if(!/<(?:rss|feed|rdf:RDF)\b/i.test(xml))throw new Error("Feed response is not RSS/Atom XML");
  const blocks=[...xml.matchAll(/<(item|entry)\b[^>]*>([\s\S]*?)<\/\1>/gi)].map(m=>m[2]);
  const items=[];
  for(const block of blocks){
