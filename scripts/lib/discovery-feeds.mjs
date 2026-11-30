@@ -47,3 +47,17 @@ export async function fetchDiscoveryFeeds({sources=DISCOVERY_FEEDS,fetchImpl=glo
  const retrievedAt=now(),items=successful.flatMap(x=>x.items);
  return {schemaVersion:1,generatedAt:retrievedAt,retrievedAt,notice:"These are source-linked discovery leads, not verified discoveries. Preprints may not be peer reviewed. Review the original source before relying on any claim.",sources:results.map(({sourceId,status,error,items})=>({sourceId,status,error:error||null,itemCount:items.length})),items:items.sort((a,b)=>(b.publishedAt||"").localeCompare(a.publishedAt||"")).slice(0,100)};
 }
+
+export function mergeDiscoveryItems(freshItems=[],previousItems=[],{limit=100}={}){
+ if(!Array.isArray(freshItems)||!Array.isArray(previousItems))throw new TypeError("Discovery item collections must be arrays");
+ if(!Number.isInteger(limit)||limit<1||limit>500)throw new RangeError("Discovery merge limit must be from 1 to 500");
+ const merged=new Map();
+ for(const item of [...freshItems,...previousItems]){
+  if(!item||typeof item!=="object")continue;
+  let key=item.url||item.id;
+  if(typeof key!=="string"||!key)continue;
+  try{const url=new URL(key);if(url.protocol==="https:")key=url.href;}catch{}
+  if(!merged.has(key))merged.set(key,item);
+ }
+ return [...merged.values()].sort((a,b)=>(b.publishedAt||"").localeCompare(a.publishedAt||"")).slice(0,limit);
+}
