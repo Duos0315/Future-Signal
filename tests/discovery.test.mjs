@@ -388,3 +388,13 @@ test("specialist council rejects duplicate role identifiers and oversized role l
  assert.throws(()=>runSpecialistCouncil({title:"Question"},duplicate),/unique id/);
  assert.throws(()=>runSpecialistCouncil({title:"Question"},Array(9).fill(SPECIALIST_ROLES[0])),/one to eight/);
 });
+
+
+test("agent council quality gate is visible and saved with local council reports",async()=>{
+ const html=await readFile("index.html","utf8"),universe=await readFile("universe.js","utf8"),docs=await readFile("docs/AGENT_COUNCIL.md","utf8");
+ assert.ok(html.includes('id="council-quality"'));
+ assert.ok(universe.includes("evaluateCouncilCompleteness"));
+ assert.ok(universe.includes("outputs,quality"));
+ assert.ok(universe.includes("o.deliverable.points.map"));
+ assert.ok(docs.includes("STRUCTURE_COMPLETE_NOT_VALIDATED"));
+});
