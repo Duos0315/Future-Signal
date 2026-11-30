@@ -1,3 +1,5 @@
+import {readFile} from "node:fs/promises";
+import {toCsv} from "../scripts/lib/csv.mjs";
 import {TECHNOLOGY_FIELDS,validateTechnologyCatalog} from "../scripts/lib/technology-catalog.mjs";
 import {createAgentTask,validateAgentTask,validateAgentResult,TASK_SCHEMA,RESULT_SCHEMA} from "../scripts/lib/agent-exchange.mjs";
 import {DISCOVERY_FEEDS,parseDiscoveryFeed,decodeXml} from "../scripts/lib/discovery-feeds.mjs";
@@ -50,4 +52,18 @@ test("feed parser supports Atom links and XML entity decoding",()=>{
 test("all public discovery feeds use HTTPS and an explicit host allow-list",()=>{
  assert.ok(DISCOVERY_FEEDS.length>=4);
  assert.ok(DISCOVERY_FEEDS.every(x=>x.url.startsWith("https://")&&x.hosts.length>0&&x.note));
+});
+
+test("CSV serializer quotes commas, quotes, newlines and empty cells",()=>{
+ const csv=toCsv([["title","note","empty"],["A, B",'say "hello"',"x\ny"]]);
+ assert.equal(csv,'"title","note","empty"\r\n"A, B","say ""hello""","x\ny"\r\n');
+ assert.throws(()=>toCsv("not rows"));
+});
+test("technology atlas controls are present and linked to the browser module",async()=>{
+ const html=await readFile("index.html","utf8"),module=await readFile("technology-universe.js","utf8");
+ const ids=new Set([...html.matchAll(/\\bid="([^"]+)"/g)].map(m=>m[1]));
+ for(const id of ["technology-search","technology-count","technology-fields","technology-detail","technology-network","export-agent-task","import-agent-result","agent-exchange-status","agent-result-preview","discovery-status","discovery-feed-list"])assert.ok(ids.has(id),"missing "+id);
+ assert.ok(html.includes('src="technology-universe.js"'));
+ assert.ok(module.includes("renderNetwork"));
+ assert.ok(module.includes("validateAgentResult"));
 });
