@@ -54,7 +54,7 @@ test("feed parser supports Atom links and XML entity decoding",()=>{
  assert.equal(decodeXml("A &quot;test&quot; &#x1F680;"),'A "test" 🚀');
 });
 test("all public discovery feeds use HTTPS and an explicit host allow-list",()=>{
- assert.ok(DISCOVERY_FEEDS.length>=4);
+ assert.ok(DISCOVERY_FEEDS.length>=3);\n assert.ok(DISCOVERY_FEEDS.some(x=>x.id==="arxiv-frontier"&&x.url.includes("cat:cs.AI")&&x.url.includes("cat:cs.RO")&&x.url.includes("cat:quant-ph")));
  assert.ok(DISCOVERY_FEEDS.every(x=>x.url.startsWith("https://")&&x.hosts.length>0&&x.note));
 });
 
