@@ -230,3 +230,15 @@ test("World Bank explorer renders descriptive trend analysis and keeps CSV and J
  assert.ok(module.includes("text/csv;charset=utf-8"));
  assert.ok(module.includes("application/json"));
 });
+
+
+test("research notebook is wired to provenance validation and local-only persistence",async()=>{
+ const html=await readFile("index.html","utf8");
+ const module=await readFile("research-notebook.js","utf8");
+ for(const id of ["research-record-form","research-data-status","research-statement","research-source-url","research-method","research-assumptions","research-unknown-reason","export-research-records","research-record-list"])assert.ok(html.includes('id="'+id+'"'),"missing "+id);
+ assert.ok(html.includes('src="research-notebook.js"'));
+ assert.ok(module.includes("validateResearchRecord"));
+ assert.ok(module.includes("localStorage"));
+ assert.ok(module.includes("application/json"));
+ assert.ok(module.includes("has not been independently verified"));
+});
