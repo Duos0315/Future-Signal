@@ -3,7 +3,7 @@ import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { extname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { chromium } from "playwright";
+import { chromium, firefox, webkit } from "playwright";
 
 const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const mime = {
@@ -35,7 +35,12 @@ await new Promise((resolveListen, reject) => {
   server.listen(0, "127.0.0.1", resolveListen);
 });
 const address = server.address();
-const browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
+const browserName = process.env.FUTURE_SIGNAL_BROWSER || "chromium";
+const browserTypes = { chromium, firefox, webkit };
+if (!Object.hasOwn(browserTypes, browserName)) throw new Error(`Unsupported browser: ${browserName}`);
+const launchOptions = { headless: true };
+if (browserName === "chromium") launchOptions.args = ["--no-sandbox"];
+const browser = await browserTypes[browserName].launch(launchOptions);
 const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, acceptDownloads: true });
 const pageErrors = [];
 page.on("pageerror", error => pageErrors.push(error.message));
@@ -94,7 +99,7 @@ try {
   assert.equal(await page.locator("#knowledge-graph-details").isVisible(), true, "mobile graph relationships remain readable");
 
   assert.deepEqual(pageErrors, [], "browser page must not emit uncaught JavaScript errors");
-  process.stdout.write("Browser smoke passed: Technology Atlas, Agent Council, Mission Arcade, Simulation CSV/JSON, Research Notebook, backup import/export and mobile graph accessibility.\n");
+  process.stdout.write("Browser smoke passed on ${browserName}: Technology Atlas, Agent Council, Mission Arcade, Simulation CSV/JSON, Research Notebook, backup import/export and mobile graph accessibility.\n");
 } finally {
   await browser.close();
   await new Promise(resolveClose => server.close(resolveClose));
