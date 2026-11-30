@@ -11,7 +11,7 @@ Core loop: **Explore a field → inspect evidence → identify a gap → frame a
 1. **Technology Atlas:** curated fields, subtopics, research prompts, starting sources and cross-disciplinary conceptual links.
 2. **Discovery Network:** typed graph connecting curated conceptual field links, archive signal-to-domain classifications, local research records and user-attached source references. Each edge states its relationship; this is a navigation graph, not a causal graph or proof of evidence quality.
 3. **Daily Discoveries:** GitHub Actions collects RSS/Atom metadata from selected arXiv, NASA and NIST feeds. Records remain unreviewed research leads.
-4. **Agent Council:** four deterministic roles — NOVA / Scout, ATLAS / Systems Architect, ECHO / Skeptic and FORGE / Builder — with sequential handoffs so each role can use the prior specialist outputs.
+4. **Agent Council:** four deterministic roles — NOVA / Scout, ATLAS / Systems Architect, ECHO / Skeptic and FORGE / Builder — with sequential handoffs, structured specialist deliverables and a plan-completeness gate. The gate checks for a question, variables, falsification test, baseline, intervention, metric, limitations and evidence requirements; it is not scientific validation.
 5. **Mission Arcade:** scan, prototype and discovery objectives, local XP and conceptual blueprints.
 6. **Simulation Lab:** network, swarm and bounded-resource/energy synthetic teaching models, paired comparisons and sensitivity analysis.
 7. **Evidence and archive:** signal archive, local discovery log, human-supplied evidence references, source-linked lead snapshot and exportable experiment records.
@@ -28,7 +28,7 @@ Core loop: **Explore a field → inspect evidence → identify a gap → frame a
 - technology-universe.js — searchable Technology Atlas, interactive conceptual graph, source-lead display and JSON task/result interface.
 - scripts/lib/discovery-network.mjs — pure typed graph builder with bounded inputs and explicit relationship semantics.
 - scripts/lib/technology-catalog.mjs — field catalogue and explicit conceptual edges.
-- scripts/lib/agent-council.mjs — sequential specialist handoff orchestration.
+- scripts/lib/agent-council.mjs — sequential handoffs, structured role deliverables and plan-completeness checks.
 - scripts/lib/research-status.mjs and schemas/research-record.v1.schema.json — provenance-aware research record contract.
 - research-notebook.js — local research record creation, validation and JSON backup.
 - scripts/lib/series-analysis.mjs — deterministic descriptive annual trend and missingness analysis.
