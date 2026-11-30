@@ -69,7 +69,7 @@ async function loadDiscoveries(){
   const allowedHosts=new Set(DISCOVERY_FEEDS.flatMap(source=>source.hosts));
   const status=$("discovery-status");status.textContent=(data.items.length?data.items.length+" source-linked leads":"No source items in the latest snapshot")+" · Retrieved "+(data.retrievedAt?new Date(data.retrievedAt).toLocaleString():"not yet")+". "+(data.notice||"All entries require independent review.");
   const list=$("discovery-feed-list");list.replaceChildren();
-  for(const source of (data.sources||[])){const p=document.createElement("p");p.className="feed-source-status";p.textContent=source.sourceId+": "+source.status+(source.error?" — "+source.error:"");list.append(p);}
+  for(const source of (data.sources||[])){const p=document.createElement("p");p.className="feed-source-status";p.textContent=source.sourceId+": "+source.status+" · "+(source.itemCount??0)+" items"+(source.error?" — "+source.error:"");list.append(p);}
   for(const item of data.items.slice(0,40)){
    let url;try{url=new URL(item.url);}catch{continue;}if(url.protocol!=="https:"||!allowedHosts.has(url.hostname))continue;
    const article=document.createElement("article");article.className="discovery-lead";
