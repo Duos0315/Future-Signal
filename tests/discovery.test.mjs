@@ -186,3 +186,11 @@ test("combined arXiv research feed is one bounded multi-category API request",()
  const query=url.searchParams.get("search_query");
  for(const category of ["cs.AI","cs.RO","quant-ph"])assert.ok(query.includes(category));
 });
+
+test("discovery collector retains the full 50-item arXiv retrieval window",async()=>{
+ const source=DISCOVERY_FEEDS.find(x=>x.id==="arxiv-frontier");
+ const entries=Array.from({length:35},(_,i)=>'<entry><id>https://arxiv.org/abs/2611.'+String(i).padStart(5,"0")+'</id><title>Research lead '+i+'</title><published>2026-11-30T04:00:00Z</published><summary>Abstract '+i+'</summary></entry>').join("");
+ const snapshot=await fetchDiscoveryFeeds({sources:[source],fetchImpl:async()=>({ok:true,text:async()=>'<?xml version="1.0"?><feed>'+entries+'</feed>'})});
+ assert.equal(snapshot.items.length,35);
+ assert.equal(snapshot.sources[0].itemCount,35);
+});
