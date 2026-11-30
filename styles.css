@@ -138,3 +138,63 @@ input[type=range]{accent-color:#c7ff57}
 #data-table td:nth-child(1),#data-table td:nth-child(2){font-variant-numeric:tabular-nums}
 .data-footnote{font-size:.8rem;line-height:1.6;color:var(--muted,#a6a6a6);margin-top:1rem}
 @media(max-width:640px){.data-controls{grid-template-columns:1fr}.data-controls button{width:100%}}
+
+/* Technology atlas, frontier research prompts and external-agent exchange. */
+.technology-section,.discovery-section{max-width:1280px;margin:0 auto;padding:82px max(5vw,22px)}
+.technology-toolbar{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:22px 0}
+.technology-search{display:grid;gap:8px;max-width:620px;width:100%;font:9px var(--mono);letter-spacing:.12em;color:#c7ff57}
+.technology-search input{width:100%;padding:13px 14px;background:#0b101a;border:1px solid #46415a;color:#f5f5f1;font:13px var(--mono)}
+.technology-count,.discovery-status{color:#aaaabd;font:10px/1.6 var(--mono);letter-spacing:.05em}
+.technology-layout{display:grid;grid-template-columns:minmax(210px,.34fr) minmax(0,1fr);gap:16px;align-items:start}
+.technology-fields{display:grid;gap:7px;position:sticky;top:18px}
+.technology-field-button{text-align:left;padding:13px;border:1px solid #39354b;background:#111522;color:#c5c1d2;font:10px/1.5 var(--mono);cursor:pointer}
+.technology-field-button:hover,.technology-field-button.active{border-color:#c7ff57;color:#c7ff57;background:#c7ff570c}
+.technology-detail{min-width:0;padding:clamp(18px,3vw,30px);border:1px solid #45405a;background:linear-gradient(145deg,#171827,#0d121c)}
+.technology-detail-head h3{font-size:clamp(25px,4vw,38px);letter-spacing:-.055em;margin:8px 0}
+.technology-detail-head p,.technology-detail p{color:#b8b5c7;font-size:12px;line-height:1.75}
+.technology-detail-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:20px;margin-top:24px}
+.technology-detail h4,.technology-sources h4{font:10px var(--mono);letter-spacing:.12em;color:#c7ff57;margin:0 0 13px}
+.technology-topic-list{display:flex;flex-wrap:wrap;gap:8px}
+.technology-topic-list span{padding:8px 10px;border:1px solid #45405a;background:#ffffff06;color:#d5d1e2;font-size:11px}
+.frontier-questions{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.frontier-questions li{padding:12px;border-left:2px solid #b58cff;background:#ffffff06;color:#d4d0df;font-size:11px;line-height:1.65}
+.frontier-questions b{color:#b58cff;font:9px var(--mono);margin-right:7px}
+.technology-sources{margin-top:24px;padding-top:18px;border-top:1px solid #39354b}
+.technology-sources>div{display:flex;flex-wrap:wrap;gap:10px}
+.technology-sources a{color:#c7ff57;font-size:11px;text-decoration:none;border-bottom:1px solid #c7ff5760;padding-bottom:3px}
+.frontier-notice{padding:12px;background:#b58cff0c;border:1px solid #b58cff45;font-size:10px!important}
+.agent-exchange{margin-top:22px;padding:22px;border:1px solid #46415a;background:#111522}
+.agent-exchange h3{font-size:22px;margin:8px 0}
+.agent-exchange p{color:#aaaabd;font-size:11px;line-height:1.7}
+.agent-exchange-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.import-agent-result{position:relative;overflow:hidden;cursor:pointer}
+.import-agent-result input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.agent-result-preview{margin-top:14px;padding:16px;border:1px solid #b58cff70;background:#b58cff0b;color:#d8d2e8;font-size:11px;line-height:1.7;overflow-wrap:anywhere}
+.agent-result-preview h4{font-size:15px;margin:8px 0}
+.agent-result-preview ul{padding-left:18px}
+.discovery-section{border-top:1px solid #ffffff12}
+.discovery-status{margin:12px 0 18px}
+.discovery-feed-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.discovery-lead{padding:17px;border:1px solid #39354b;background:linear-gradient(145deg,#151827,#0d111b);min-width:0}
+.discovery-lead h3{font-size:15px;line-height:1.5;margin:8px 0}
+.discovery-lead h3 a{color:#f0edf7;text-decoration:none}
+.discovery-lead h3 a:hover{color:#c7ff57}
+.discovery-lead>p{font-size:11px;line-height:1.65;color:#aaaabd}
+.discovery-lead-meta,.feed-source-status{font:8px/1.6 var(--mono);letter-spacing:.08em;color:#b58cff}
+.feed-source-status{display:inline-block;margin:0 12px 8px 0}
+@media(max-width:760px){.technology-section,.discovery-section{padding:65px 20px}.technology-layout{grid-template-columns:1fr}.technology-fields{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}.technology-field-button{font-size:9px}.technology-detail-grid{grid-template-columns:1fr}.discovery-feed-list{grid-template-columns:1fr}.technology-toolbar{align-items:start;flex-direction:column}.technology-count{width:100%}}
+
+.technology-network-panel{margin:18px 0 22px;padding:18px;border:1px solid #39354b;background:radial-gradient(ellipse at 50% 50%,#29203c70,transparent 68%),#0c1019}
+.technology-network-panel h3{font-size:17px;margin:0 0 6px}
+.technology-network-panel>p{font-size:10px;line-height:1.6;color:#a9a6b8;margin:0 0 10px}
+#technology-network{display:block;width:100%;height:auto;max-height:380px;overflow:visible}
+.technology-edge{stroke:#77658e;stroke-width:2;stroke-opacity:.6}
+.technology-node{cursor:pointer;outline:none}
+.technology-node circle{fill:#171b29;stroke:#9d80c5;stroke-width:2;transition:fill .15s,stroke .15s}
+.technology-node text{fill:#e5e0ef;font:600 11px var(--mono);text-anchor:middle;pointer-events:none}
+.technology-node:hover circle,.technology-node:focus circle,.technology-node.active circle{fill:#354125;stroke:#c7ff57;stroke-width:3}
+.technology-node.active text{fill:#c7ff57}
+.technology-connections{margin-top:22px;padding-top:18px;border-top:1px solid #39354b}
+.technology-connections>div{display:grid;gap:8px}
+.technology-connections button{text-align:left;padding:10px 12px;border:1px solid #39354b;background:#ffffff05;color:#c8c4d5;font-size:10px;line-height:1.6;cursor:pointer}
+.technology-connections button:hover{border-color:#c7ff57;color:#c7ff57}
