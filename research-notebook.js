@@ -30,6 +30,8 @@ function render(){
   const button=el("button","Export record JSON");button.type="button";button.addEventListener("click",()=>download(record.recordId+".json",JSON.stringify(record,null,2)));
   article.append(heading,meta,summary,button);list.append(article);
  }
+ window.FUTURE_SIGNAL_RESEARCH_RECORDS=records.slice();
+ window.dispatchEvent(new Event("future-signal:research-updated"));
 }
 function updateDataGuidance(){
  const status=$("research-data-status").value;
