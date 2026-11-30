@@ -198,3 +198,24 @@ input[type=range]{accent-color:#c7ff57}
 .technology-connections>div{display:grid;gap:8px}
 .technology-connections button{text-align:left;padding:10px 12px;border:1px solid #39354b;background:#ffffff05;color:#c8c4d5;font-size:10px;line-height:1.6;cursor:pointer}
 .technology-connections button:hover{border-color:#c7ff57;color:#c7ff57}
+
+
+/* Research intelligence: annual trend and data-quality panel */
+.trend-analysis{margin-top:22px;padding:20px;border:1px solid var(--line);background:linear-gradient(145deg,#111b28,#0b111a)}
+.trend-analysis h3{font-size:18px;margin:0 0 8px}
+.trend-disclaimer,.trend-quality{color:var(--muted);font-size:11px;line-height:1.7}
+.trend-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:16px 0}
+.trend-metric{padding:12px;border:1px solid var(--line);background:#ffffff05;min-width:0}
+.trend-metric span{display:block;font:8px var(--mono);letter-spacing:.09em;color:var(--muted);margin-bottom:7px}
+.trend-metric strong{font:600 13px var(--sans);overflow-wrap:anywhere}
+.trend-chart-wrap{position:relative;padding:10px 8px 24px;border:1px solid var(--line);background:#080d15}
+.trend-chart-wrap svg{display:block;width:100%;height:auto;overflow:visible}
+.trend-gridline{stroke:#293747;stroke-width:1;stroke-dasharray:4 5}
+.trend-line{fill:none;stroke:var(--cyan);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.trend-point{fill:var(--violet);stroke:#080d15;stroke-width:1.5}
+.trend-axis-label{position:absolute;bottom:5px;color:var(--muted);font:9px var(--mono)}
+.trend-axis-label:first-of-type{left:10px}.trend-axis-label:last-of-type{right:10px}
+.trend-guide{margin-top:14px;border-top:1px solid var(--line);padding-top:12px;color:#c7d1dc;font-size:11px;line-height:1.7}
+.trend-guide summary{cursor:pointer;color:var(--cyan);font:10px var(--mono);letter-spacing:.06em}
+.trend-guide ul{padding-left:18px}
+@media(max-width:760px){.trend-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.trend-analysis{padding:14px}}
