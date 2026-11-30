@@ -61,7 +61,7 @@ jobs:
         with:
           node-version: 22
       - name: Install pinned Playwright browser runner
-        run: npm install --no-save --no-package-lock playwright@1.61.0
+        run: npm install --no-save --no-package-lock playwright@1.61.0 axe-core@4.10.3
       - name: Install browser and system dependencies
         run: npx playwright install --with-deps ${{ matrix.browser }}
       - name: Run end-to-end smoke suite
