@@ -16,7 +16,7 @@ Core loop: **Explore a field → inspect evidence → identify a gap → frame a
 6. **Simulation Lab:** network, swarm and bounded-resource/energy synthetic teaching models, paired comparisons and sensitivity analysis.
 7. **Evidence and archive:** signal archive, local discovery log, human-supplied evidence references, source-linked lead snapshot and exportable experiment records.
 8. **Agent interchange:** versioned JSON task/result schemas for file-based exchange with external tools and agents.
-9. **Research Notebook:** browser-local, schema-validated records that require provenance appropriate to observed, derived, imputed, synthetic, hypothetical or unknown data classes.
+9. **Research Notebook:** browser-local, schema-validated records that require provenance appropriate to observed, derived, imputed, synthetic, hypothetical or unknown data classes; multiple HTTPS sources and validated JSON backup/restore are supported.
 10. **Data intelligence:** descriptive annual trend summaries, missing-year coverage, linear slope and accessible trend visualization for World Bank series.
 
 ## Implemented interfaces and modules
