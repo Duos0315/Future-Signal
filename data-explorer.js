@@ -5,7 +5,6 @@ const countries=[["PAK","Pakistan"],["IND","India"],["BGD","Bangladesh"],["LKA",
 let activeController=null,currentRecord=null;
 function option(value,label){const node=document.createElement("option");node.value=value;node.textContent=label;return node;}
 function download(name,type,content){const url=URL.createObjectURL(new Blob([content],{type})),a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);}
-function csvCell(value){const text=String(value??"");return '"'+text.replace(/"/g,'""')+'"';}
 function renderRecord(record){
  const summary=$("data-summary"),table=$("data-table");summary.replaceChildren();table.replaceChildren();
  const heading=document.createElement("h3");heading.textContent=record.country.name+" · "+record.indicator.name;summary.append(heading);
