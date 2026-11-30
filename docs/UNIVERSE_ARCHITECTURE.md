@@ -23,7 +23,8 @@ Core loop: **Explore a field → inspect evidence → identify a gap → frame a
 
 - index.html and styles.css — responsive static application.
 - app.js — daily signal, archive, saved signals, simulations, comparisons, sensitivity analysis and exports.
-- universe.js — deterministic specialist council, missions, blueprints, local progression, evidence references and world backup/restore.
+- universe.js — deterministic specialist council, daily missions, persistent achievement progression, blueprints, local progression, evidence references and world backup/restore.
+- scripts/lib/mission-arcade.mjs — pure achievement unlock conditions and XP reward rules.
 - technology-universe.js — searchable Technology Atlas, interactive conceptual graph, source-lead display and JSON task/result interface.
 - scripts/lib/technology-catalog.mjs — field catalogue and explicit conceptual edges.
 - scripts/lib/agent-council.mjs — sequential specialist handoff orchestration.
