@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {readFile} from "node:fs/promises";
 import {toCsv} from "../scripts/lib/csv.mjs";
-import {SPECIALIST_ROLES,runSpecialistCouncil} from "../scripts/lib/agent-council.mjs";
+import {SPECIALIST_ROLES,runSpecialistCouncil,evaluateCouncilCompleteness} from "../scripts/lib/agent-council.mjs";
 import {validateResearchRecord} from "../scripts/lib/research-status.mjs";
 import {TECHNOLOGY_FIELDS,TECHNOLOGY_GRAPH_POSITIONS,validateTechnologyCatalog,validateTechnologyGraphPositions} from "../scripts/lib/technology-catalog.mjs";
 import {createAgentTask,validateAgentTask,validateAgentResult,TASK_SCHEMA,RESULT_SCHEMA} from "../scripts/lib/agent-exchange.mjs";
@@ -362,4 +362,39 @@ test("unified discovery graph is connected to the app and local notebook lifecyc
 test("daily verification workflow is triggered by every top-level browser module",async()=>{
  const workflow=await readFile(".github/workflows/daily-signal.yml","utf8");
  for(const path of ["app.js","universe.js","data-explorer.js","technology-universe.js","research-notebook.js","styles.css","index.html"])assert.ok(workflow.includes('"'+path+'"'),"missing workflow path filter for "+path);
+});
+
+
+test("specialist council emits structured role deliverables and a non-validation completeness gate",()=>{
+ const signal={domain:"ROBOTICS",question:"Can local robots coordinate?",title:"Coordination",variables:["agent count","coverage"],experiment:"Run a bounded grid trial",caveat:"Synthetic grid model only"};
+ const outputs=runSpecialistCouncil(signal);
+ assert.deepEqual(outputs.map(item=>item.handoffFrom),[[],["scout"],["scout","systems"],["scout","systems","skeptic"]]);
+ assert.equal(outputs[0].deliverable.kind,"FRONTIER_MAP");
+ assert.equal(outputs[1].deliverable.kind,"SYSTEMS_MAP");
+ assert.equal(outputs[2].deliverable.kind,"FALSIFICATION_PLAN");
+ assert.equal(outputs[3].deliverable.kind,"CONTROLLED_TEST");
+ assert.ok(outputs[3].deliverable.requiredEvidence.length>=2);
+ const quality=evaluateCouncilCompleteness(signal,outputs);
+ assert.equal(quality.status,"STRUCTURE_COMPLETE_NOT_VALIDATED");
+ assert.equal(quality.passed,quality.total);
+ assert.ok(quality.note.includes("does not validate"));
+ const incomplete=evaluateCouncilCompleteness({...signal,variables:[]},outputs);
+ assert.equal(incomplete.status,"NEEDS_INPUT");
+ assert.equal(incomplete.checks.find(check=>check.id==="variables").passed,false);
+});
+
+test("specialist council rejects duplicate role identifiers and oversized role lists",()=>{
+ const duplicate=[SPECIALIST_ROLES[0],{...SPECIALIST_ROLES[0]}];
+ assert.throws(()=>runSpecialistCouncil({title:"Question"},duplicate),/unique id/);
+ assert.throws(()=>runSpecialistCouncil({title:"Question"},Array(9).fill(SPECIALIST_ROLES[0])),/one to eight/);
+});
+
+
+test("agent council quality gate is visible and saved with local council reports",async()=>{
+ const html=await readFile("index.html","utf8"),universe=await readFile("universe.js","utf8"),docs=await readFile("docs/AGENT_COUNCIL.md","utf8");
+ assert.ok(html.includes('id="council-quality"'));
+ assert.ok(universe.includes("evaluateCouncilCompleteness"));
+ assert.ok(universe.includes("outputs,quality"));
+ assert.ok(universe.includes("o.deliverable.points.map"));
+ assert.ok(docs.includes("STRUCTURE_COMPLETE_NOT_VALIDATED"));
 });
