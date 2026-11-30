@@ -27,6 +27,7 @@ jobs:
           node --check scripts/generate.mjs
           node --check scripts/fetch-discoveries.mjs
           node --check scripts/lib/research-status.mjs
+          node --check schemas/research-record.v1.schema.json
           node --check scripts/lib/agent-council.mjs
           node --check scripts/lib/csv.mjs
           node --check scripts/lib/network.mjs
