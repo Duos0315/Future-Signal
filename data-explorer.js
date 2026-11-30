@@ -1,4 +1,5 @@
 import { INDICATOR_CATALOG, fetchWorldBankIndicator } from "./scripts/lib/worldbank.mjs";
+import { toCsv } from "./scripts/lib/csv.mjs";
 const $=id=>document.getElementById(id);
 const countries=[["PAK","Pakistan"],["IND","India"],["BGD","Bangladesh"],["LKA","Sri Lanka"],["NPL","Nepal"],["AFG","Afghanistan"],["WLD","World"],["USA","United States"],["GBR","United Kingdom"],["CHN","China"]];
 let activeController=null,currentRecord=null;
@@ -42,6 +43,6 @@ function init(){
  const year=new Date().getUTCFullYear();$("data-end-year").value=String(year);$("data-start-year").value=String(Math.max(1960,year-20));
  $("load-worldbank-data").addEventListener("click",loadData);
  $("export-data-json").addEventListener("click",()=>{if(!currentRecord)return;download("future-signal-world-bank-"+currentRecord.country.code+"-"+currentRecord.indicator.code+".json","application/json",JSON.stringify({product:"FUTURE//SIGNAL",schemaVersion:1,...currentRecord},null,2));});
- $("export-data-csv").addEventListener("click",()=>{if(!currentRecord)return;const rows=[["year","value","unit","observation_status","footnote"],...currentRecord.observations.map(x=>[x.year,x.value,currentRecord.indicator.unit,x.observationStatus,x.footnote])];download("future-signal-world-bank-"+currentRecord.country.code+"-"+currentRecord.indicator.code+".csv","text/csv;charset=utf-8",rows.map(row=>row.map(csvCell).join(",")).join("\n"));});
+ $("export-data-csv").addEventListener("click",()=>{if(!currentRecord)return;const rows=[["year","value","unit","observation_status","footnote"],...currentRecord.observations.map(x=>[x.year,x.value,currentRecord.indicator.unit,x.observationStatus,x.footnote])];download("future-signal-world-bank-"+currentRecord.country.code+"-"+currentRecord.indicator.code+".csv","text/csv;charset=utf-8",toCsv(rows));});
 }
 init();
