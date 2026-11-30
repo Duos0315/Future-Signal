@@ -62,6 +62,7 @@ jobs:
           node --check scripts/lib/network.mjs
           node --check scripts/lib/labs.mjs
           node --check scripts/lib/worldbank.mjs
+          node --check scripts/lib/series-analysis.mjs
       - name: Run automated regression tests
         run: npm test
       - name: Generate and validate today's signal
