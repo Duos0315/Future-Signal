@@ -7,7 +7,7 @@ export const DISCOVERY_FEEDS=[
 {id:"nist",name:"NIST — News",kind:"official-agency-news",url:"https://www.nist.gov/news-events/news/rss.xml",hosts:["nist.gov","www.nist.gov"],note:"Agency news; check linked technical publications for research claims."}
 ];
 export function decodeXml(value=""){
- return String(value).replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,"$1").replace(/&#(x[0-9a-f]+|[0-9]+);/gi,(_,n)=>{const code=n[0].toLowerCase()==="x"?parseInt(n.slice(1),16):parseInt(n,10);try{return String.fromCodePoint(code);}catch{return "";}}).replace(/&([a-z]+);/gi,(m,n)=>Object.prototype.hasOwnProperty.call(ENTITIES,n.toLowerCase())?ENTITIES[n.toLowerCase()]:m).replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim();
+ return String(value).replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,"$1").replace(/<[^>]*>/g," ").replace(/&#(x[0-9a-f]+|[0-9]+);/gi,(_,n)=>{const code=n[0].toLowerCase()==="x"?parseInt(n.slice(1),16):parseInt(n,10);try{return String.fromCodePoint(code);}catch{return "";}}).replace(/&([a-z]+);/gi,(m,n)=>Object.prototype.hasOwnProperty.call(ENTITIES,n.toLowerCase())?ENTITIES[n.toLowerCase()]:m).replace(/\s+/g," ").trim();
 }
 function tagValue(block,name){const match=block.match(new RegExp("<"+name+"(?:\\s[^>]*)?>([\\s\\S]*?)<\\/"+name+">","i"));return match?decodeXml(match[1]):"";}
 function linkValue(block){
