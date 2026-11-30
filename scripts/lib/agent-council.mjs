@@ -83,7 +83,7 @@ export function runSpecialistCouncil(signal, roles = SPECIALIST_ROLES) {
   if (!signal || typeof signal !== "object" || !Array.isArray(roles) || roles.length === 0) {
     throw new TypeError("A signal and specialist role list are required");
   }
-  if (roles.length > 8) throw new TypeError("One to eight specialist roles are supported");
+  if (roles.length > 8) throw new TypeError("Only one to eight specialist roles are supported");
   const outputs = [], seen = new Set();
   for (const role of roles) {
     if (!role || typeof role.id !== "string" || !/^[a-z0-9-]{1,40}$/.test(role.id) || seen.has(role.id) || typeof role.name !== "string" || role.name.length > 120 || typeof role.title !== "string" || role.title.length > 120 || typeof role.prompt !== "function") {
