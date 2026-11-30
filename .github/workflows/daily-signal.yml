@@ -55,6 +55,7 @@ jobs:
           node --check scripts/fetch-discoveries.mjs
           node --check scripts/generate.mjs
           node --check scripts/lib/research-status.mjs
+          node --check scripts/lib/research-notebook.mjs
           node -e "JSON.parse(require('node:fs').readFileSync('schemas/research-record.v1.schema.json','utf8'))"
           node -e "JSON.parse(require('node:fs').readFileSync('schemas/agent-task.v1.schema.json','utf8'))"
           node -e "JSON.parse(require('node:fs').readFileSync('schemas/agent-result.v1.schema.json','utf8'))"
