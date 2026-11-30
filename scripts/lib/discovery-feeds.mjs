@@ -39,7 +39,7 @@ export async function fetchDiscoveryFeeds({sources=DISCOVERY_FEEDS,fetchImpl=glo
   try{
    const response=await fetchImpl(source.url,{headers:{Accept:"application/rss+xml, application/atom+xml, application/xml, text/xml"},signal:AbortSignal.timeout(timeoutMs)});
    if(!response||!response.ok)throw new Error("HTTP "+(response?.status||"request failed"));
-   const items=parseDiscoveryFeed(await response.text(),source);
+   const items=parseDiscoveryFeed(await response.text(),source,{limit:50});
    return {sourceId:source.id,status:"ok",items};
   }catch(error){return {sourceId:source.id,status:"unavailable",error:String(error?.message||error).slice(0,240),items:[]};}
  }));
