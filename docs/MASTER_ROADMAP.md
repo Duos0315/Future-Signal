@@ -131,22 +131,29 @@ Expand to regional and global comparisons only after source coverage and methodo
 
 ## Technology and discovery completion track
 
-**Implementation branch:** feat/digital-universe-completion. The following capabilities have been added in this branch; they remain release-pending until the pull-request checks and review pass.
+**Release status:** Merged into main through PR #3 (commit 74a9f1c, 2026-11-30). Pull-request CI passed: 43 tests, 0 failures. The scheduled public-feed workflow still requires its first successful live run.
 
 - Searchable curated Technology Atlas covering AI, robotics, quantum technologies, IoT, electronics, nanotechnology, energy/climate, space and biotechnology.
 - Interactive conceptual graph with explicit, explained cross-field links.
 - Frontier questions with a visible warning that prompts do not establish originality or absence of prior research.
 - Scheduled RSS/Atom ingestion for selected arXiv, NASA and NIST public feeds. Entries are source-linked leads and remain unreviewed.
+- Sequential NOVA → ATLAS → ECHO → FORGE specialist handoffs.
 - Versioned external agent task/result JSON schemas, task export and untrusted result import validation.
-- Shared CSV serialization that quotes commas, quotes and embedded newlines while keeping CSV and JSON exports separate.
-- Pull-request CI and safer workflow branch boundaries.
+- Provenance-aware research-record contract separating knowledge, data and evidence states.
+- Shared CSV serialization that quotes commas, quotes and embedded newlines, mitigates spreadsheet formula injection, and keeps CSV and JSON exports separate.
+- Pull-request CI and main-only daily publishing workflow boundary.
 
 These are bounded static-site capabilities, not autonomous scientific discovery. They do not provide full-text literature review, semantic novelty detection, external agent execution, a persistent backend or independent verification.
 
 ## Current verified baseline
 
-The existing main branch contains:
+The current main branch contains:
 - Static HTML/CSS/JavaScript frontend.
+- Searchable nine-field Technology Atlas and interactive conceptual cross-field graph.
+- Frontier research prompts, with no unsupported originality claims.
+- Scheduled RSS/Atom source-lead collector for selected arXiv, NASA and NIST feeds (first live snapshot pending).
+- Versioned external agent task/result exchange and provenance-aware research record contracts.
+- Sequential deterministic specialist handoffs.
 - Deterministic daily hypothesis-prompt generator and rolling archive.
 - Three synthetic experiment families: network, swarm and bounded-resource/energy.
 - Paired deterministic baseline/intervention comparisons and sensitivity analysis.
@@ -155,7 +162,7 @@ The existing main branch contains:
 - GitHub Actions generation and regression workflow.
 - GitHub Issue Forms for proposals and bug reports.
 
-The current main branch does **not** provide a permanent backend, shared identity, multiplayer state, autonomous literature review, validated real-world forecasts or independently verified discoveries. The new Technology Atlas, feed collector and agent interchange are being proposed separately on the implementation branch and must not be described as released until merged and deployed.
+The current platform does **not** provide a permanent backend, shared identity, multiplayer state, autonomous literature review, semantic novelty detection, validated real-world forecasts or independently verified discoveries. Feed records are source-linked leads until human review; the field graph is conceptual, not an empirical citation or causal graph. The repository is public but currently has no LICENSE file, so open-source reuse rights remain pending an owner-selected license.
 
 ## Change control
 
