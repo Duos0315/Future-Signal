@@ -1,9 +1,9 @@
-import { TECHNOLOGY_FIELDS, FRONTIER_NOTICE } from "./scripts/lib/technology-catalog.mjs";
+import { TECHNOLOGY_FIELDS, TECHNOLOGY_GRAPH_POSITIONS, FRONTIER_NOTICE } from "./scripts/lib/technology-catalog.mjs";
 import { createAgentTask, validateAgentResult } from "./scripts/lib/agent-exchange.mjs";
 import { DISCOVERY_FEEDS } from "./scripts/lib/discovery-feeds.mjs";
 const $=id=>document.getElementById(id),NS="http://www.w3.org/2000/svg";
 let activeField=TECHNOLOGY_FIELDS[0],visibleFields=[...TECHNOLOGY_FIELDS];
-const graphPositions={ai:[135,100],robotics:[335,72],quantum:[570,82],iot:[770,160],electronics:[610,280],nanotech:[365,290],energy:[125,275],space:[790,310]};
+const graphPositions=TECHNOLOGY_GRAPH_POSITIONS;
 const escapeHtml=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function renderNetwork(){
  const svg=$("technology-network");if(!svg)return;svg.replaceChildren();
