@@ -153,13 +153,13 @@ The current main branch contains:
 - Static HTML/CSS/JavaScript frontend.
 - Searchable nine-field Technology Atlas and interactive conceptual cross-field graph.
 - Frontier research prompts, with no unsupported originality claims.
-- Scheduled RSS/Atom source-lead collector for selected arXiv, NASA and NIST feeds (first live snapshot pending).
+- Scheduled RSS/Atom source-lead collector for selected arXiv, NASA and NIST feeds. The checked-in snapshot retrieved 2026-11-30 05:24 UTC contains 100 retained leads; the latest run recorded 50 arXiv, 3 NASA and 40 NIST items, all marked unreviewed.
 - Versioned external agent task/result exchange and provenance-aware research record contracts.
 - Sequential deterministic specialist handoffs.
 - Deterministic daily hypothesis-prompt generator and rolling archive.
 - Three synthetic experiment families: network, swarm and bounded-resource/energy.
 - Paired deterministic baseline/intervention comparisons and sensitivity analysis.
-- Browser-local universe progress, missions, blueprints and evidence entries.
+- Browser-local universe progress, missions, blueprints, evidence entries and eleven permanent Mission Arcade achievements.
 - World Bank Indicators API v2 data explorer with CSV/JSON exports.
 - GitHub Actions generation and regression workflow.
 - GitHub Issue Forms for proposals and bug reports.
