@@ -92,3 +92,8 @@ test("published task and result schemas are valid JSON and versioned",async()=>{
  assert.ok(task.required.includes("permissions"));
  assert.ok(result.required.includes("findings"));
 });
+
+test("every conceptual technology edge resolves to a known field",()=>{
+ const ids=new Set(TECHNOLOGY_FIELDS.map(field=>field.id));
+ for(const field of TECHNOLOGY_FIELDS)for(const edge of field.connections)assert.ok(ids.has(edge.fieldId),field.id+" -> "+edge.fieldId);
+});
