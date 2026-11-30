@@ -8,10 +8,10 @@ export function decodeXml(value=""){
  return String(value).replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,"$1").replace(/<[^>]*>/g," ").replace(/&#(x[0-9a-f]+|[0-9]+);/gi,(_,n)=>{const code=n[0].toLowerCase()==="x"?parseInt(n.slice(1),16):parseInt(n,10);try{return String.fromCodePoint(code);}catch{return "";}}).replace(/&([a-z]+);/gi,(m,n)=>Object.prototype.hasOwnProperty.call(ENTITIES,n.toLowerCase())?ENTITIES[n.toLowerCase()]:m).replace(/\s+/g," ").trim();
 }
 function tagValue(block,name){const match=block.match(new RegExp("<"+name+"(?:\\s[^>]*)?>([\\s\\S]*?)<\\/"+name+">","i"));return match?decodeXml(match[1]):"";}
-function linkValue(block){
+function linkValue(block,attributes=""){
  const atom=block.match(/<link\b[^>]*href=["']([^"']+)["'][^>]*\/?\s*>/i);if(atom)return atom[1].trim();
- const rdf=block.match(/<item\b[^>]*\brdf:about=["']([^"']+)["']/i);if(rdf)return rdf[1].trim();
- const about=block.match(/<item\b[^>]*\babout=["']([^"']+)["']/i);if(about)return about[1].trim();
+ const rdf=attributes.match(/\brdf:about=["']([^"']+)["']/i);if(rdf)return rdf[1].trim();
+ const about=attributes.match(/\babout=["']([^"']+)["']/i);if(about)return about[1].trim();
  return tagValue(block,"link")||tagValue(block,"id")||tagValue(block,"guid");
 }
 export function parseDiscoveryFeed(xml,source,{limit=30}={}){
