@@ -100,7 +100,7 @@ npm run fetch:discoveries
 - `data/discoveries.json` — source-linked, unreviewed discovery leads
 - `schemas/` — versioned external agent task/result JSON schemas
 - `tests/` — zero-dependency Node.js regression tests
-- `scripts/browser-smoke.mjs` — Chromium end-to-end smoke tests for the main user journeys (run in pull-request CI)
+- `scripts/browser-smoke.mjs` — cross-engine end-to-end smoke suite for Chromium, Firefox and WebKit (run in pull-request CI)
 - `scripts/lib/discovery-network.mjs` — typed graph builder for explicit field, archive, research-record and source relationships
 - `docs/TECHNOLOGY_UNIVERSE.md` — technology atlas and graph semantics
 - `docs/DISCOVERY_FEEDS.md` — source ingestion and review policy
