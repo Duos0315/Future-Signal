@@ -9,6 +9,7 @@ import {createAgentTask,validateAgentTask,validateAgentResult,TASK_SCHEMA,RESULT
 import {DISCOVERY_FEEDS,parseDiscoveryFeed,decodeXml,fetchDiscoveryFeeds,mergeDiscoveryItems} from "../scripts/lib/discovery-feeds.mjs";
 import {parseResearchSources,validateResearchBackup,mergeResearchRecords} from "../scripts/lib/research-notebook.mjs";
 import {ARCADE_ACHIEVEMENTS,evaluateAchievements,getAchievementStatus} from "../scripts/lib/mission-arcade.mjs";
+import {buildDiscoveryNetwork} from "../scripts/lib/discovery-network.mjs";
 
 test("technology atlas has unique fields, topics, frontier prompts and HTTPS sources",()=>{
  assert.equal(validateTechnologyCatalog(),true);
@@ -312,4 +313,35 @@ test("technology graph has one safe coordinate for every catalog field",()=>{
  assert.equal(validateTechnologyGraphPositions(TECHNOLOGY_FIELDS,{...TECHNOLOGY_GRAPH_POSITIONS,biotech:undefined}),false);
  assert.equal(validateTechnologyGraphPositions(TECHNOLOGY_FIELDS,{...TECHNOLOGY_GRAPH_POSITIONS,unknown:[100,100]}),false);
  assert.equal(validateTechnologyGraphPositions(TECHNOLOGY_FIELDS,{...TECHNOLOGY_GRAPH_POSITIONS,biotech:[900,900]}),false);
+});
+
+
+test("discovery network connects only explicit field, archive and user-record relationships",()=>{
+ const fields=[
+  {id:"ai",short:"AI",name:"Artificial intelligence",connections:[{fieldId:"robotics",relationship:"conceptual",reason:"Shared planning methods."}]},
+  {id:"robotics",short:"ROBOTICS",name:"Robotics",connections:[{fieldId:"ai",relationship:"conceptual",reason:"Shared planning methods."}]}
+ ];
+ const record={schemaVersion:"1.0.0",recordId:"FS-REC-GRAPH1",fieldId:"ai",createdAt:"2026-11-30T00:00:00.000Z",knowledgeState:"KNOWN_UNKNOWN",dataStatus:"OBSERVED",evidenceStatus:"UNREVIEWED",statement:"A research question with an attached source",sources:[{title:"Dataset source",url:"https://example.org/dataset"},{title:"Paper source",url:"https://example.org/paper"}],provenance:{inputRecordIds:[],assumptions:[],isRealObservation:true,isSynthetic:false},limitations:["Source content has not been independently checked."]};
+ const graph=buildDiscoveryNetwork({technologyFields:fields,archiveItems:[{id:"FS-1",title:"Daily signal",domain:"AI SYSTEMS"}],researchRecords:[record]});
+ assert.equal(graph.summary.fields,2);
+ assert.equal(graph.summary.signals,1);
+ assert.equal(graph.summary.domains,1);
+ assert.equal(graph.summary.researchRecords,1);
+ assert.equal(graph.summary.sources,2);
+ assert.equal(graph.summary.conceptualLinks,1);
+ assert.equal(graph.summary.classificationLinks,1);
+ assert.equal(graph.summary.recordFieldLinks,1);
+ assert.equal(graph.summary.sourceLinks,2);
+ assert.ok(graph.edges.every(edge=>["CONCEPTUAL_FIELD_LINK","CLASSIFIED_AS","RECORDED_IN_FIELD","CITES_USER_SOURCE"].includes(edge.type)));
+ assert.ok(graph.edges.some(edge=>edge.type==="CITES_USER_SOURCE"&&edge.label.includes("not independently verified")));
+});
+
+test("discovery network rejects invalid records, unknown field links and oversized graph limits",()=>{
+ const fields=[{id:"ai",name:"AI",short:"AI",connections:[]}];
+ const invalid={recordId:"invalid"};
+ const graph=buildDiscoveryNetwork({technologyFields:fields,researchRecords:[invalid],archiveItems:[{id:"FS-2",domain:"AI"}]});
+ assert.equal(graph.summary.researchRecords,0);
+ assert.equal(graph.summary.recordFieldLinks,0);
+ assert.throws(()=>buildDiscoveryNetwork({limits:{archive:101}}),/Invalid graph limit/);
+ assert.throws(()=>buildDiscoveryNetwork({archiveItems:"not-an-array"}),/arrays/);
 });
