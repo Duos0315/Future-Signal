@@ -10,7 +10,7 @@ FUTURE//SIGNAL is a static digital research and learning ecosystem designed for 
 - **Discovery Network:** a typed research graph connecting curated technology fields, explicit archive classifications, browser-local research records and user-attached sources. Every edge has a named relationship type; no causal or evidence-strength link is inferred.
 - **Mission Arcade:** daily scan, prototype and discovery missions, local XP progression, eleven permanent achievements, named system blueprints and stress tests.
 - **Simulation Lab:** three deterministic browser-side teaching models — network resilience, swarm exploration and bounded-resource/energy resilience. Runs use seeded trials and support baseline comparisons, one-factor sensitivity analysis, CSV export, JSON reproducibility records and shareable setup URLs.
-- **Agent Collaboration:** four deterministic, transparent specialist roles — NOVA / Scout, ATLAS / Systems Architect, ECHO / Skeptic and FORGE / Builder. Each role receives the earlier handoffs in sequence; they are rule-based software roles, not LLMs or autonomous external workers.
+- **Agent Collaboration:** four deterministic specialist roles — NOVA / Scout, ATLAS / Systems Architect, ECHO / Skeptic and FORGE / Builder — with structured frontier maps, system maps, falsification plans and controlled-test blueprints. A completeness gate checks research-plan structure, never scientific validity. These are rule-based software roles, not LLMs or autonomous external workers.
 - **Daily Discoveries:** scheduled collection of source-linked RSS/Atom research leads from selected arXiv, NASA and NIST feeds. Feed items are unreviewed leads, not verified discoveries; preprints may not be peer reviewed.
 - **Agent Export:** versioned JSON task and result schemas. Export a research task for an external agent, import a result for structural checks and human review. This is not a remote execution API or agent runtime.
 - **Research provenance contract:** separate knowledge states (established, known unknown, unmapped, potential unexplored, anomaly), data states (observed, derived, imputed, synthetic, hypothetical, unknown) and evidence review states.
@@ -89,7 +89,7 @@ npm run fetch:discoveries
 - `app.js`, `universe.js`, `data-explorer.js`, `technology-universe.js`, `research-notebook.js` — signals, simulations, universe, trend explorer, technology atlas, research notebook, typed discovery graph and agent exchange
 - `scripts/lib/mission-arcade.mjs` — permanent achievement rules and XP rewards
 - `scripts/lib/technology-catalog.mjs` — technology field catalogue and conceptual graph
-- `scripts/lib/agent-council.mjs` — sequential specialist handoff orchestration
+- `scripts/lib/agent-council.mjs` — sequential specialist handoffs, structured deliverables and a non-validation plan completeness gate
 - `scripts/lib/agent-exchange.mjs` — task/result validation contracts
 - `scripts/lib/research-status.mjs`, `scripts/lib/research-notebook.mjs`, `scripts/lib/series-analysis.mjs` and `schemas/research-record.v1.schema.json` — research provenance, validated multi-source notebook backups, annual trend analysis and knowledge/data/evidence states
 - `scripts/lib/discovery-feeds.mjs`, `scripts/fetch-discoveries.mjs` — public RSS/Atom ingestion
