@@ -99,7 +99,7 @@ try {
   assert.equal(await page.locator("#knowledge-graph-details").isVisible(), true, "mobile graph relationships remain readable");
 
   assert.deepEqual(pageErrors, [], "browser page must not emit uncaught JavaScript errors");
-  process.stdout.write("Browser smoke passed on ${browserName}: Technology Atlas, Agent Council, Mission Arcade, Simulation CSV/JSON, Research Notebook, backup import/export and mobile graph accessibility.\n");
+  process.stdout.write(`Browser smoke passed on ${browserName}: Technology Atlas, Agent Council, Mission Arcade, Simulation CSV/JSON, Research Notebook, backup import/export and mobile graph accessibility.\n`);
 } finally {
   await browser.close();
   await new Promise(resolveClose => server.close(resolveClose));
