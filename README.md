@@ -1,6 +1,6 @@
 # FUTURE//SIGNAL
 
-**A free, open-source, browser-based technology universe for exploring research frontiers, testing ideas and understanding possible futures.**
+**A free, public, browser-based technology universe for exploring research frontiers, testing ideas and understanding possible futures.**
 
 FUTURE//SIGNAL is a static digital research and learning ecosystem designed for GitHub Pages and GitHub Free. It combines a curated technology atlas, deterministic specialist roles, interactive missions, reproducible teaching simulations, source-linked public research leads, an evidence-aware discovery workflow and open JSON exchange formats.
 
@@ -107,4 +107,4 @@ Use the repository's **Propose a signal** issue form for a testable question, hy
 
 ## License and attribution
 
-Check the repository's license file and the original terms for each external dataset, publication or feed before reuse. Source links are provided for discovery and attribution; they do not imply endorsement.
+The repository currently has no project license file. It is publicly viewable, but do not assume the source code is licensed for reuse or redistribution until the owner selects and adds a license. Third-party datasets, publications and feeds retain their own terms. Source links do not imply endorsement.
