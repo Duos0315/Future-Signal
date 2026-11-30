@@ -131,7 +131,7 @@ Expand to regional and global comparisons only after source coverage and methodo
 
 ## Technology and discovery completion track
 
-**Release status:** Merged into main through PR #3 (commit 74a9f1c, 2026-11-30). Pull-request CI passed: 43 tests, 0 failures. The public-feed workflow has completed live refreshes (2026-11-30). The latest snapshot contains 100 retained source-linked leads (snapshot cap 100); the latest successful collection reports 30 arXiv AI/robotics/quantum leads, 3 NASA leads and 30 NIST leads. The three-source refresh succeeded after consolidating arXiv into one Atom API request. The collector now requests and parses up to 50 arXiv entries per refresh.
+**Release status:** Merged into main through PR #3 (commit 74a9f1c, 2026-11-30). Pull-request CI passed: 43 tests, 0 failures. The public-feed workflow has completed live refreshes (2026-11-30). The latest snapshot contains 100 retained source-linked leads (snapshot cap 100); the latest successful collection reports 50 combined arXiv AI/robotics/quantum leads, 3 NASA leads and 40 NIST leads. The three-source refresh succeeded after consolidating arXiv into one Atom API request. The collector requests and parses up to 50 arXiv entries per refresh; retained snapshot records are deduplicated by canonical URL and capped at 100.
 
 - Searchable curated Technology Atlas covering AI, robotics, quantum technologies, IoT, electronics, nanotechnology, energy/climate, space and biotechnology.
 - Interactive conceptual graph with explicit, explained cross-field links.
