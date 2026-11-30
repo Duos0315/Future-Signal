@@ -4,7 +4,7 @@ import {readFile} from "node:fs/promises";
 import {toCsv} from "../scripts/lib/csv.mjs";
 import {SPECIALIST_ROLES,runSpecialistCouncil} from "../scripts/lib/agent-council.mjs";
 import {validateResearchRecord} from "../scripts/lib/research-status.mjs";
-import {TECHNOLOGY_FIELDS,validateTechnologyCatalog} from "../scripts/lib/technology-catalog.mjs";
+import {TECHNOLOGY_FIELDS,TECHNOLOGY_GRAPH_POSITIONS,validateTechnologyCatalog,validateTechnologyGraphPositions} from "../scripts/lib/technology-catalog.mjs";
 import {createAgentTask,validateAgentTask,validateAgentResult,TASK_SCHEMA,RESULT_SCHEMA} from "../scripts/lib/agent-exchange.mjs";
 import {DISCOVERY_FEEDS,parseDiscoveryFeed,decodeXml,fetchDiscoveryFeeds,mergeDiscoveryItems} from "../scripts/lib/discovery-feeds.mjs";
 import {parseResearchSources,validateResearchBackup,mergeResearchRecords} from "../scripts/lib/research-notebook.mjs";
@@ -279,4 +279,13 @@ test("research record merge deduplicates by ID and only accepts validated record
  assert.equal(merged.length,1);
  assert.equal(merged[0].statement,"Updated statement");
  assert.throws(()=>mergeResearchRecords([base],[{...updated,dataStatus:"SYNTHETIC"}]),/validated research records/);
+});
+
+
+test("technology graph has one safe coordinate for every catalog field",()=>{
+ assert.equal(validateTechnologyGraphPositions(),true);
+ assert.deepEqual(Object.keys(TECHNOLOGY_GRAPH_POSITIONS).sort(),TECHNOLOGY_FIELDS.map(field=>field.id).sort());
+ assert.equal(validateTechnologyGraphPositions(TECHNOLOGY_FIELDS,{...TECHNOLOGY_GRAPH_POSITIONS,biotech:undefined}),false);
+ assert.equal(validateTechnologyGraphPositions(TECHNOLOGY_FIELDS,{...TECHNOLOGY_GRAPH_POSITIONS,unknown:[100,100]}),false);
+ assert.equal(validateTechnologyGraphPositions(TECHNOLOGY_FIELDS,{...TECHNOLOGY_GRAPH_POSITIONS,biotech:[900,900]}),false);
 });
