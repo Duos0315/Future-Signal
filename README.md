@@ -14,7 +14,8 @@ FUTURE//SIGNAL is a static digital research and learning ecosystem designed for 
 - **Daily Discoveries:** scheduled collection of source-linked RSS/Atom research leads from selected arXiv, NASA and NIST feeds. Feed items are unreviewed leads, not verified discoveries; preprints may not be peer reviewed.
 - **Agent Export:** versioned JSON task and result schemas. Export a research task for an external agent, import a result for structural checks and human review. This is not a remote execution API or agent runtime.
 - **Research provenance contract:** separate knowledge states (established, known unknown, unmapped, potential unexplored, anomaly), data states (observed, derived, imputed, synthetic, hypothetical, unknown) and evidence review states.
-- **Public Data Explorer:** retrieve selected World Development Indicators through the official World Bank API v2 with source URL, retrieval time, observation coverage, missing values, CSV and JSON export.
+- **Public Data Explorer:** retrieve selected World Development Indicators through the official World Bank API v2 with source URL, retrieval time, observation coverage, missing values, descriptive trend statistics, an accessible annual chart, CSV and JSON export.
+- **Research Notebook:** create locally stored, provenance-aware records for observations, derived values, imputations, synthetic runs, hypothetical scenarios and unknowns. Export individual or complete research records as JSON.
 - **Archive and evidence trail:** daily signal history, saved signals, local discovery log, user-submitted evidence references, world-record backup/restore and GitHub Issue Forms for community proposals.
 
 ## The research loop
@@ -85,11 +86,11 @@ npm run fetch:discoveries
 ## Project map
 
 - `index.html`, `styles.css` — accessible, responsive application interface
-- `app.js`, `universe.js`, `data-explorer.js`, `technology-universe.js` — signals, simulations, universe, data explorer, technology atlas and agent exchange
+- `app.js`, `universe.js`, `data-explorer.js`, `technology-universe.js`, `research-notebook.js` — signals, simulations, universe, trend explorer, technology atlas, research notebook and agent exchange
 - `scripts/lib/technology-catalog.mjs` — technology field catalogue and conceptual graph
 - `scripts/lib/agent-council.mjs` — sequential specialist handoff orchestration
 - `scripts/lib/agent-exchange.mjs` — task/result validation contracts
-- `scripts/lib/research-status.mjs` and `schemas/research-record.v1.schema.json` — research provenance and knowledge/data/evidence states
+- `scripts/lib/research-status.mjs`, `scripts/lib/series-analysis.mjs` and `schemas/research-record.v1.schema.json` — research provenance, annual trend analysis and knowledge/data/evidence states
 - `scripts/lib/discovery-feeds.mjs`, `scripts/fetch-discoveries.mjs` — public RSS/Atom ingestion
 - `scripts/lib/csv.mjs` — CSV-safe export serialization
 - `scripts/lib/worldbank.mjs` — World Bank Indicators API v2 adapter
