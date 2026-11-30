@@ -176,3 +176,13 @@ test("discovery merge deduplicates canonical URLs and prefers fresh source metad
  assert.equal(merged[0].title,"Updated title");
  assert.throws(()=>mergeDiscoveryItems({},[]),/collections must be arrays/);
 });
+
+test("combined arXiv research feed is one bounded multi-category API request",()=>{
+ const source=DISCOVERY_FEEDS.find(x=>x.id==="arxiv-frontier");
+ assert.ok(source);
+ const url=new URL(source.url);
+ assert.equal(url.hostname,"export.arxiv.org");
+ assert.equal(url.searchParams.get("max_results"),"50");
+ const query=url.searchParams.get("search_query");
+ for(const category of ["cs.AI","cs.RO","quant-ph"])assert.ok(query.includes(category));
+});
