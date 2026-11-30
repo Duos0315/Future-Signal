@@ -105,3 +105,9 @@ test("specialist council implements sequential handoffs rather than isolated pro
  assert.match(universe,/const prior=outputs\.map/);
  assert.match(universe,/not a scientific discovery/);
 });
+
+test("discovery parser rejects HTML error pages and unbounded item limits",()=>{
+ const source=DISCOVERY_FEEDS[0];
+ assert.throws(()=>parseDiscoveryFeed("<html>rate limited</html>",source),/not RSS\/Atom XML/);
+ assert.throws(()=>parseDiscoveryFeed("<rss></rss>",source,{limit:1000}),/limit must be/);
+});
