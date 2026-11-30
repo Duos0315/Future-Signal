@@ -41,4 +41,4 @@ $("import-world-file").addEventListener("change",function(event){
 });
 $("export-world").addEventListener("click",()=>{state.exportCount+=1;save();const data={product:"FUTURE//SIGNAL",schemaVersion:2,exportedAt:new Date().toISOString(),world:{...state,stage:stage()},notice:"Local browser progression export. Agent roles are deterministic, evidence is unverified, and experiments are synthetic; no cloud account or multiplayer state."},url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download="future-signal-world-"+today+".json";a.click();URL.revokeObjectURL(url);});
 window.addEventListener("future-signal:updated",render);
-render();
+save();
