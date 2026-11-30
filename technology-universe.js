@@ -15,7 +15,8 @@ function renderNetwork(){
   const title=document.createElementNS(NS,"title");title.textContent=field.name+" ↔ "+TECHNOLOGY_FIELDS.find(x=>x.id===edge.fieldId).name+": "+edge.reason;line.append(title);svg.append(line);
  }
  for(const field of TECHNOLOGY_FIELDS){
-  const [x,y]=graphPositions[field.id],group=document.createElementNS(NS,"g");group.setAttribute("class","technology-node"+(field.id===activeField.id?" active":""));group.setAttribute("role","button");group.setAttribute("tabindex","0");group.setAttribute("aria-label","Explore "+field.name);
+  const position=graphPositions[field.id];if(!position)continue;
+  const [x,y]=position,group=document.createElementNS(NS,"g");group.setAttribute("class","technology-node"+(field.id===activeField.id?" active":""));group.setAttribute("role","button");group.setAttribute("tabindex","0");group.setAttribute("aria-label","Explore "+field.name);
   const circle=document.createElementNS(NS,"circle");circle.setAttribute("cx",x);circle.setAttribute("cy",y);circle.setAttribute("r","35");
   const label=document.createElementNS(NS,"text");label.setAttribute("x",x);label.setAttribute("y",y+4);label.textContent=field.short;
   const title=document.createElementNS(NS,"title");title.textContent=field.name;group.append(circle,label,title);
