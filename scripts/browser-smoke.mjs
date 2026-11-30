@@ -58,9 +58,9 @@ try {
         id, impact, help, targets: nodes.map(node => node.target)
       }));
     });
-    const critical = audit.filter(item => item.impact === "critical");
+    const blocking = audit.filter(item => item.impact === "critical" || item.impact === "serious");
     process.stdout.write("Accessibility audit (Chromium, WCAG 2.0/2.1/2.2 A/AA): " + JSON.stringify(audit) + "\n");
-    assert.equal(critical.length, 0, "automated accessibility audit must have no critical violations");
+    assert.equal(blocking.length, 0, "automated accessibility audit must have no critical or serious violations");
   }
   assert.equal(await page.locator("#technology-network .technology-node").count(), 9, "all nine technology fields must render in the atlas graph");
 
