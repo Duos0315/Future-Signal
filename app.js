@@ -42,9 +42,9 @@ function renderKnowledgeGraph(){
   else ctx.bezierCurveTo(a.x+(b.x-a.x)*.35,a.y,b.x-(b.x-a.x)*.35,b.y,b.x,b.y);
   ctx.strokeStyle=edgeColors[edge.type]||"#8290a155";ctx.stroke();
  }
- const headings=[["TECHNOLOGY FIELDS",20],["ARCHIVE / DOMAIN",285],["ARCHIVE SIGNALS",545],["USER RESEARCH",285],["ATTACHED SOURCES",715]];
  ctx.font="9px monospace";ctx.fillStyle="#8290a1";
- for(const [label,x] of headings)ctx.fillText(label,x,groups[label==="TECHNOLOGY FIELDS"?"field":label==="ARCHIVE / DOMAIN"?"domain":label==="ARCHIVE SIGNALS"?"signal":label==="USER RESEARCH"?"research":"source"].length&&["USER RESEARCH","ATTACHED SOURCES"].includes(label)?270:20);
+ ctx.fillText("TECHNOLOGY FIELDS",20,20);ctx.fillText("ARCHIVE DOMAINS",285,20);ctx.fillText("ARCHIVE SIGNALS",545,20);
+ ctx.fillText("LOCAL RESEARCH",285,270);ctx.fillText("ATTACHED SOURCES",715,270);
  const nodeColors={field:"#a995ff",domain:"#a995ff",signal:"#61e6d2",research:"#f2b66d",source:"#8ab8e8"};
  for(const node of graph.nodes){
   const p=positions.get(node.id);if(!p)continue;
@@ -60,7 +60,9 @@ function renderKnowledgeGraph(){
  if(details){
   details.replaceChildren();
   const list=document.createElement("ul");
-  for(const edge of graph.edges.slice(0,12)){
+  const relationOrder=["CLASSIFIED_AS","RECORDED_IN_FIELD","CITES_USER_SOURCE","CONCEPTUAL_FIELD_LINK"];
+  const accessibleEdges=relationOrder.flatMap(type=>graph.edges.filter(edge=>edge.type===type).slice(0,3)).slice(0,12);
+  for(const edge of accessibleEdges){
    const from=graph.nodes.find(node=>node.id===edge.from),to=graph.nodes.find(node=>node.id===edge.to);
    const item=document.createElement("li");item.textContent=(from?.label||edge.from)+" — "+edge.type.replaceAll("_"," ")+" → "+(to?.label||edge.to);list.append(item);
   }
