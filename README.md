@@ -15,7 +15,7 @@ FUTURE//SIGNAL is a static digital research and learning ecosystem designed for 
 - **Agent Export:** versioned JSON task and result schemas. Export a research task for an external agent, import a result for structural checks and human review. This is not a remote execution API or agent runtime.
 - **Research provenance contract:** separate knowledge states (established, known unknown, unmapped, potential unexplored, anomaly), data states (observed, derived, imputed, synthetic, hypothetical, unknown) and evidence review states.
 - **Public Data Explorer:** retrieve selected World Development Indicators through the official World Bank API v2 with source URL, retrieval time, observation coverage, missing values, descriptive trend statistics, an accessible annual chart, CSV and JSON export.
-- **Research Notebook:** create locally stored, provenance-aware records for observations, derived values, imputations, synthetic runs, hypothetical scenarios and unknowns. Export individual or complete research records as JSON.
+- **Research Notebook:** create locally stored, provenance-aware records for observations, derived values, imputations, synthetic runs, hypothetical scenarios and unknowns. Export and restore validated research backups as JSON, with multiple source references per record.
 - **Archive and evidence trail:** daily signal history, saved signals, local discovery log, user-submitted evidence references, world-record backup/restore and GitHub Issue Forms for community proposals.
 
 ## The research loop
