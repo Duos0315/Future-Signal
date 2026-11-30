@@ -9,8 +9,9 @@ function parseLines(value){return value.split("\n").map(x=>x.trim()).filter(Bool
 function parseSources(value){
  const lines=parseLines(value);if(lines.length>20)throw new Error("A research record can contain at most 20 sources.");
  return lines.map((line,index)=>{
-  const [title,url,type="unspecified"]=line.split("|").map(x=>x.trim());
-  if(!title||!url)throw new Error("Source line "+(index+1)+" must use: title | https://source.example | source type");
+  const parts=line.split("|").map(x=>x.trim());if(parts.length<2||parts.length>3)throw new Error("Source line "+(index+1)+" must contain a title, URL and optional source type.");
+  const [title,url,type="unspecified"]=parts;
+  if(!title||!url||url.length>2000)throw new Error("Source line "+(index+1)+" must use: title | https://source.example | source type");
   let parsed;try{parsed=new URL(url);}catch{throw new Error("Source line "+(index+1)+" has an invalid URL.");}
   if(parsed.protocol!=="https:"||!parsed.hostname||parsed.username||parsed.password)throw new Error("Source line "+(index+1)+" must use a safe HTTPS URL without credentials.");
   return {title,url:parsed.href,sourceType:type.slice(0,100)};
