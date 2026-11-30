@@ -97,3 +97,11 @@ test("every conceptual technology edge resolves to a known field",()=>{
  const ids=new Set(TECHNOLOGY_FIELDS.map(field=>field.id));
  for(const field of TECHNOLOGY_FIELDS)for(const edge of field.connections)assert.ok(ids.has(edge.fieldId),field.id+" -> "+edge.fieldId);
 });
+
+test("specialist council implements sequential handoffs rather than isolated prompts",async()=>{
+ const universe=await readFile("universe.js","utf8");
+ assert.match(universe,/prompt:\(s,prior\)=>/);
+ assert.match(universe,/prior\.map\(x=>x\.name/);
+ assert.match(universe,/const prior=outputs\.map/);
+ assert.match(universe,/not a scientific discovery/);
+});
