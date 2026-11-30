@@ -24,7 +24,7 @@
 | Area | Status | Evidence / next step |
 |---|---|---|
 | Software regression tests | **Implemented** | Node test suite and pull-request CI cover core models, provenance, feeds, graph relationships, exports and specialist handoffs. |
-| Browser end-to-end tests | **Implemented — Chromium verified; Firefox/WebKit gate pending** | The smoke runner now supports Chromium, Firefox and WebKit; pull-request CI is configured as a three-engine matrix for Technology Atlas, Agent Council, Mission Arcade, simulation CSV/JSON, Research Notebook persistence and backup import/export, world export and mobile graph text fallback. | The new Firefox/WebKit matrix is not considered verified until its CI jobs pass. Edge and a full accessibility/screen-reader audit remain outstanding.
+| Browser end-to-end tests | **Implemented — Chromium, Firefox and WebKit verified** | Pull-request CI passes the same smoke suite in Chromium, Firefox and WebKit: Technology Atlas, Agent Council, Mission Arcade, simulation CSV/JSON, Research Notebook persistence and backup import/export, world export, and mobile graph text fallback. | Edge and a full accessibility/screen-reader audit remain outstanding.
 | Scientific validation | **Partial / not established** | Software tests and deterministic reproducibility are not empirical validation. Each model needs suitable benchmarks, calibration/held-out data where applicable, uncertainty analysis and independent domain review. |
 | Accessibility | **Partial** | Semantic controls, keyboard support in the Technology Atlas and text alternatives for the graph exist; a complete WCAG audit and assistive-technology test pass remain outstanding. |
 | Security and privacy | **Implemented for current static boundary; review ongoing** | No credentials or remote agent execution; imported results are untrusted; local notebook data stays in browser storage. Continue security review as features evolve. |
@@ -45,7 +45,8 @@ The overall project must **not** be described as a scientifically validated disc
 - [x] CSV and JSON export paths remain separate.
 - [x] Pull-request regression checks pass for merged feature batches.
 - [x] Chromium end-to-end smoke suite for core user journeys.
-- [ ] Verify Firefox and WebKit matrix jobs; add Edge coverage and deeper interaction/accessibility checks.
+- [x] Cross-browser smoke coverage for Chromium, Firefox and WebKit.
+- [ ] Add Edge coverage and complete interaction, automated accessibility and screen-reader checks.
 - [ ] Model-specific benchmark and external validation plans.
 - [ ] Accessibility audit and remediation.
 - [ ] Owner selects and adds a repository license.
