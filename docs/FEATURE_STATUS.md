@@ -24,9 +24,9 @@
 | Area | Status | Evidence / next step |
 |---|---|---|
 | Software regression tests | **Implemented** | Node test suite and pull-request CI cover core models, provenance, feeds, graph relationships, exports and specialist handoffs. |
-| Browser end-to-end tests | **Implemented — Chromium, Firefox and WebKit verified** | Pull-request CI passes the same smoke suite in Chromium, Firefox and WebKit: Technology Atlas, Agent Council, Mission Arcade, simulation CSV/JSON, Research Notebook persistence and backup import/export, world export, and mobile graph text fallback. | Edge and a full accessibility/screen-reader audit remain outstanding.
+| Browser end-to-end tests | **Implemented — Chromium, Firefox and WebKit verified** | Pull-request CI passes the same smoke suite in Chromium, Firefox and WebKit: Technology Atlas, Agent Council, Mission Arcade, simulation CSV/JSON, Research Notebook persistence and backup import/export, world export, and mobile graph text fallback. | Edge coverage and deeper keyboard/assistive-technology journeys remain outstanding.
 | Scientific validation | **Partial / not established** | Software tests and deterministic reproducibility are not empirical validation. Each model needs suitable benchmarks, calibration/held-out data where applicable, uncertainty analysis and independent domain review. |
-| Accessibility | **Partial** | Semantic controls, keyboard support in the Technology Atlas and text alternatives for the graph exist; a complete WCAG audit and assistive-technology test pass remain outstanding. |
+| Accessibility | **Partial — automated gate added** | Chromium pull-request smoke runs axe-core against WCAG 2.0/2.1/2.2 A/AA tags and blocks critical and serious violations; the audit report is emitted in CI logs. Semantic controls, Technology Atlas keyboard support and graph text alternatives also exist. | Automated scan coverage is not a complete conformance claim. Moderate/minor findings still need triage; manual keyboard-only, screen-reader, zoom/reflow and expert WCAG review remain outstanding. |
 | Security and privacy | **Implemented for current static boundary; review ongoing** | No credentials or remote agent execution; imported results are untrusted; local notebook data stays in browser storage. Continue security review as features evolve. |
 | Open-source licensing | **Owner decision required** | Repository is public, but no `LICENSE` file is present. Public visibility alone does not grant reuse rights. The owner must choose and add a license before claiming legally licensed open-source distribution. |
 | Digital FTE / autonomous orchestration | **Deferred by product decision** | Not part of the current Digital Universe scope. Do not build a parallel FTE subsystem unless the owner reopens that decision. |
@@ -46,7 +46,8 @@ The overall project must **not** be described as a scientifically validated disc
 - [x] Pull-request regression checks pass for merged feature batches.
 - [x] Chromium end-to-end smoke suite for core user journeys.
 - [x] Cross-browser smoke coverage for Chromium, Firefox and WebKit.
-- [ ] Add Edge coverage and complete interaction, automated accessibility and screen-reader checks.
+- [ ] Add Edge coverage and deeper interaction journeys.
+- [ ] Triage axe serious/moderate findings and complete manual keyboard, screen-reader, zoom/reflow and expert WCAG review.
 - [ ] Model-specific benchmark and external validation plans.
-- [ ] Accessibility audit and remediation.
+- [ ] Complete accessibility audit and remediation, including manual assistive-technology testing.
 - [ ] Owner selects and adds a repository license.

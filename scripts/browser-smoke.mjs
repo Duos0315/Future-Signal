@@ -48,6 +48,20 @@ page.on("pageerror", error => pageErrors.push(error.message));
 try {
   await page.goto("http://127.0.0.1:" + address.port + "/", { waitUntil: "domcontentloaded" });
   await page.locator("#technology-network .technology-node").first().waitFor();
+  if (browserName === "chromium") {
+    await page.addScriptTag({ path: resolve(root, "node_modules/axe-core/axe.min.js") });
+    const audit = await page.evaluate(async () => {
+      const result = await axe.run(document, {
+        runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }
+      });
+      return result.violations.map(({ id, impact, help, nodes }) => ({
+        id, impact, help, targets: nodes.map(node => node.target)
+      }));
+    });
+    const blocking = audit.filter(item => item.impact === "critical" || item.impact === "serious");
+    process.stdout.write("Accessibility audit (Chromium, WCAG 2.0/2.1/2.2 A/AA): " + JSON.stringify(audit) + "\n");
+    assert.equal(blocking.length, 0, "automated accessibility audit must have no critical or serious violations");
+  }
   assert.equal(await page.locator("#technology-network .technology-node").count(), 9, "all nine technology fields must render in the atlas graph");
 
   await page.locator("#run-council").click();
