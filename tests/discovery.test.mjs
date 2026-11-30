@@ -1,6 +1,7 @@
 import test from "node:test";
 import {readFile} from "node:fs/promises";
 import {toCsv} from "../scripts/lib/csv.mjs";
+import {SPECIALIST_ROLES,runSpecialistCouncil} from "../scripts/lib/agent-council.mjs";
 import {TECHNOLOGY_FIELDS,validateTechnologyCatalog} from "../scripts/lib/technology-catalog.mjs";
 import {createAgentTask,validateAgentTask,validateAgentResult,TASK_SCHEMA,RESULT_SCHEMA} from "../scripts/lib/agent-exchange.mjs";
 import {DISCOVERY_FEEDS,parseDiscoveryFeed,decodeXml,fetchDiscoveryFeeds} from "../scripts/lib/discovery-feeds.mjs";
@@ -99,12 +100,18 @@ test("every conceptual technology edge resolves to a known field",()=>{
  for(const field of TECHNOLOGY_FIELDS)for(const edge of field.connections)assert.ok(ids.has(edge.fieldId),field.id+" -> "+edge.fieldId);
 });
 
-test("specialist council implements sequential handoffs rather than isolated prompts",async()=>{
- const universe=await readFile("universe.js","utf8");
- assert.match(universe,/prompt:\(s,prior\)=>/);
- assert.match(universe,/prior\.map\(x=>x\.name/);
- assert.match(universe,/const prior=outputs\.map/);
- assert.match(universe,/not a scientific discovery/);
+test("specialist council passes prior outputs through four sequential handoffs",()=>{
+ const signal={domain:"ROBOTICS + ECOLOGY",question:"Can local agents coordinate?",title:"Coordination",variables:["agent count","coverage"],experiment:"Run a grid exploration",caveat:"Synthetic grid model only"};
+ const outputs=runSpecialistCouncil(signal);
+ assert.equal(outputs.length,4);
+ assert.deepEqual(outputs.map(x=>x.id),["scout","systems","skeptic","builder"]);
+ assert.ok(outputs[1].text.includes(outputs[0].text));
+ assert.ok(outputs[2].text.includes(outputs[0].text));
+ assert.ok(outputs[2].text.includes(outputs[1].text));
+ assert.ok(outputs[3].text.includes(outputs[0].text));
+ assert.ok(outputs[3].text.includes(outputs[2].text));
+ assert.ok(SPECIALIST_ROLES.every(x=>x.fallback));
+ assert.throws(()=>runSpecialistCouncil(null),/signal and specialist/);
 });
 
 test("discovery parser rejects HTML error pages and unbounded item limits",()=>{
