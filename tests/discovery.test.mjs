@@ -7,6 +7,7 @@ import {validateResearchRecord} from "../scripts/lib/research-status.mjs";
 import {TECHNOLOGY_FIELDS,validateTechnologyCatalog} from "../scripts/lib/technology-catalog.mjs";
 import {createAgentTask,validateAgentTask,validateAgentResult,TASK_SCHEMA,RESULT_SCHEMA} from "../scripts/lib/agent-exchange.mjs";
 import {DISCOVERY_FEEDS,parseDiscoveryFeed,decodeXml,fetchDiscoveryFeeds,mergeDiscoveryItems} from "../scripts/lib/discovery-feeds.mjs";
+import {parseResearchSources,validateResearchBackup,mergeResearchRecords} from "../scripts/lib/research-notebook.mjs";
 
 test("technology atlas has unique fields, topics, frontier prompts and HTTPS sources",()=>{
  assert.equal(validateTechnologyCatalog(),true);
@@ -235,15 +236,47 @@ test("World Bank explorer renders descriptive trend analysis and keeps CSV and J
 test("research notebook is wired to provenance validation and local-only persistence",async()=>{
  const html=await readFile("index.html","utf8");
  const module=await readFile("research-notebook.js","utf8");
+ const contracts=await readFile("scripts/lib/research-notebook.mjs","utf8");
  for(const id of ["research-record-form","research-data-status","research-statement","research-sources","research-method","research-assumptions","research-unknown-reason","export-research-records","research-record-list"])assert.ok(html.includes('id="'+id+'"'),"missing "+id);
  assert.ok(html.includes('src="research-notebook.js"'));
  assert.ok(module.includes("validateResearchRecord"));
  assert.ok(module.includes("localStorage"));
  assert.ok(module.includes("application/json"));
  assert.ok(module.includes("has not been independently verified"));
- assert.ok(module.includes("parseSources"));
- assert.ok(module.includes("must use a safe HTTPS URL"));
+ assert.ok(module.includes("parseResearchSources"));
+ assert.ok(contracts.includes("parseResearchSources"));
+ assert.ok(contracts.includes("must use a safe HTTPS URL"));
  assert.ok(module.includes("import-research-records"));
- assert.ok(module.includes("incoming.every(validateResearchRecord)"));
+ assert.ok(contracts.includes("records.every(validateResearchRecord)"));
  assert.ok(html.includes('id="import-research-records"'));
+});
+
+
+test("research source parser supports multiple bounded HTTPS sources and optional types",()=>{
+ const sources=parseResearchSources("Primary dataset | https://data.example.org/series | dataset\nPaper | https://example.org/paper");
+ assert.equal(sources.length,2);
+ assert.equal(sources[0].sourceType,"dataset");
+ assert.equal(sources[1].sourceType,"unspecified");
+ assert.throws(()=>parseResearchSources("Unsafe | javascript:alert(1)"),/safe HTTPS/);
+ assert.throws(()=>parseResearchSources("Credential URL | https://user:pass@example.org/data"),/safe HTTPS/);
+ assert.throws(()=>parseResearchSources("Duplicate A | https://example.org/a\nDuplicate B | https://example.org/a"),/Duplicate source/);
+ assert.throws(()=>parseResearchSources("Malformed | https://example.org | dataset | extra"),/optional source type/);
+ assert.throws(()=>parseResearchSources(Array(21).fill("S | https://example.org/").join("\n")),/at most 20/);
+});
+
+test("research backup validation rejects malformed or oversized collections atomically",()=>{
+ const record={schemaVersion:"1.0.0",recordId:"FS-REC-201",fieldId:"ai",createdAt:"2026-11-30T00:00:00.000Z",knowledgeState:"ESTABLISHED",dataStatus:"OBSERVED",evidenceStatus:"UNREVIEWED",statement:"A sourced observation",sources:[{title:"Primary source",url:"https://example.org/data"}],provenance:{inputRecordIds:[],assumptions:[],isRealObservation:true,isSynthetic:false},limitations:["Limited coverage."]};
+ assert.equal(validateResearchBackup({records:[record]}).valid,true);
+ assert.equal(validateResearchBackup({records:[record,{...record,recordId:"bad id"}]}).valid,false);
+ assert.equal(validateResearchBackup({records:[record,record]},{maxRecords:1}).valid,false);
+ assert.equal(validateResearchBackup({unexpected:[]}).valid,false);
+});
+
+test("research record merge deduplicates by ID and only accepts validated records",()=>{
+ const base={schemaVersion:"1.0.0",recordId:"FS-REC-202",fieldId:"energy",createdAt:"2026-11-30T00:00:00.000Z",knowledgeState:"ESTABLISHED",dataStatus:"OBSERVED",evidenceStatus:"UNREVIEWED",statement:"Original",sources:[{title:"Source",url:"https://example.org/source"}],provenance:{inputRecordIds:[],assumptions:[],isRealObservation:true,isSynthetic:false},limitations:[]};
+ const updated={...base,statement:"Updated statement"};
+ const merged=mergeResearchRecords([base],[updated]);
+ assert.equal(merged.length,1);
+ assert.equal(merged[0].statement,"Updated statement");
+ assert.throws(()=>mergeResearchRecords([base],[{...updated,dataStatus:"SYNTHETIC"}]),/validated research records/);
 });
