@@ -10,9 +10,10 @@ FUTURE//SIGNAL is a static digital research and learning ecosystem designed for 
 - **Discovery Network:** an interactive map of cross-disciplinary conceptual relationships. Links are curated navigation aids, not measured causal relationships or proof of discovery.
 - **Mission Arcade:** daily scan, prototype and discovery missions, local XP progression, side challenges, named system blueprints and stress tests.
 - **Simulation Lab:** three deterministic browser-side teaching models — network resilience, swarm exploration and bounded-resource/energy resilience. Runs use seeded trials and support baseline comparisons, one-factor sensitivity analysis, CSV export, JSON reproducibility records and shareable setup URLs.
-- **Agent Collaboration:** four deterministic, transparent specialist roles — NOVA / Scout, ATLAS / Systems Architect, ECHO / Skeptic and FORGE / Builder. They are rule-based software roles, not LLMs or autonomous external workers.
+- **Agent Collaboration:** four deterministic, transparent specialist roles — NOVA / Scout, ATLAS / Systems Architect, ECHO / Skeptic and FORGE / Builder. Each role receives the earlier handoffs in sequence; they are rule-based software roles, not LLMs or autonomous external workers.
 - **Daily Discoveries:** scheduled collection of source-linked RSS/Atom research leads from selected arXiv, NASA and NIST feeds. Feed items are unreviewed leads, not verified discoveries; preprints may not be peer reviewed.
 - **Agent Export:** versioned JSON task and result schemas. Export a research task for an external agent, import a result for structural checks and human review. This is not a remote execution API or agent runtime.
+- **Research provenance contract:** separate knowledge states (established, known unknown, unmapped, potential unexplored, anomaly), data states (observed, derived, imputed, synthetic, hypothetical, unknown) and evidence review states.
 - **Public Data Explorer:** retrieve selected World Development Indicators through the official World Bank API v2 with source URL, retrieval time, observation coverage, missing values, CSV and JSON export.
 - **Archive and evidence trail:** daily signal history, saved signals, local discovery log, user-submitted evidence references, world-record backup/restore and GitHub Issue Forms for community proposals.
 
@@ -86,7 +87,9 @@ npm run fetch:discoveries
 - `index.html`, `styles.css` — accessible, responsive application interface
 - `app.js`, `universe.js`, `data-explorer.js`, `technology-universe.js` — signals, simulations, universe, data explorer, technology atlas and agent exchange
 - `scripts/lib/technology-catalog.mjs` — technology field catalogue and conceptual graph
+- `scripts/lib/agent-council.mjs` — sequential specialist handoff orchestration
 - `scripts/lib/agent-exchange.mjs` — task/result validation contracts
+- `scripts/lib/research-status.mjs` and `schemas/research-record.v1.schema.json` — research provenance and knowledge/data/evidence states
 - `scripts/lib/discovery-feeds.mjs`, `scripts/fetch-discoveries.mjs` — public RSS/Atom ingestion
 - `scripts/lib/csv.mjs` — CSV-safe export serialization
 - `scripts/lib/worldbank.mjs` — World Bank Indicators API v2 adapter
