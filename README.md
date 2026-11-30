@@ -107,6 +107,7 @@ npm run fetch:discoveries
 - `docs/AGENT_COUNCIL.md` — specialist responsibilities, sequential handoffs and plan-completeness gate
 - `docs/RESEARCH_PROTOCOL.md`, `docs/NETWORK_MODEL.md` — evidence and model limitations
 - `docs/MASTER_ROADMAP.md`, `docs/UNIVERSE_ARCHITECTURE.md` — product and system design
+- `docs/FEATURE_STATUS.md` — verified implementation matrix and release acceptance gates
 
 ## Contribute
 

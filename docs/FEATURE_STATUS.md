@@ -1,0 +1,50 @@
+# FUTURE//SIGNAL — Verified Feature Status
+
+**Last reviewed:** 2026-11-30  
+**Source of truth:** current `main` branch. A feature is marked implemented only when its code and regression coverage exist. This document does not certify scientific validity.
+
+## Core product feature matrix
+
+| Product feature | Status | What exists now | Boundary / remaining work |
+|---|---|---|---|
+| Technology Universe | **Implemented** | Searchable nine-field atlas: AI, robotics, quantum, IoT, electronics, nanotechnology, energy/climate, space and biotechnology; subtopics, frontier prompts, starting sources and curated links. | Coverage is curated, not exhaustive. New domains and specialist literature reviews remain future work. |
+| Mission Arcade | **Implemented** | Three daily directives (scan, prototype, discover), local XP/stages, blueprints, synthetic stress tests and eleven permanent achievements. | No multiplayer, cloud identity, seasonal competition or large campaign/level editor. |
+| Simulation Lab | **Implemented — teaching scope** | Network, swarm and bounded-resource/energy models; deterministic seeds, 100-trial runs, paired baseline/intervention comparisons, one-factor sensitivity, CSV and JSON exports. | Models are synthetic teaching abstractions. They are not calibrated physical simulators, validated forecasts or safety tools. |
+| Agent Collaboration | **Implemented — deterministic scope** | NOVA → ATLAS → ECHO → FORGE sequential handoffs, structured deliverables and an eight-point research-plan completeness gate. | These are rule-based JavaScript roles, not LLMs or autonomous workers. The gate does not validate claims, sources or model accuracy. |
+| Discovery Network | **Implemented — explicit-link scope** | Typed links between curated fields, archive classifications, browser-local research records and user-attached sources; text alternatives are provided. | Not a semantic literature graph, causal graph, citation-strength graph or novelty detector. |
+| Daily Discoveries | **Implemented — source-lead scope** | Scheduled RSS/Atom collection from selected arXiv, NASA and NIST feeds; bounded, deduplicated snapshot with source metadata and unreviewed status. | Metadata leads are not verified discoveries. No full-text review, semantic ranking or comprehensive literature coverage. |
+| Agent Export | **Implemented — file interchange scope** | Versioned JSON task/result schemas, task export, bounded result import and structural/policy validation. | No remote API, task queue, sandbox, external execution or automatic publication. |
+| Research Notebook | **Implemented — local scope** | Provenance-aware records for observed, derived, imputed, synthetic, hypothetical and unknown data; multiple HTTPS sources; JSON export/import with validation. | Browser-local only. No cloud sync, shared editing, reviewer identity or source authentication. |
+| Public Data Explorer | **Implemented — initial provider scope** | World Bank Indicators API v2; seven curated indicators, selected country/global views, date ranges, missingness and retrieval metadata, descriptive trend statistics, chart, CSV and JSON exports. | Not a broad multi-provider observatory, real-time alert system or city-level data service. |
+| CSV and JSON exports | **Implemented** | Separate CSV and JSON outputs for experiment and data workflows, with CSV quoting and formula-injection mitigation. | Browser download behavior still merits end-to-end browser testing across supported browsers. |
+| Static deployment and automation | **Implemented** | GitHub Pages frontend; GitHub Actions for pull-request tests, daily signal generation and scheduled public-feed refresh. | No always-on server, account system, backend database or multiplayer service. |
+
+## Cross-cutting release status
+
+| Area | Status | Evidence / next step |
+|---|---|---|
+| Software regression tests | **Implemented** | Node test suite and pull-request CI cover core models, provenance, feeds, graph relationships, exports and specialist handoffs. |
+| Browser end-to-end tests | **Partial** | UI wiring and module integration have regression assertions; automated real-browser tests for navigation, downloads, storage and responsive behavior are still needed. |
+| Scientific validation | **Partial / not established** | Software tests and deterministic reproducibility are not empirical validation. Each model needs suitable benchmarks, calibration/held-out data where applicable, uncertainty analysis and independent domain review. |
+| Accessibility | **Partial** | Semantic controls, keyboard support in the Technology Atlas and text alternatives for the graph exist; a complete WCAG audit and assistive-technology test pass remain outstanding. |
+| Security and privacy | **Implemented for current static boundary; review ongoing** | No credentials or remote agent execution; imported results are untrusted; local notebook data stays in browser storage. Continue security review as features evolve. |
+| Open-source licensing | **Owner decision required** | Repository is public, but no `LICENSE` file is present. Public visibility alone does not grant reuse rights. The owner must choose and add a license before claiming legally licensed open-source distribution. |
+| Digital FTE / autonomous orchestration | **Deferred by product decision** | Not part of the current Digital Universe scope. Do not build a parallel FTE subsystem unless the owner reopens that decision. |
+
+## What “complete” can honestly mean
+
+The core static Digital Universe feature set is implemented within the declared constraints: no LLM, no paid API, no always-on backend and GitHub Pages compatibility.
+
+The overall project must **not** be described as a scientifically validated discovery engine, autonomous research platform or fully complete open-source release until the remaining cross-cutting gates above are addressed. In particular, empirical validation, browser end-to-end testing and the owner-selected license are separate release decisions—not features that can be honestly marked complete by adding UI code.
+
+## Release checklist
+
+- [x] Main feature modules and their explicit boundaries documented.
+- [x] Research data classes and provenance rules documented.
+- [x] Synthetic-model limitations disclosed.
+- [x] CSV and JSON export paths remain separate.
+- [x] Pull-request regression checks pass for merged feature batches.
+- [ ] Browser end-to-end suite across supported browsers.
+- [ ] Model-specific benchmark and external validation plans.
+- [ ] Accessibility audit and remediation.
+- [ ] Owner selects and adds a repository license.
