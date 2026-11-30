@@ -5,7 +5,7 @@ let records=[];
 const el=(tag,value)=>{const node=document.createElement(tag);if(value!==undefined)node.textContent=String(value);return node;};
 function download(name,content){const url=URL.createObjectURL(new Blob([content],{type:"application/json"})),a=el("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 function fillSelect(id,values){const select=$(id);for(const value of values){const option=el("option",value.replaceAll("_"," "));option.value=value;select.append(option);}}
-function parseLines(value){return value.split("\\n").map(x=>x.trim()).filter(Boolean);}
+function parseLines(value){return value.split("\n").map(x=>x.trim()).filter(Boolean);}
 function parseSources(value){
  const lines=parseLines(value);if(lines.length>20)throw new Error("A research record can contain at most 20 sources.");
  return lines.map((line,index)=>{
