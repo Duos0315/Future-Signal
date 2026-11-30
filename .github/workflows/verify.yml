@@ -24,6 +24,7 @@ jobs:
           node --check universe.js
           node --check data-explorer.js
           node --check technology-universe.js
+          node --check research-notebook.js
           node --check scripts/generate.mjs
           node --check scripts/fetch-discoveries.mjs
           node --check scripts/lib/research-status.mjs
