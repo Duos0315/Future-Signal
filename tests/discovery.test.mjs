@@ -406,5 +406,5 @@ test("browser smoke suite covers core flows and separate CSV/JSON downloads",asy
  assert.ok(smoke.includes("suggestedFilename()"));
  assert.ok(smoke.includes("pageErrors"));
  assert.ok(workflow.includes("node scripts/browser-smoke.mjs"));
- assert.ok(workflow.includes("playwright@1.56.1"));
+ assert.ok(workflow.includes("playwright@1.61.0"));
 });
