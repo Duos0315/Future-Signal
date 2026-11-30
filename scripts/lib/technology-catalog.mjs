@@ -19,3 +19,23 @@ export function validateTechnologyCatalog(fields=TECHNOLOGY_FIELDS){
  }
  return fields.every(field=>field.connections.every(edge=>edge&&ids.has(edge.fieldId)&&edge.fieldId!==field.id&&edge.relationship==="conceptual"&&typeof edge.reason==="string"&&edge.reason.length>10));
 }
+
+
+// Every catalog field must have a stable position in the interactive SVG graph.
+export const TECHNOLOGY_GRAPH_POSITIONS = Object.freeze({
+ ai: [135, 100],
+ robotics: [335, 72],
+ quantum: [570, 82],
+ iot: [770, 160],
+ electronics: [610, 280],
+ nanotech: [365, 290],
+ energy: [125, 275],
+ space: [790, 310],
+ biotech: [455, 178]
+});
+export function validateTechnologyGraphPositions(fields=TECHNOLOGY_FIELDS,positions=TECHNOLOGY_GRAPH_POSITIONS){
+ if(!Array.isArray(fields)||!positions||typeof positions!=="object")return false;
+ const ids=fields.map(field=>field.id);
+ return ids.every(id=>Array.isArray(positions[id])&&positions[id].length===2&&positions[id].every(Number.isFinite)&&positions[id][0]>=40&&positions[id][0]<=860&&positions[id][1]>=40&&positions[id][1]<=320)
+  &&Object.keys(positions).every(id=>ids.includes(id));
+}
