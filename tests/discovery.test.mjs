@@ -61,7 +61,7 @@ test("CSV serializer quotes commas, quotes, newlines and empty cells",()=>{
 });
 test("technology atlas controls are present and linked to the browser module",async()=>{
  const html=await readFile("index.html","utf8"),module=await readFile("technology-universe.js","utf8");
- const ids=new Set([...html.matchAll(/\\bid="([^"]+)"/g)].map(m=>m[1]));
+ const ids=new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]));
  for(const id of ["technology-search","technology-count","technology-fields","technology-detail","technology-network","export-agent-task","import-agent-result","agent-exchange-status","agent-result-preview","discovery-status","discovery-feed-list"])assert.ok(ids.has(id),"missing "+id);
  assert.ok(html.includes('src="technology-universe.js"'));
  assert.ok(module.includes("renderNetwork"));
