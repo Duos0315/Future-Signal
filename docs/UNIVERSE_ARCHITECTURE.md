@@ -11,7 +11,7 @@ Core loop: **Explore a field → inspect evidence → identify a gap → frame a
 1. **Technology Atlas:** curated fields, subtopics, research prompts, starting sources and cross-disciplinary conceptual links.
 2. **Discovery Network:** interactive graph of explicit field relationships. It is a navigational knowledge map, not an empirical citation or causal graph.
 3. **Daily Discoveries:** GitHub Actions collects RSS/Atom metadata from selected arXiv, NASA and NIST feeds. Records remain unreviewed research leads.
-4. **Agent Council:** four deterministic roles — NOVA / Scout, ATLAS / Systems Architect, ECHO / Skeptic and FORGE / Builder.
+4. **Agent Council:** four deterministic roles — NOVA / Scout, ATLAS / Systems Architect, ECHO / Skeptic and FORGE / Builder — with sequential handoffs so each role can use the prior specialist outputs.
 5. **Mission Arcade:** scan, prototype and discovery objectives, local XP and conceptual blueprints.
 6. **Simulation Lab:** network, swarm and bounded-resource/energy synthetic teaching models, paired comparisons and sensitivity analysis.
 7. **Evidence and archive:** signal archive, local discovery log, human-supplied evidence references, source-linked lead snapshot and exportable experiment records.
@@ -24,6 +24,8 @@ Core loop: **Explore a field → inspect evidence → identify a gap → frame a
 - universe.js — deterministic specialist council, missions, blueprints, local progression, evidence references and world backup/restore.
 - technology-universe.js — searchable Technology Atlas, interactive conceptual graph, source-lead display and JSON task/result interface.
 - scripts/lib/technology-catalog.mjs — field catalogue and explicit conceptual edges.
+- scripts/lib/agent-council.mjs — sequential specialist handoff orchestration.
+- scripts/lib/research-status.mjs and schemas/research-record.v1.schema.json — provenance-aware research record contract.
 - scripts/lib/discovery-feeds.mjs and scripts/fetch-discoveries.mjs — bounded RSS/Atom ingestion and snapshot generation.
 - scripts/lib/agent-exchange.mjs and schemas/ — task/result contracts and validation.
 - scripts/lib/csv.mjs — CSV-safe export serialization.
@@ -53,7 +55,7 @@ GitHub Pages serves static HTML, CSS and JavaScript. GitHub Actions runs schedul
 
 Observed, derived, imputed, synthetic, hypothetical and unknown records must remain distinguishable. Every future dataset adapter must preserve source identity, source URL, retrieval time, period, geography, units, missingness and licensing context. Synthetic and hypothetical data must never be merged invisibly with observed measurements.
 
-The current evidence ledger validates HTTPS URL format only. It does not authenticate a source, inspect paper contents or verify peer-review status.
+The current evidence ledger validates HTTPS URL format only. It does not authenticate a source, inspect paper contents or verify peer-review status. A separate versioned research-record contract defines knowledge, data and evidence states; it provides a safe schema foundation but is not yet a complete source-verification service.
 
 ## Local state and compatibility
 
