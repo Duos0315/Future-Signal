@@ -339,7 +339,7 @@ test("discovery network connects only explicit field, archive and user-record re
 test("discovery network rejects invalid records, unknown field links and oversized graph limits",()=>{
  const fields=[{id:"ai",name:"AI",short:"AI",connections:[]}];
  const invalid={recordId:"invalid"};
- const graph=buildDiscoveryNetwork({technologyFields:fields,researchRecords:[invalid],archiveItems:[{id:"FS-2",domain:"AI"}]});
+ const graph=buildDiscoveryNetwork({technologyFields:fields,researchRecords:[invalid],archiveItems:[null,{id:"FS-2",domain:"!!!"}]});
  assert.equal(graph.summary.researchRecords,0);
  assert.equal(graph.summary.recordFieldLinks,0);
  assert.throws(()=>buildDiscoveryNetwork({limits:{archive:101}}),/Invalid graph limit/);
