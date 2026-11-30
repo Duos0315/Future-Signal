@@ -54,7 +54,7 @@ The World Bank explorer and public discovery collector require internet access a
 
 - **Generate daily signal:** scheduled for 00:17 UTC (05:17 Pakistan Standard Time), with manual workflow dispatch.
 - **Refresh public discovery leads:** scheduled daily at 06:17 UTC, with manual workflow dispatch.
-- **Verify pull requests:** syntax checks and regression tests run for pull requests targeting main.
+- **Verify pull requests:** JavaScript syntax checks and Node.js regression tests run for pull requests targeting `main`; a Playwright end-to-end matrix also exercises the core journeys in Chromium, Firefox and WebKit.
 
 The discovery collector retains prior records when an individual feed is unavailable. If every configured feed fails, it exits without replacing the existing snapshot.
 
@@ -85,7 +85,7 @@ npm run fetch:discoveries
 
 ## Project map
 
-- `index.html`, `styles.css` — accessible, responsive application interface
+- `index.html`, `styles.css` — responsive application interface (accessibility improvements and manual assistive-technology review are ongoing)
 - `app.js`, `universe.js`, `data-explorer.js`, `technology-universe.js`, `research-notebook.js` — signals, simulations, universe, trend explorer, technology atlas, research notebook, typed discovery graph and agent exchange
 - `scripts/lib/mission-arcade.mjs` — permanent achievement rules and XP rewards
 - `scripts/lib/technology-catalog.mjs` — technology field catalogue and conceptual graph
@@ -108,7 +108,11 @@ npm run fetch:discoveries
 - `docs/AGENT_COUNCIL.md` — specialist responsibilities, sequential handoffs and plan-completeness gate
 - `docs/RESEARCH_PROTOCOL.md`, `docs/NETWORK_MODEL.md` — evidence and model limitations
 - `docs/MASTER_ROADMAP.md`, `docs/UNIVERSE_ARCHITECTURE.md` — product and system design
-- `docs/FEATURE_STATUS.md` — verified implementation matrix and release acceptance gates
+- `docs/FEATURE_STATUS.md` — verified implementation matrix, known limitations and release acceptance gates
+
+## Implementation status
+
+See [`docs/FEATURE_STATUS.md`](docs/FEATURE_STATUS.md) for the verified feature matrix, browser-test coverage, scientific-validation boundaries and remaining release gates. Automated browser smoke tests cover Chromium, Firefox and WebKit; this does not mean the application has passed a complete WCAG audit or manual screen-reader testing.
 
 ## Contribute
 
