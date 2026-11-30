@@ -40,6 +40,17 @@ These are separate axes and must not be collapsed into one confidence label.
 
 The versioned contract is schemas/research-record.v1.schema.json. Its runtime validator is scripts/lib/research-status.mjs. Synthetic records must explicitly set isRealObservation=false and isSynthetic=true; observed records require a source and explicit non-synthetic status. Unknown is a valid result, not a failure to fill a field.
 
+## 1B. Discovery graph relationship semantics
+
+The Discovery Network may display only explicit, typed edges:
+
+- `CONCEPTUAL_FIELD_LINK` — a curated cross-field navigation relationship, not causation.
+- `CLASSIFIED_AS` — an archive record's stored domain label, not an inferred topic classification.
+- `RECORDED_IN_FIELD` — the field selected by the research-record author.
+- `CITES_USER_SOURCE` — a source URL attached by the record author; the graph does not authenticate the source or validate its claims.
+
+Graph membership, proximity, edge count and visual prominence are not confidence scores, novelty measures or scientific evidence. Local research records are read from the current browser only and are not uploaded by graph rendering.
+
 ## 2. Minimum experiment metadata
 
 Every shareable or publishable experiment record should include:
