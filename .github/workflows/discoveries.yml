@@ -3,6 +3,12 @@ on:
   schedule:
     - cron: "17 6 * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/lib/discovery-feeds.mjs"
+      - "scripts/fetch-discoveries.mjs"
+      - ".github/workflows/discoveries.yml"
 permissions:
   contents: write
 concurrency:
