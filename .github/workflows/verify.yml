@@ -35,6 +35,7 @@ jobs:
           node --check scripts/lib/network.mjs
           node --check scripts/lib/labs.mjs
           node --check scripts/lib/worldbank.mjs
+          node --check scripts/lib/series-analysis.mjs
           node --check scripts/lib/technology-catalog.mjs
           node --check scripts/lib/agent-exchange.mjs
           node --check scripts/lib/discovery-feeds.mjs
