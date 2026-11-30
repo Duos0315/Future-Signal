@@ -24,6 +24,7 @@ jobs:
           node --check universe.js
           node --check data-explorer.js
           node --check technology-universe.js
+          node --check research-notebook.js
           node --check scripts/generate.mjs
           node --check scripts/fetch-discoveries.mjs
           node --check scripts/lib/research-status.mjs
@@ -35,6 +36,7 @@ jobs:
           node --check scripts/lib/network.mjs
           node --check scripts/lib/labs.mjs
           node --check scripts/lib/worldbank.mjs
+          node --check scripts/lib/series-analysis.mjs
           node --check scripts/lib/technology-catalog.mjs
           node --check scripts/lib/agent-exchange.mjs
           node --check scripts/lib/discovery-feeds.mjs

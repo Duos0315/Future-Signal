@@ -142,6 +142,8 @@ Expand to regional and global comparisons only after source coverage and methodo
 - Provenance-aware research-record contract separating knowledge, data and evidence states.
 - Shared CSV serialization that quotes commas, quotes and embedded newlines, mitigates spreadsheet formula injection, and keeps CSV and JSON exports separate.
 - Pull-request CI and main-only daily publishing workflow boundary.
+- Browser-local research notebook with class-specific provenance requirements and JSON record backups.
+- World Bank annual-series descriptive statistics, missing-year accounting and an accessible trend line.
 
 These are bounded static-site capabilities, not autonomous scientific discovery. They do not provide full-text literature review, semantic novelty detection, external agent execution, a persistent backend or independent verification.
 

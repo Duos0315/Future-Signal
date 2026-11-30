@@ -7,7 +7,7 @@
 <title>FUTURE//SIGNAL — The living idea engine</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css"><script type="module" src="app.js"></script><script type="module" src="universe.js"></script><script type="module" src="data-explorer.js"></script><script type="module" src="technology-universe.js"></script>
+<link rel="stylesheet" href="styles.css"><script type="module" src="app.js"></script><script type="module" src="universe.js"></script><script type="module" src="data-explorer.js"></script><script type="module" src="technology-universe.js"></script><script type="module" src="research-notebook.js"></script>
 </head>
 <body>
 <div class="noise" aria-hidden="true"></div>
@@ -37,6 +37,36 @@
 <div class="signal-details"><div><span class="detail-label">THE EXPERIMENT</span><p id="signal-experiment">Preparing experiment instructions…</p></div><div><span class="detail-label">THE BIG QUESTION</span><p id="signal-question">What could this reveal?</p></div><div><span class="detail-label">VARIABLES + LIMITS</span><p id="signal-variables">Key variables will appear here.</p><p id="signal-caveat">Model limitations will appear here.</p></div></div>
 <div class="lens-grid" id="signal-lenses" aria-label="Research lenses"></div><div class="signal-bottom"><span id="signal-provenance">RULE-BASED DAILY GENERATION</span><div class="signal-actions"><button class="quiet-button" id="save-signal">☆ Save</button><button class="copy-button" id="share-signal">Copy share link ↗</button></div></div></article>
 <div class="principle-row"><div><span class="principle-number">A</span><b>Cross-pollinate</b><p>Unexpected fields collide.</p></div><div><span class="principle-number">B</span><b>Run the model</b><p>Change assumptions, compare outcomes.</p></div><div><span class="principle-number">C</span><b>Stay curious</b><p>Questions are invitations, not conclusions.</p></div></div></section>
+<section class="section research-notebook-section" id="research-notebook">
+<div class="section-head"><div><div class="eyebrow">02 / RESEARCH RECORDS</div><h2>Research notebook<span class="accent">.</span></h2></div><span class="live-chip">PROVENANCE · LOCAL FIRST</span></div>
+<p class="graph-intro">Turn a question, observation, calculation or simulation into a structured record. The notebook checks required provenance fields, keeps synthetic and real data separate, and stores records only in this browser until you export them. Validation checks structure—not scientific truth.</p>
+<form id="research-record-form" class="research-form">
+<div class="research-form-grid">
+<label>FIELD<select id="research-field" required></select></label>
+<label>KNOWLEDGE STATE<select id="research-knowledge-state" required></select></label>
+<label>DATA CLASS<select id="research-data-status" required></select></label>
+<label>REVIEW STATUS<select id="research-evidence-status" required></select></label>
+</div>
+<label>RECORD STATEMENT<textarea id="research-statement" rows="3" maxlength="10000" required placeholder="What exactly was observed, calculated, assumed or left unknown?"></textarea></label>
+<p id="research-data-guidance" class="research-guidance" aria-live="polite"></p>
+<div id="research-source-fields" class="research-form-grid">
+<label>SOURCE TITLE (required for OBSERVED)<input id="research-source-title" maxlength="500" placeholder="Dataset, paper or report title"></label>
+<label>SOURCE URL (HTTPS)<input id="research-source-url" type="url" maxlength="2000" placeholder="https://…"></label>
+<label>SOURCE TYPE<input id="research-source-type" maxlength="100" placeholder="Dataset / paper / report"></label>
+</div>
+<div id="research-method-fields" hidden><label>METHOD<input id="research-method" maxlength="1000" placeholder="How was this value or scenario produced?"></label></div>
+<div id="research-lineage-fields" hidden><label>INPUT RECORD IDs (one per line)<textarea id="research-input-ids" rows="2" placeholder="FS-OBS-001"></textarea></label></div>
+<div id="research-assumptions-fields" hidden><label>ASSUMPTIONS (one per line)<textarea id="research-assumptions" rows="2" placeholder="State assumptions explicitly"></textarea></label></div>
+<div id="research-synthetic-fields" hidden class="research-form-grid"><label>MODEL VERSION<input id="research-model-version" maxlength="120" placeholder="e.g. network-model-1.2.0"></label><label>RANDOM SEED<input id="research-seed" maxlength="200" placeholder="e.g. experiment-001"></label></div>
+<div id="research-unknown-fields" hidden><label>WHY IS THIS UNKNOWN?<input id="research-unknown-reason" maxlength="1000" placeholder="No reliable source or measurement is currently available"></label></div>
+<label>LIMITATIONS (one per line)<textarea id="research-limitations" rows="2" placeholder="Coverage, uncertainty, model boundaries…"></textarea></label>
+<button class="button primary" type="submit">Validate and save record ↗</button>
+<p id="research-notebook-status" class="data-status" aria-live="polite">Records remain local and unverified until a human reviews their sources and methods.</p>
+</form>
+<div class="research-record-toolbar"><strong id="research-record-count">0 LOCAL RECORDS</strong><button class="button ghost" id="export-research-records" type="button">Export all records JSON ↓</button></div>
+<div id="research-record-list" class="research-record-list"></div>
+<p class="data-footnote">Evidence review status is a user-entered workflow label, not a platform certification. The notebook does not authenticate sources, inspect publications or independently replicate results.</p>
+</section>
 <section class="section data-section" id="data-explorer"><div class="section-head"><div><div class="eyebrow">02 / OPEN DATA LAB</div><h2>Bring the real world in<span class="accent">.</span></h2></div><span class="live-chip">PUBLIC DATA · SOURCE-LINKED</span></div><p class="graph-intro">Retrieve a public World Bank indicator series for Pakistan, nearby countries or global aggregates. Values remain observations from the source—not live readings, forecasts or proof of a causal relationship.</p><div class="data-controls"><div><label for="data-country">COUNTRY / ECONOMY</label><select id="data-country"></select></div><div><label for="data-indicator">INDICATOR</label><select id="data-indicator"></select></div><div><label for="data-start-year">START YEAR</label><input id="data-start-year" type="number" min="1960" max="2100"></div><div><label for="data-end-year">END YEAR</label><input id="data-end-year" type="number" min="1960" max="2100"></div><button class="button primary" id="load-worldbank-data">Load public series ↗</button></div><p id="data-status" class="data-status" aria-live="polite">Choose a country, indicator and year range, then retrieve the source data.</p><div id="data-results" hidden><div id="data-summary" class="data-summary"></div><div class="data-table-wrap"><table id="data-table"></table></div><div class="result-actions"><button class="button ghost" id="export-data-json" disabled>Export data JSON</button><button class="button ghost" id="export-data-csv" disabled>Export data CSV</button></div></div><p class="data-footnote">Provenance: World Bank Indicators API v2 · World Development Indicators (source 2). Retrieval time and source URL are included in exports. Annual indicators may be delayed, revised or incomplete. Licensing and attribution terms can differ by series; check the original source metadata before reuse. <a href="https://datahelpdesk.worldbank.org/knowledgebase/articles/889392" target="_blank" rel="noreferrer">API documentation ↗</a></p></section>
 <section class="section lab-section" id="lab"><div class="section-head"><div><div class="eyebrow">03 / INTERACTIVE FIELD TEST</div><h2>Break the model<span class="accent">.</span></h2></div><span class="live-chip"><span class="pulse"></span> LOCAL · IN YOUR BROWSER</span></div>
 <div class="lab-intro" id="lab-intro">A network resilience experiment inspired by today's theme. Create a network, remove nodes at random, and measure how much of the system remains connected. This is a transparent toy model—not a real-world prediction.</div>

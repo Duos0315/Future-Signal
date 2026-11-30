@@ -202,3 +202,43 @@ test("arXiv feed collection caps an oversized response at the configured 50 entr
  assert.equal(snapshot.items.length,50);
  assert.equal(snapshot.sources[0].itemCount,50);
 });
+
+
+test("research records reject invalid timestamps, missing observed sources and contradictory provenance",()=>{
+ const base={schemaVersion:"1.0.0",recordId:"FS-REC-101",fieldId:"ai",createdAt:"2026-11-30T00:00:00.000Z",knowledgeState:"ESTABLISHED",dataStatus:"OBSERVED",evidenceStatus:"UNREVIEWED",statement:"A sourced observation",sources:[{title:"Primary source",url:"https://example.org/data"}],provenance:{inputRecordIds:[],assumptions:[],isRealObservation:true,isSynthetic:false},limitations:["Coverage is limited."]};
+ assert.equal(validateResearchRecord(base),true);
+ assert.equal(validateResearchRecord({...base,createdAt:"not-a-date"}),false);
+ assert.equal(validateResearchRecord({...base,sources:[]}),false);
+ assert.equal(validateResearchRecord({...base,provenance:{...base.provenance,isSynthetic:true}}),false);
+ assert.equal(validateResearchRecord({...base,sources:[{title:"Credential URL",url:"https://user:pass@example.org/data"}]}),false);
+});
+
+test("agent task validator enforces all declared permission and evidence policy fields",()=>{
+ const task=createAgentTask({taskId:"FS-TASK-101",fieldId:"ai",objective:"Inspect benchmark limitations"});
+ assert.equal(validateAgentTask({...task,permissions:{...task.permissions,network:"unrestricted"} }),false);
+ assert.equal(validateAgentTask({...task,evidencePolicy:{...task.evidencePolicy,unknownAllowed:false}}),false);
+ assert.equal(validateAgentTask({...task,evidencePolicy:{...task.evidencePolicy,claimsRequireSources:false}}),false);
+});
+
+test("World Bank explorer renders descriptive trend analysis and keeps CSV and JSON exports distinct",async()=>{
+ const html=await readFile("index.html","utf8");
+ const module=await readFile("data-explorer.js","utf8");
+ assert.ok(html.includes('id="export-data-json"'));
+ assert.ok(html.includes('id="export-data-csv"'));
+ assert.ok(module.includes("analyzeAnnualSeries"));
+ assert.ok(module.includes("renderTrend"));
+ assert.ok(module.includes("text/csv;charset=utf-8"));
+ assert.ok(module.includes("application/json"));
+});
+
+
+test("research notebook is wired to provenance validation and local-only persistence",async()=>{
+ const html=await readFile("index.html","utf8");
+ const module=await readFile("research-notebook.js","utf8");
+ for(const id of ["research-record-form","research-data-status","research-statement","research-source-url","research-method","research-assumptions","research-unknown-reason","export-research-records","research-record-list"])assert.ok(html.includes('id="'+id+'"'),"missing "+id);
+ assert.ok(html.includes('src="research-notebook.js"'));
+ assert.ok(module.includes("validateResearchRecord"));
+ assert.ok(module.includes("localStorage"));
+ assert.ok(module.includes("application/json"));
+ assert.ok(module.includes("has not been independently verified"));
+});
