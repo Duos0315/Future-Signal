@@ -14,7 +14,7 @@ function linkValue(block){
  const atom=block.match(/<link\b[^>]*href=["']([^"']+)["'][^>]*\/?\s*>/i);if(atom)return atom[1].trim();
  const rdf=block.match(/<item\b[^>]*\brdf:about=["']([^"']+)["']/i);if(rdf)return rdf[1].trim();
  const about=block.match(/<item\b[^>]*\babout=["']([^"']+)["']/i);if(about)return about[1].trim();
- return tagValue(block,"link");
+ return tagValue(block,"link")||tagValue(block,"id")||tagValue(block,"guid");
 }
 export function parseDiscoveryFeed(xml,source,{limit=30}={}){
  if(typeof xml!=="string"||xml.length>5_000_000)throw new TypeError("Feed must be a bounded XML string");
