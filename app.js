@@ -55,7 +55,7 @@ function renderKnowledgeGraph(){
   const dx=node.type==="field"?14:10;ctx.fillText(label,p.x+dx,p.y-2,node.type==="field"?115:150);
  }
  const s=graph.summary;
- $("graph-summary").textContent=s.fields+" technology fields · "+s.conceptualLinks+" curated conceptual links · "+s.signals+" archived signals / "+s.domains+" recorded domains · "+s.researchRecords+" local research records · "+s.sources+" attached sources. Archive classifications and user-attached references are explicit links, not verified scientific relationships. Local notebook records stay in this browser.";
+ $("graph-summary").textContent=s.fields+" technology fields · "+s.conceptualLinks+" curated conceptual links · "+s.signals+" archived signals / "+s.domains+" recorded domains · "+s.researchRecords+" local research records · "+s.sources+" attached sources shown (latest 12 archive entries; latest 6 local records, up to 2 sources each). Archive classifications and user-attached references are explicit links, not verified scientific relationships. Local notebook records stay in this browser.";
  const details=$("knowledge-graph-details");
  if(details){
   details.replaceChildren();
