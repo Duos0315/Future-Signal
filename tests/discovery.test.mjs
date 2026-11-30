@@ -345,3 +345,15 @@ test("discovery network rejects invalid records, unknown field links and oversiz
  assert.throws(()=>buildDiscoveryNetwork({limits:{archive:101}}),/Invalid graph limit/);
  assert.throws(()=>buildDiscoveryNetwork({archiveItems:"not-an-array"}),/arrays/);
 });
+
+
+test("unified discovery graph is connected to the app and local notebook lifecycle",async()=>{
+ const app=await readFile("app.js","utf8"),html=await readFile("index.html","utf8"),notebook=await readFile("research-notebook.js","utf8");
+ assert.ok(app.includes("buildDiscoveryNetwork"));
+ assert.ok(app.includes("future-signal:research-updated"));
+ assert.ok(app.includes("knowledge-graph-details"));
+ assert.ok(html.includes('id="knowledge-graph-details"'));
+ assert.ok(html.includes('height="540"'));
+ assert.ok(notebook.includes("FUTURE_SIGNAL_RESEARCH_RECORDS=records.slice()"));
+ assert.ok(notebook.includes('new Event("future-signal:research-updated")'));
+});
