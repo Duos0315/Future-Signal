@@ -9,7 +9,7 @@ Core loop: **Explore a field → inspect evidence → identify a gap → frame a
 ## Product layers
 
 1. **Technology Atlas:** curated fields, subtopics, research prompts, starting sources and cross-disciplinary conceptual links.
-2. **Discovery Network:** interactive graph of explicit field relationships. It is a navigational knowledge map, not an empirical citation or causal graph.
+2. **Discovery Network:** typed graph connecting curated conceptual field links, archive signal-to-domain classifications, local research records and user-attached source references. Each edge states its relationship; this is a navigation graph, not a causal graph or proof of evidence quality.
 3. **Daily Discoveries:** GitHub Actions collects RSS/Atom metadata from selected arXiv, NASA and NIST feeds. Records remain unreviewed research leads.
 4. **Agent Council:** four deterministic roles — NOVA / Scout, ATLAS / Systems Architect, ECHO / Skeptic and FORGE / Builder — with sequential handoffs so each role can use the prior specialist outputs.
 5. **Mission Arcade:** scan, prototype and discovery objectives, local XP and conceptual blueprints.
@@ -26,6 +26,7 @@ Core loop: **Explore a field → inspect evidence → identify a gap → frame a
 - universe.js — deterministic specialist council, daily missions, persistent achievement progression, blueprints, local progression, evidence references and world backup/restore.
 - scripts/lib/mission-arcade.mjs — pure achievement unlock conditions and XP reward rules.
 - technology-universe.js — searchable Technology Atlas, interactive conceptual graph, source-lead display and JSON task/result interface.
+- scripts/lib/discovery-network.mjs — pure typed graph builder with bounded inputs and explicit relationship semantics.
 - scripts/lib/technology-catalog.mjs — field catalogue and explicit conceptual edges.
 - scripts/lib/agent-council.mjs — sequential specialist handoff orchestration.
 - scripts/lib/research-status.mjs and schemas/research-record.v1.schema.json — provenance-aware research record contract.
@@ -69,6 +70,7 @@ Personal progression, saved signals and user-submitted evidence are browser-loca
 ## Next engineering gates
 
 - Research notebook records are stored in browser localStorage and exported as JSON. Evidence status is user-entered; the platform does not authenticate sources or certify review.
+- The Discovery Network reads those local records in the current browser only. It links records to their declared field and attached URLs; these are author-declared associations, not independently verified relationships.
 - Trend analysis is descriptive and does not forecast values, fill missing observations or establish causality.
 
 1. Add browser-level end-to-end tests for navigation, graph interactions, downloads, import validation and local storage.

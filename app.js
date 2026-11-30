@@ -1,5 +1,7 @@
 import { runLab, compareLabs, runSensitivity as runSensitivityModel, MODEL_VERSION } from "./scripts/lib/labs.mjs";
 import { toCsv } from "./scripts/lib/csv.mjs";
+import { TECHNOLOGY_FIELDS } from "./scripts/lib/technology-catalog.mjs";
+import { buildDiscoveryNetwork } from "./scripts/lib/discovery-network.mjs";
 const $ = id => document.getElementById(id);
 const STORAGE_KEY = "future-signal:saved:v1";
 const fallbackSignal = {date:new Date().toISOString().slice(0,10),id:"FS-STARTER",domain:"SYSTEMS + ECOLOGY",title:"What if a city could behave like a forest?",hook:"A city can be viewed as a living network: local energy stores, neighboring exchanges and many small decisions.",experiment:"Model each neighborhood as a node. Give it local reserves, connect it to nearby neighborhoods, then remove nodes at random. Compare the largest connected cluster as failures increase.",variables:["network size","local connections","failure rate"],question:"Does adding local connections make a city-scale network more resilient—or does it create new points of fragility?",caveat:"Conceptual prompt. Real infrastructure requires measured data and expert review.",lenses:[{role:"Systems mapper",task:"Map components, boundaries, feedback loops and bottlenecks."},{role:"Skeptic",task:"Name an observation that would weaken this idea and a competing explanation."},{role:"Experimentalist",task:"Choose a control, vary one factor and define a measurable outcome."}],generated_by:"Built-in starter signal"};
@@ -10,9 +12,64 @@ function renderSignalVisual(){const run=++signalVisualRun,host=$("daily-signal")
 function fallbackCopy(text){const field=document.createElement("textarea");field.value=text;field.setAttribute("readonly","");field.style.position="fixed";field.style.opacity="0";document.body.append(field);field.select();try{const ok=document.execCommand("copy");$("share-signal").textContent=ok?"Copied ✓":"Copy unavailable";}catch{$("share-signal").textContent="Copy unavailable";}field.remove();}
 function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function renderSignal(s){currentSignal=s||fallbackSignal;window.FUTURE_SIGNAL_CURRENT=currentSignal;window.dispatchEvent(new Event("future-signal:updated"));renderSignalVisual();activeFamily=currentSignal.family||(/ROBOTICS|OCEANS|ASTRONOMY|NEUROSCIENCE/.test(currentSignal.domain||"")?"swarm":/MATERIALS|ENERGY|AGRICULTURE|SPACE/.test(currentSignal.domain||"")?"energy":"network");$("signal-date").textContent=currentSignal.date||"LATEST";$("daily-signal").querySelector(".tag").textContent=currentSignal.domain||"DAILY SIGNAL";$("daily-signal").querySelector(".mono").textContent="SIGNAL // "+(currentSignal.id||"FS-—");$("daily-signal").querySelector("h3").textContent=currentSignal.title||"Untitled signal";$("daily-signal").querySelector(".signal-copy p").textContent=currentSignal.hook||"";$("signal-experiment").textContent=currentSignal.experiment||"No experiment supplied.";$("signal-question").textContent=currentSignal.question||"What would you test?";$("signal-variables").textContent=Array.isArray(currentSignal.variables)?currentSignal.variables.join(" · "):"Not specified";$("signal-caveat").textContent=currentSignal.caveat||"Limitations not specified.";const lenses=Array.isArray(currentSignal.lenses)?currentSignal.lenses:[];$("signal-lenses").innerHTML=lenses.map(x=>'<div class="lens-card"><span class="detail-label">'+escapeHtml(x.role)+' · RULE-BASED LENS</span><p>'+escapeHtml(x.task)+'</p></div>').join("");$("signal-provenance").textContent=currentSignal.generated_by||"DETERMINISTIC GENERATOR";document.title=currentSignal.title+" — FUTURE//SIGNAL";if(typeof renderSaved==="function")renderSaved();$("edition-count").textContent="EDITION "+String(currentSignal.date||"").replaceAll("-","").slice(2);$("lab-family").value=activeFamily;configureLab(activeFamily);runSimulation();}
-async function loadDaily(){try{const r=await fetch("data/daily.json",{cache:"no-store"});if(!r.ok)throw Error("Daily signal unavailable");const s=await r.json();if(!s.title||!s.date)throw Error("Invalid signal");renderSignal(s);}catch(e){renderSignal(fallbackSignal);$("signal-provenance").textContent="STARTER SIGNAL · DAILY DATA UNAVAILABLE";}await loadArchive();const params=new URLSearchParams(location.search),sharedId=params.get("signal");if(sharedId){const shared=archiveItems.find(x=>x.id===sharedId);if(shared)renderSignal(shared);}if(params.has("family")){$("lab-family").value=params.get("family");configureLab($("lab-family").value);for(const [key,id] of [["scale","node-count"],["noise","link-density"],["pressure","failure-rate"]])if(params.has(key))$(id).value=params.get(key);updateLabels();runSimulation();}}
-async function loadArchive(){try{const r=await fetch("data/archive/index.json",{cache:"no-store"});if(!r.ok)throw Error("Archive unavailable");const d=await r.json();archiveItems=Array.isArray(d.items)?d.items:[];renderArchive();}catch(e){$("archive-status").textContent="ARCHIVE OFFLINE";$("archive-list").innerHTML='<div class="archive-empty">Archive data could not be loaded. Today’s signal and experiment still work.</div>';}}
-function renderKnowledgeGraph(){const canvas=$("knowledge-map"),ctx=canvas.getContext("2d"),w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);const items=archiveItems.slice(0,12),domains=[...new Set(items.map(x=>x.domain||"UNCLASSIFIED"))].sort();const domainY=new Map(domains.map((d,i)=>[d,40+(i+1)*(h-80)/(domains.length+1)]));const signalY=new Map(items.map((x,i)=>[x.id,30+(i+1)*(h-60)/(items.length+1)]));ctx.font="11px monospace";for(const item of items){const dy=domainY.get(item.domain||"UNCLASSIFIED"),sy=signalY.get(item.id);ctx.beginPath();ctx.moveTo(260,dy);ctx.bezierCurveTo(390,dy,430,sy,560,sy);ctx.strokeStyle="#61e6d255";ctx.lineWidth=1.4;ctx.stroke();}for(const [domain,y] of domainY){ctx.beginPath();ctx.arc(140,y,5,0,Math.PI*2);ctx.fillStyle="#a995ff";ctx.fill();ctx.fillStyle="#c8c2f4";ctx.fillText(domain.slice(0,30),155,y-8,210);}for(const item of items){const y=signalY.get(item.id);ctx.beginPath();ctx.arc(560,y,4,0,Math.PI*2);ctx.fillStyle="#61e6d2";ctx.fill();ctx.fillStyle="#e1eaf0";ctx.fillText((item.title||item.id).slice(0,43),575,y-7,300);ctx.fillStyle="#8290a1";ctx.fillText(item.date||item.id,575,y+9,180);}const links=items.length;$("graph-summary").textContent=archiveItems.length+" archived signals · "+domains.length+" recorded domains · "+links+" explicit signal-to-domain links shown (latest "+items.length+"). This is an archive index, not an inferred scientific knowledge graph.";}
+async function loadDaily(){try{const r=await fetch("data/daily.json",{cache:"no-store"});if(!r.ok)throw Error("Daily signal unavailable");const s=await r.json();if(!s.title||!s.date)throw Error("Invalid signal");renderSignal(s);}catch(e){renderSignal(fallbackSignal);$("signal-provenance").textContent="STARTER SIGNAL · DAILY DATA UNAVAILABLE";}await loadArchive();
+window.addEventListener("future-signal:research-updated",renderKnowledgeGraph);const params=new URLSearchParams(location.search),sharedId=params.get("signal");if(sharedId){const shared=archiveItems.find(x=>x.id===sharedId);if(shared)renderSignal(shared);}if(params.has("family")){$("lab-family").value=params.get("family");configureLab($("lab-family").value);for(const [key,id] of [["scale","node-count"],["noise","link-density"],["pressure","failure-rate"]])if(params.has(key))$(id).value=params.get(key);updateLabels();runSimulation();}}
+async function loadArchive(){try{const r=await fetch("data/archive/index.json",{cache:"no-store"});if(!r.ok)throw Error("Archive unavailable");const d=await r.json();archiveItems=Array.isArray(d.items)?d.items:[];renderArchive();}catch(e){$("archive-status").textContent="ARCHIVE OFFLINE";$("archive-list").innerHTML='<div class="archive-empty">Archive data could not be loaded. Today’s signal and experiment still work.</div>';renderKnowledgeGraph();}}
+function renderKnowledgeGraph(){
+ const canvas=$("knowledge-map");if(!canvas)return;
+ const ctx=canvas.getContext("2d");if(!ctx)return;
+ const w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);
+ let researchRecords=[];
+ try{const raw=window.FUTURE_SIGNAL_RESEARCH_RECORDS;researchRecords=Array.isArray(raw)?raw:[];}catch{}
+ let graph;
+ try{graph=buildDiscoveryNetwork({archiveItems,researchRecords,technologyFields:TECHNOLOGY_FIELDS,limits:{archive:12,research:6,sourcesPerRecord:2}});}
+ catch(error){$("graph-summary").textContent="Research network unavailable: "+error.message;return;}
+ const groups={field:[],domain:[],signal:[],research:[],source:[]};
+ for(const node of graph.nodes)if(groups[node.type])groups[node.type].push(node);
+ const positions=new Map();
+ const distribute=(nodes,x,top,bottom)=>nodes.forEach((node,index)=>positions.set(node.id,{x,y:top+(index+1)*(bottom-top)/(nodes.length+1)}));
+ distribute(groups.field,125,38,h-35);
+ distribute(groups.domain,350,38,235);
+ distribute(groups.signal,610,38,235);
+ distribute(groups.research,350,285,h-35);
+ distribute(groups.source,735,285,h-35);
+ const edgeColors={CONCEPTUAL_FIELD_LINK:"#a995ff66",CLASSIFIED_AS:"#61e6d288",RECORDED_IN_FIELD:"#f2b66d99",CITES_USER_SOURCE:"#8ab8e899"};
+ ctx.lineWidth=1.25;
+ for(const edge of graph.edges){
+  const a=positions.get(edge.from),b=positions.get(edge.to);if(!a||!b)continue;
+  ctx.beginPath();ctx.moveTo(a.x,a.y);
+  if(edge.type==="CONCEPTUAL_FIELD_LINK"){const bend=(a.y+b.y)/2+(a.y<b.y?18:-18);ctx.quadraticCurveTo(210,bend,b.x,b.y);}
+  else ctx.bezierCurveTo(a.x+(b.x-a.x)*.35,a.y,b.x-(b.x-a.x)*.35,b.y,b.x,b.y);
+  ctx.strokeStyle=edgeColors[edge.type]||"#8290a155";ctx.stroke();
+ }
+ ctx.font="9px monospace";ctx.fillStyle="#8290a1";
+ ctx.fillText("TECHNOLOGY FIELDS",20,20);ctx.fillText("ARCHIVE DOMAINS",285,20);ctx.fillText("ARCHIVE SIGNALS",545,20);
+ ctx.fillText("LOCAL RESEARCH",285,270);ctx.fillText("ATTACHED SOURCES",715,270);
+ const nodeColors={field:"#a995ff",domain:"#a995ff",signal:"#61e6d2",research:"#f2b66d",source:"#8ab8e8"};
+ for(const node of graph.nodes){
+  const p=positions.get(node.id);if(!p)continue;
+  ctx.beginPath();ctx.arc(p.x,p.y,node.type==="field"?5:4,0,Math.PI*2);ctx.fillStyle=nodeColors[node.type]||"#8290a1";ctx.fill();
+  ctx.font="10px monospace";ctx.fillStyle="#dbe6ed";
+  const max=node.type==="field"?15:node.type==="source"?20:node.type==="signal"?28:node.type==="research"?27:22;
+  const label=node.label.length>max?node.label.slice(0,max-1)+"…":node.label;
+  const dx=node.type==="field"?14:10;ctx.fillText(label,p.x+dx,p.y-2,node.type==="field"?115:150);
+ }
+ const s=graph.summary;
+ $("graph-summary").textContent=s.fields+" technology fields · "+s.conceptualLinks+" curated conceptual links · "+s.signals+" archived signals / "+s.domains+" recorded domains · "+s.researchRecords+" local research records · "+s.sources+" attached sources shown (latest 12 archive entries; latest 6 local records, up to 2 sources each). Archive classifications and user-attached references are explicit links, not verified scientific relationships. Local notebook records stay in this browser.";
+ const details=$("knowledge-graph-details");
+ if(details){
+  details.replaceChildren();
+  const list=document.createElement("ul");
+  const relationOrder=["CLASSIFIED_AS","RECORDED_IN_FIELD","CITES_USER_SOURCE","CONCEPTUAL_FIELD_LINK"];
+  const accessibleEdges=relationOrder.flatMap(type=>graph.edges.filter(edge=>edge.type===type).slice(0,3)).slice(0,12);
+  for(const edge of accessibleEdges){
+   const from=graph.nodes.find(node=>node.id===edge.from),to=graph.nodes.find(node=>node.id===edge.to);
+   const item=document.createElement("li");item.textContent=(from?.label||edge.from)+" — "+edge.type.replaceAll("_"," ")+" → "+(to?.label||edge.to);list.append(item);
+  }
+  if(!graph.edges.length){const item=document.createElement("li");item.textContent="No explicit relationships are available yet. Add a research record or load archive data.";list.append(item);}
+  details.append(list);
+ }
+}
 function renderArchive(){const domains=[...new Set(archiveItems.map(x=>x.domain).filter(Boolean))].sort();const filter=$("archive-filter"),old=filter.value;filter.innerHTML='<option value="">All fields</option>'+domains.map(d=>'<option value="'+escapeHtml(d)+'">'+escapeHtml(d)+'</option>').join("");filter.value=domains.includes(old)?old:"";const q=$("archive-search").value.trim().toLowerCase(),domain=filter.value;const filtered=archiveItems.filter(x=>(!domain||x.domain===domain)&&(!q||[x.title,x.domain,x.date,x.id,x.question,x.hook,x.experiment].join(" ").toLowerCase().includes(q)));$("archive-count").textContent=archiveItems.length+" SIGNALS";renderKnowledgeGraph();$("archive-status").textContent=filtered.length+" MATCHES · LATEST FIRST";const shown=filtered.slice(0,visibleCount);$("archive-list").innerHTML=shown.length?shown.map(x=>'<button class="archive-item" data-signal-id="'+escapeHtml(x.id)+'"><span class="archive-date">'+escapeHtml(x.date)+'</span><span class="archive-title">'+escapeHtml(x.title)+'</span><span class="archive-domain">'+escapeHtml(x.domain||"EXPERIMENT")+' ↗</span></button>').join(""):'<div class="archive-empty">No signals match that search. Try another term or field.</div>';$("load-more").hidden=filtered.length<=visibleCount;}
 function saved(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");}catch{return [];}}
 function renderSaved(){const list=saved();$("save-signal").textContent=list.some(x=>x.id===currentSignal.id)?"★ Saved":"☆ Save";$("saved-list").innerHTML=list.length?list.map(x=>'<div class="saved-item"><span class="archive-date">'+escapeHtml(x.date)+'</span><button data-open-saved="'+escapeHtml(x.id)+'" class="saved-open">'+escapeHtml(x.title)+'</button><button data-remove="'+escapeHtml(x.id)+'" class="quiet-button">Remove</button></div>').join(""):'<p class="archive-empty">Save a signal to keep it here on this device.</p>';}
