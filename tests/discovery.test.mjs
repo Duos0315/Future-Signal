@@ -1,0 +1,53 @@
+import {TECHNOLOGY_FIELDS,validateTechnologyCatalog} from "../scripts/lib/technology-catalog.mjs";
+import {createAgentTask,validateAgentTask,validateAgentResult,TASK_SCHEMA,RESULT_SCHEMA} from "../scripts/lib/agent-exchange.mjs";
+import {DISCOVERY_FEEDS,parseDiscoveryFeed,decodeXml} from "../scripts/lib/discovery-feeds.mjs";
+
+test("technology atlas has unique fields, topics, frontier prompts and HTTPS sources",()=>{
+ assert.equal(validateTechnologyCatalog(),true);
+ assert.equal(new Set(TECHNOLOGY_FIELDS.map(x=>x.id)).size,TECHNOLOGY_FIELDS.length);
+ for(const id of ["ai","robotics","quantum","iot","electronics","nanotech"])assert.ok(TECHNOLOGY_FIELDS.some(x=>x.id===id),id);
+});
+test("technology catalog rejects duplicate identifiers and unsafe source URLs",()=>{
+ const duplicate=[...TECHNOLOGY_FIELDS,{...TECHNOLOGY_FIELDS[0]}];
+ assert.equal(validateTechnologyCatalog(duplicate),false);
+ const unsafe=TECHNOLOGY_FIELDS.map((x,i)=>i?x:{...x,sources:[{label:"bad",url:"javascript:alert(1)"}]});
+ assert.equal(validateTechnologyCatalog(unsafe),false);
+});
+test("agent task contract creates bounded, non-autonomous research tasks",()=>{
+ const task=createAgentTask({taskId:"FS-TASK-001",fieldId:"quantum",objective:"Compare quantum sensing benchmarks",context:"Use primary sources."});
+ assert.equal(validateAgentTask(task),true);
+ assert.equal(task.schema,TASK_SCHEMA);
+ assert.equal(task.permissions.autonomousActions,false);
+ assert.equal(task.permissions.writeBack,"none");
+ assert.equal(task.evidencePolicy.syntheticDataMustBeLabelled,true);
+ assert.equal(validateAgentTask({...task,permissions:{...task.permissions,autonomousActions:true}}),false);
+});
+test("agent result contract accepts labelled findings and rejects malformed or mismatched results",()=>{
+ const result={schema:RESULT_SCHEMA,schemaVersion:"1.0.0",resultId:"FS-RESULT-001",taskId:"FS-TASK-001",generatedAt:"2026-11-30T00:00:00.000Z",agent:"External research agent",status:"partial",summary:"A preliminary comparison; independent review remains necessary.",findings:[{claim:"Example benchmark result",claimType:"observed",sourceUrls:["https://example.org/paper"]},{claim:"Possible explanation",claimType:"hypothesis",sourceUrls:[]}],limitations:["Only one source was inspected."],permissions:{externalActionsTaken:false}};
+ assert.equal(validateAgentResult(result,{taskId:"FS-TASK-001"}),true);
+ assert.equal(validateAgentResult(result,{taskId:"FS-TASK-002"}),false);
+ assert.equal(validateAgentResult({...result,permissions:{externalActionsTaken:true}}),false);
+ assert.equal(validateAgentResult({...result,findings:[{claim:"unlabelled",claimType:"fact",sourceUrls:[]}]}),false);
+});
+test("discovery feed parser accepts only HTTPS URLs from the configured source host",()=>{
+ const source=DISCOVERY_FEEDS.find(x=>x.id==="arxiv-ai");
+ const xml='<?xml version="1.0"?><rss><channel><item><title>Example &amp; discovery</title><link>https://arxiv.org/abs/2601.01234</link><pubDate>Mon, 30 Nov 2026 04:00:00 GMT</pubDate><description><![CDATA[A <b>careful</b> summary.]]></description></item><item><title>Bad host</title><link>https://evil.example/paper</link></item><item><title>Unsafe scheme</title><link>javascript:alert(1)</link></item></channel></rss>';
+ const items=parseDiscoveryFeed(xml,source);
+ assert.equal(items.length,1);
+ assert.equal(items[0].title,"Example & discovery");
+ assert.equal(items[0].summary,"A careful summary.");
+ assert.equal(items[0].reviewStatus,"SOURCE_ITEM_NOT_REVIEWED");
+ assert.equal(items[0].dataStatus,"EXTERNAL_SOURCE_METADATA");
+});
+test("feed parser supports Atom links and XML entity decoding",()=>{
+ const source=DISCOVERY_FEEDS.find(x=>x.id==="arxiv-quantum");
+ const xml='<feed><entry><title>Quantum &lt;systems&gt;</title><link href="https://arxiv.org/abs/2601.01235" rel="alternate"/><updated>2026-11-29T10:00:00Z</updated><summary>Line one &amp; line two</summary></entry></feed>';
+ const items=parseDiscoveryFeed(xml,source);
+ assert.equal(items.length,1);
+ assert.equal(items[0].title,"Quantum <systems>");
+ assert.equal(decodeXml("A &quot;test&quot; &#x1F680;"),'A "test" 🚀');
+});
+test("all public discovery feeds use HTTPS and an explicit host allow-list",()=>{
+ assert.ok(DISCOVERY_FEEDS.length>=4);
+ assert.ok(DISCOVERY_FEEDS.every(x=>x.url.startsWith("https://")&&x.hosts.length>0&&x.note));
+});
