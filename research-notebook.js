@@ -5,10 +5,23 @@ let records=[];
 const el=(tag,value)=>{const node=document.createElement(tag);if(value!==undefined)node.textContent=String(value);return node;};
 function download(name,content){const url=URL.createObjectURL(new Blob([content],{type:"application/json"})),a=el("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 function fillSelect(id,values){const select=$(id);for(const value of values){const option=el("option",value.replaceAll("_"," "));option.value=value;select.append(option);}}
-function parseLines(value){return value.split("\n").map(x=>x.trim()).filter(Boolean);}
+function parseLines(value){return value.split("\\n").map(x=>x.trim()).filter(Boolean);}
+function parseSources(value){
+ const lines=parseLines(value);if(lines.length>20)throw new Error("A research record can contain at most 20 sources.");
+ return lines.map((line,index)=>{
+  const [title,url,type="unspecified"]=line.split("|").map(x=>x.trim());
+  if(!title||!url)throw new Error("Source line "+(index+1)+" must use: title | https://source.example | source type");
+  let parsed;try{parsed=new URL(url);}catch{throw new Error("Source line "+(index+1)+" has an invalid URL.");}
+  if(parsed.protocol!=="https:"||!parsed.hostname||parsed.username||parsed.password)throw new Error("Source line "+(index+1)+" must use a safe HTTPS URL without credentials.");
+  return {title,url:parsed.href,sourceType:type.slice(0,100)};
+ });
+}
+function persist(){
+ try{localStorage.setItem(KEY,JSON.stringify(records));return true;}
+ catch{return false;}
+}
 function buildRecord(){
- const dataStatus=$("research-data-status").value,sourceTitle=$("research-source-title").value.trim(),sourceUrl=$("research-source-url").value.trim(),sourceType=$("research-source-type").value;
- let sources=[];if(sourceTitle||sourceUrl){if(!sourceTitle||!sourceUrl)throw new Error("Provide both a source title and HTTPS URL, or leave both empty.");sources=[{title:sourceTitle,url:sourceUrl,sourceType}];}
+ const dataStatus=$("research-data-status").value,sources=parseSources($("research-sources").value);
  const provenance={inputRecordIds:parseLines($("research-input-ids").value),assumptions:parseLines($("research-assumptions").value),isRealObservation:dataStatus==="OBSERVED",isSynthetic:dataStatus==="SYNTHETIC"};
  const method=$("research-method").value.trim();if(method)provenance.method=method;
  if(dataStatus==="SYNTHETIC"){provenance.modelVersion=$("research-model-version").value.trim();provenance.seed=$("research-seed").value.trim();provenance.generatedAt=new Date().toISOString();}
@@ -52,10 +65,25 @@ function init(){
  $("research-data-status").addEventListener("change",updateDataGuidance);
  $("research-record-form").addEventListener("submit",event=>{
   event.preventDefault();
-  try{const record=buildRecord();if(!validateResearchRecord(record))throw new Error("Record is incomplete or violates the selected evidence/data policy. Check the required provenance fields.");records.push(record);records=records.slice(-200);try{localStorage.setItem(KEY,JSON.stringify(records));}catch{throw new Error("Browser storage is unavailable or full. Export existing records before continuing.");}$("research-notebook-status").textContent="Record saved locally as "+record.recordId+". It has not been independently verified or published.";event.target.reset();updateDataGuidance();render();}
+  try{const record=buildRecord();if(!validateResearchRecord(record))throw new Error("Record is incomplete or violates the selected evidence/data policy. Check the required provenance fields.");records.push(record);records=records.slice(-200);if(!persist())throw new Error("Browser storage is unavailable or full. Export existing records before continuing.");$("research-notebook-status").textContent="Record saved locally as "+record.recordId+". It has not been independently verified or published.";event.target.reset();updateDataGuidance();render();}
   catch(error){$("research-notebook-status").textContent=error.message;}
  });
  $("export-research-records").addEventListener("click",()=>download("future-signal-research-records.json",JSON.stringify({product:"FUTURE//SIGNAL",schemaVersion:1,exportedAt:new Date().toISOString(),records},null,2)));
+ $("import-research-records").addEventListener("change",async event=>{
+  const file=event.target.files?.[0];if(!file)return;
+  try{
+   if(file.size>1_000_000)throw new Error("Research backup exceeds the 1 MB import limit.");
+   const payload=JSON.parse(await file.text()),incoming=Array.isArray(payload)?payload:payload?.records;
+   if(!Array.isArray(incoming)||incoming.length>200||!incoming.every(validateResearchRecord))throw new Error("Backup must contain up to 200 structurally valid research records. No records were imported.");
+   const merged=new Map(records.map(record=>[record.recordId,record]));
+   for(const record of incoming)merged.set(record.recordId,record);
+   const previous=records;records=[...merged.values()].slice(-200);
+   if(!persist()){records=previous;throw new Error("Could not save imported records to browser storage. Existing records were preserved.");}
+   $("research-notebook-status").textContent=incoming.length+" validated record(s) imported or updated locally. Their evidence remains unverified.";
+   render();
+  }catch(error){$("research-notebook-status").textContent=error.message||"Could not import research backup.";}
+  finally{event.target.value="";}
+ });
  render();updateDataGuidance();
 }
 init();
