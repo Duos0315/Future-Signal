@@ -2,7 +2,7 @@ import {readFile} from "node:fs/promises";
 import {toCsv} from "../scripts/lib/csv.mjs";
 import {TECHNOLOGY_FIELDS,validateTechnologyCatalog} from "../scripts/lib/technology-catalog.mjs";
 import {createAgentTask,validateAgentTask,validateAgentResult,TASK_SCHEMA,RESULT_SCHEMA} from "../scripts/lib/agent-exchange.mjs";
-import {DISCOVERY_FEEDS,parseDiscoveryFeed,decodeXml} from "../scripts/lib/discovery-feeds.mjs";
+import {DISCOVERY_FEEDS,parseDiscoveryFeed,decodeXml,fetchDiscoveryFeeds} from "../scripts/lib/discovery-feeds.mjs";
 
 test("technology atlas has unique fields, topics, frontier prompts and HTTPS sources",()=>{
  assert.equal(validateTechnologyCatalog(),true);
@@ -66,4 +66,29 @@ test("technology atlas controls are present and linked to the browser module",as
  assert.ok(html.includes('src="technology-universe.js"'));
  assert.ok(module.includes("renderNetwork"));
  assert.ok(module.includes("validateAgentResult"));
+});
+
+test("discovery collector keeps successful feeds when another source is unavailable",async()=>{
+ const sources=DISCOVERY_FEEDS.slice(0,2);
+ const xml='<rss><channel><item><title>Test research lead</title><link>https://arxiv.org/abs/2601.01010</link><pubDate>Mon, 30 Nov 2026 04:00:00 GMT</pubDate><description>Summary</description></item></channel></rss>';
+ const snapshot=await fetchDiscoveryFeeds({sources,now:()=>"2026-11-30T06:17:00.000Z",fetchImpl:async url=>{
+  if(url.includes("cs.AI"))return {ok:true,text:async()=>xml};
+  throw new Error("simulated feed outage");
+ }});
+ assert.equal(snapshot.retrievedAt,"2026-11-30T06:17:00.000Z");
+ assert.equal(snapshot.items.length,1);
+ assert.equal(snapshot.sources.filter(x=>x.status==="ok").length,1);
+ assert.equal(snapshot.sources.filter(x=>x.status==="unavailable").length,1);
+});
+test("discovery collector fails closed when every configured feed is unavailable",async()=>{
+ await assert.rejects(()=>fetchDiscoveryFeeds({sources:DISCOVERY_FEEDS.slice(0,2),fetchImpl:async()=>({ok:false,status:503})}),/All discovery feeds were unavailable/);
+});
+test("published task and result schemas are valid JSON and versioned",async()=>{
+ const task=JSON.parse(await readFile("schemas/agent-task.v1.schema.json","utf8"));
+ const result=JSON.parse(await readFile("schemas/agent-result.v1.schema.json","utf8"));
+ assert.equal(task.$schema,"https://json-schema.org/draft/2020-12/schema");
+ assert.equal(task.properties.schemaVersion.const,"1.0.0");
+ assert.equal(result.properties.schemaVersion.const,"1.0.0");
+ assert.ok(task.required.includes("permissions"));
+ assert.ok(result.required.includes("findings"));
 });
