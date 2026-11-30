@@ -1,0 +1,149 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import {readFile} from "node:fs/promises";
+import {toCsv} from "../scripts/lib/csv.mjs";
+import {SPECIALIST_ROLES,runSpecialistCouncil} from "../scripts/lib/agent-council.mjs";
+import {validateResearchRecord} from "../scripts/lib/research-status.mjs";
+import {TECHNOLOGY_FIELDS,validateTechnologyCatalog} from "../scripts/lib/technology-catalog.mjs";
+import {createAgentTask,validateAgentTask,validateAgentResult,TASK_SCHEMA,RESULT_SCHEMA} from "../scripts/lib/agent-exchange.mjs";
+import {DISCOVERY_FEEDS,parseDiscoveryFeed,decodeXml,fetchDiscoveryFeeds} from "../scripts/lib/discovery-feeds.mjs";
+
+test("technology atlas has unique fields, topics, frontier prompts and HTTPS sources",()=>{
+ assert.equal(validateTechnologyCatalog(),true);
+ assert.equal(new Set(TECHNOLOGY_FIELDS.map(x=>x.id)).size,TECHNOLOGY_FIELDS.length);
+ for(const id of ["ai","robotics","quantum","iot","electronics","nanotech"])assert.ok(TECHNOLOGY_FIELDS.some(x=>x.id===id),id);
+});
+test("technology catalog rejects duplicate identifiers and unsafe source URLs",()=>{
+ const duplicate=[...TECHNOLOGY_FIELDS,{...TECHNOLOGY_FIELDS[0]}];
+ assert.equal(validateTechnologyCatalog(duplicate),false);
+ const unsafe=TECHNOLOGY_FIELDS.map((x,i)=>i?x:{...x,sources:[{label:"bad",url:"javascript:alert(1)"}]});
+ assert.equal(validateTechnologyCatalog(unsafe),false);
+});
+test("agent task contract creates bounded, non-autonomous research tasks",()=>{
+ const task=createAgentTask({taskId:"FS-TASK-001",fieldId:"quantum",objective:"Compare quantum sensing benchmarks",context:"Use primary sources."});
+ assert.equal(validateAgentTask(task),true);
+ assert.equal(task.schema,TASK_SCHEMA);
+ assert.equal(task.permissions.autonomousActions,false);
+ assert.equal(task.permissions.writeBack,"none");
+ assert.equal(task.evidencePolicy.syntheticDataMustBeLabelled,true);
+ assert.equal(validateAgentTask({...task,permissions:{...task.permissions,autonomousActions:true}}),false);
+});
+test("agent result contract accepts labelled findings and rejects malformed or mismatched results",()=>{
+ const result={schema:RESULT_SCHEMA,schemaVersion:"1.0.0",resultId:"FS-RESULT-001",taskId:"FS-TASK-001",generatedAt:"2026-11-30T00:00:00.000Z",agent:"External research agent",status:"partial",summary:"A preliminary comparison; independent review remains necessary.",findings:[{claim:"Example benchmark result",claimType:"observed",sourceUrls:["https://example.org/paper"]},{claim:"Possible explanation",claimType:"hypothesis",sourceUrls:[]}],limitations:["Only one source was inspected."],permissions:{externalActionsTaken:false}};
+ assert.equal(validateAgentResult(result,{taskId:"FS-TASK-001"}),true);
+ assert.equal(validateAgentResult(result,{taskId:"FS-TASK-002"}),false);
+ assert.equal(validateAgentResult({...result,permissions:{externalActionsTaken:true}}),false);
+ assert.equal(validateAgentResult({...result,findings:[{claim:"unlabelled",claimType:"fact",sourceUrls:[]}]}),false);
+});
+test("discovery feed parser accepts only HTTPS URLs from the configured source host",()=>{
+ const source=DISCOVERY_FEEDS.find(x=>x.id==="arxiv-ai");
+ const xml='<?xml version="1.0"?><rss><channel><item><title>Example &amp; discovery</title><link>https://arxiv.org/abs/2601.01234</link><pubDate>Mon, 30 Nov 2026 04:00:00 GMT</pubDate><description><![CDATA[A <b>careful</b> summary.]]></description></item><item><title>Bad host</title><link>https://evil.example/paper</link></item><item><title>Unsafe scheme</title><link>javascript:alert(1)</link></item></channel></rss>';
+ const items=parseDiscoveryFeed(xml,source);
+ assert.equal(items.length,1);
+ assert.equal(items[0].title,"Example & discovery");
+ assert.equal(items[0].summary,"A careful summary.");
+ assert.equal(items[0].reviewStatus,"SOURCE_ITEM_NOT_REVIEWED");
+ assert.equal(items[0].dataStatus,"EXTERNAL_SOURCE_METADATA");
+});
+test("feed parser supports Atom links and XML entity decoding",()=>{
+ const source=DISCOVERY_FEEDS.find(x=>x.id==="arxiv-quantum");
+ const xml='<feed><entry><title>Quantum &lt;systems&gt;</title><link href="https://arxiv.org/abs/2601.01235" rel="alternate"/><updated>2026-11-29T10:00:00Z</updated><summary>Line one &amp; line two</summary></entry></feed>';
+ const items=parseDiscoveryFeed(xml,source);
+ assert.equal(items.length,1);
+ assert.equal(items[0].title,"Quantum <systems>");
+ assert.equal(decodeXml("A &quot;test&quot; &#x1F680;"),'A "test" 🚀');
+});
+test("all public discovery feeds use HTTPS and an explicit host allow-list",()=>{
+ assert.ok(DISCOVERY_FEEDS.length>=4);
+ assert.ok(DISCOVERY_FEEDS.every(x=>x.url.startsWith("https://")&&x.hosts.length>0&&x.note));
+});
+
+test("CSV serializer quotes commas, quotes, newlines and empty cells",()=>{
+ const csv=toCsv([["title","note","empty"],["A, B",'say "hello"',"x\ny"]]);
+ assert.equal(csv,'"title","note","empty"\r\n"A, B","say ""hello""","x\ny"\r\n');
+ assert.throws(()=>toCsv("not rows"));
+});
+test("technology atlas controls are present and linked to the browser module",async()=>{
+ const html=await readFile("index.html","utf8"),module=await readFile("technology-universe.js","utf8");
+ const ids=new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]));
+ for(const id of ["technology-search","technology-count","technology-fields","technology-detail","technology-network","export-agent-task","import-agent-result","agent-exchange-status","agent-result-preview","discovery-status","discovery-feed-list"])assert.ok(ids.has(id),"missing "+id);
+ assert.ok(html.includes('src="technology-universe.js"'));
+ assert.ok(module.includes("renderNetwork"));
+ assert.ok(module.includes("validateAgentResult"));
+});
+
+test("discovery collector keeps successful feeds when another source is unavailable",async()=>{
+ const sources=DISCOVERY_FEEDS.slice(0,2);
+ const xml='<rss><channel><item><title>Test research lead</title><link>https://arxiv.org/abs/2601.01010</link><pubDate>Mon, 30 Nov 2026 04:00:00 GMT</pubDate><description>Summary</description></item></channel></rss>';
+ const snapshot=await fetchDiscoveryFeeds({sources,now:()=>"2026-11-30T06:17:00.000Z",fetchImpl:async url=>{
+  if(url.includes("cs.AI"))return {ok:true,text:async()=>xml};
+  throw new Error("simulated feed outage");
+ }});
+ assert.equal(snapshot.retrievedAt,"2026-11-30T06:17:00.000Z");
+ assert.equal(snapshot.items.length,1);
+ assert.equal(snapshot.sources.filter(x=>x.status==="ok").length,1);
+ assert.equal(snapshot.sources.filter(x=>x.status==="unavailable").length,1);
+});
+test("discovery collector fails closed when every configured feed is unavailable",async()=>{
+ await assert.rejects(()=>fetchDiscoveryFeeds({sources:DISCOVERY_FEEDS.slice(0,2),fetchImpl:async()=>({ok:false,status:503})}),/All discovery feeds were unavailable/);
+});
+test("published task and result schemas are valid JSON and versioned",async()=>{
+ const task=JSON.parse(await readFile("schemas/agent-task.v1.schema.json","utf8"));
+ const result=JSON.parse(await readFile("schemas/agent-result.v1.schema.json","utf8"));
+ const research=JSON.parse(await readFile("schemas/research-record.v1.schema.json","utf8"));
+ assert.equal(task.$schema,"https://json-schema.org/draft/2020-12/schema");
+ assert.equal(task.properties.schemaVersion.const,"1.0.0");
+ assert.equal(result.properties.schemaVersion.const,"1.0.0");
+ assert.ok(task.required.includes("permissions"));
+ assert.ok(result.required.includes("findings"));
+ assert.equal(research.properties.dataStatus.enum.includes("SYNTHETIC"),true);
+ assert.equal(research.properties.knowledgeState.enum.includes("POTENTIAL_UNEXPLORED"),true);
+});
+
+test("every conceptual technology edge resolves to a known field",()=>{
+ const ids=new Set(TECHNOLOGY_FIELDS.map(field=>field.id));
+ for(const field of TECHNOLOGY_FIELDS)for(const edge of field.connections)assert.ok(ids.has(edge.fieldId),field.id+" -> "+edge.fieldId);
+});
+
+test("specialist council passes prior outputs through four sequential handoffs",()=>{
+ const signal={domain:"ROBOTICS + ECOLOGY",question:"Can local agents coordinate?",title:"Coordination",variables:["agent count","coverage"],experiment:"Run a grid exploration",caveat:"Synthetic grid model only"};
+ const outputs=runSpecialistCouncil(signal);
+ assert.equal(outputs.length,4);
+ assert.deepEqual(outputs.map(x=>x.id),["scout","systems","skeptic","builder"]);
+ assert.ok(outputs[1].text.includes(outputs[0].text));
+ assert.ok(outputs[2].text.includes(outputs[0].text));
+ assert.ok(outputs[2].text.includes(outputs[1].text));
+ assert.ok(outputs[3].text.includes(outputs[0].text));
+ assert.ok(outputs[3].text.includes(outputs[2].text));
+ assert.ok(SPECIALIST_ROLES.every(x=>x.fallback));
+ assert.throws(()=>runSpecialistCouncil(null),/signal and specialist/);
+});
+
+test("discovery parser rejects HTML error pages and unbounded item limits",()=>{
+ const source=DISCOVERY_FEEDS[0];
+ assert.throws(()=>parseDiscoveryFeed("<html>rate limited</html>",source),/not RSS\/Atom XML/);
+ assert.throws(()=>parseDiscoveryFeed("<rss></rss>",source,{limit:1000}),/limit must be/);
+});
+
+test("CSV serializer neutralizes formula-like untrusted text without altering numeric values",()=>{
+ const csv=toCsv([["text","number"],["=SUM(1,2)",-3],["@cmd","42"]]);
+ assert.ok(csv.includes('"\'=SUM(1,2)"'));
+ assert.ok(csv.includes('"-3"'));
+ assert.ok(csv.includes('"\'@cmd"'));
+});
+
+test("research records keep observed, synthetic and unknown data classes separate",()=>{
+ const base={schemaVersion:"1.0.0",recordId:"FS-REC-001",fieldId:"ai",createdAt:"2026-11-30T00:00:00.000Z",knowledgeState:"ESTABLISHED",evidenceStatus:"SOURCE_CHECKED",statement:"Example research record",sources:[{title:"Primary source",url:"https://example.org/data"}],provenance:{inputRecordIds:[],assumptions:[],isRealObservation:true,isSynthetic:false},limitations:["Illustrative test fixture."]};
+ assert.equal(validateResearchRecord({...base,dataStatus:"OBSERVED"}),true);
+ const synthetic={...base,recordId:"FS-REC-002",knowledgeState:"UNMAPPED",dataStatus:"SYNTHETIC",evidenceStatus:"UNREVIEWED",sources:[],provenance:{inputRecordIds:[],assumptions:["Toy scenario"],isRealObservation:false,isSynthetic:true,method:"Seeded teaching model",modelVersion:"1.0",seed:"fixture-1",generatedAt:"2026-11-30T00:00:00.000Z"}};
+ assert.equal(validateResearchRecord(synthetic),true);
+ assert.equal(validateResearchRecord({...base,dataStatus:"OBSERVED",provenance:{...base.provenance,isRealObservation:false,isSynthetic:true}}),false);
+ const unknown={...base,recordId:"FS-REC-003",knowledgeState:"KNOWN_UNKNOWN",dataStatus:"UNKNOWN",evidenceStatus:"UNREVIEWED",sources:[],provenance:{inputRecordIds:[],assumptions:[],isRealObservation:false,isSynthetic:false,unknownReason:"No reliable observation available."}};
+ assert.equal(validateResearchRecord(unknown),true);
+});
+test("derived and imputed research records require lineage and method",()=>{
+ const record={schemaVersion:"1.0.0",recordId:"FS-REC-004",fieldId:"energy",createdAt:"2026-11-30T00:00:00.000Z",knowledgeState:"ESTABLISHED",dataStatus:"DERIVED",evidenceStatus:"UNREVIEWED",statement:"Calculated result",sources:[],provenance:{inputRecordIds:["FS-OBS-001"],assumptions:[],isRealObservation:false,isSynthetic:false,method:"Mean of input observations"},limitations:[]};
+ assert.equal(validateResearchRecord(record),true);
+ assert.equal(validateResearchRecord({...record,dataStatus:"IMPUTED"}),false);
+ assert.equal(validateResearchRecord({...record,dataStatus:"IMPUTED",provenance:{...record.provenance,assumptions:["Missing at random assumption"]}}),true);
+});

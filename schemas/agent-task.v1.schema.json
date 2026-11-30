@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://future-signal.github.io/schemas/agent-task.v1.json",
+  "title": "FUTURE//SIGNAL external agent task",
+  "type": "object",
+  "required": [
+    "schema",
+    "schemaVersion",
+    "taskId",
+    "createdAt",
+    "createdBy",
+    "project",
+    "fieldId",
+    "role",
+    "objective",
+    "context",
+    "permissions",
+    "evidencePolicy",
+    "expectedOutput",
+    "status"
+  ],
+  "properties": {
+    "schema": {
+      "const": "https://future-signal.github.io/schemas/agent-task.v1.json"
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "taskId": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 120
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "createdBy": {
+      "type": "string"
+    },
+    "project": {
+      "const": "FUTURE//SIGNAL"
+    },
+    "fieldId": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "role": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "objective": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 12000
+    },
+    "context": {
+      "type": "string",
+      "maxLength": 20000
+    },
+    "permissions": {
+      "type": "object",
+      "required": [
+        "network",
+        "filesystem",
+        "writeBack",
+        "autonomousActions"
+      ],
+      "properties": {
+        "network": {
+          "type": "string"
+        },
+        "filesystem": {
+          "const": "none"
+        },
+        "writeBack": {
+          "const": "none"
+        },
+        "autonomousActions": {
+          "const": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "evidencePolicy": {
+      "type": "object",
+      "required": [
+        "separateObservationFromInference",
+        "syntheticDataMustBeLabelled",
+        "unknownAllowed",
+        "claimsRequireSources"
+      ],
+      "properties": {
+        "separateObservationFromInference": {
+          "const": true
+        },
+        "syntheticDataMustBeLabelled": {
+          "const": true
+        },
+        "unknownAllowed": {
+          "const": true
+        },
+        "claimsRequireSources": {
+          "const": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "expectedOutput": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 80
+      },
+      "minItems": 1
+    },
+    "status": {
+      "const": "ready_for_external_agent"
+    }
+  },
+  "additionalProperties": false
+}

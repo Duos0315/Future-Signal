@@ -1,0 +1,48 @@
+const ENTITIES={"amp":"&","lt":"<","gt":">","quot":'"',"apos":"'","nbsp":" "};
+export const DISCOVERY_FEEDS=[
+{id:"arxiv-ai",name:"arXiv — Artificial Intelligence",kind:"research-preprint-feed",url:"https://export.arxiv.org/rss/cs.AI",hosts:["arxiv.org","export.arxiv.org"],note:"Preprints; not necessarily peer reviewed."},
+{id:"arxiv-robotics",name:"arXiv — Robotics",kind:"research-preprint-feed",url:"https://export.arxiv.org/rss/cs.RO",hosts:["arxiv.org","export.arxiv.org"],note:"Preprints; not necessarily peer reviewed."},
+{id:"arxiv-quantum",name:"arXiv — Quantum Physics",kind:"research-preprint-feed",url:"https://export.arxiv.org/rss/quant-ph",hosts:["arxiv.org","export.arxiv.org"],note:"Preprints; not necessarily peer reviewed."},
+{id:"nasa",name:"NASA — News",kind:"official-agency-news",url:"https://www.nasa.gov/feed/",hosts:["nasa.gov","www.nasa.gov"],note:"Agency news; not a substitute for the underlying scientific paper or dataset."},
+{id:"nist",name:"NIST — News",kind:"official-agency-news",url:"https://www.nist.gov/news-events/news/rss.xml",hosts:["nist.gov","www.nist.gov"],note:"Agency news; check linked technical publications for research claims."}
+];
+export function decodeXml(value=""){
+ return String(value).replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,"$1").replace(/<[^>]*>/g," ").replace(/&#(x[0-9a-f]+|[0-9]+);/gi,(_,n)=>{const code=n[0].toLowerCase()==="x"?parseInt(n.slice(1),16):parseInt(n,10);try{return String.fromCodePoint(code);}catch{return "";}}).replace(/&([a-z]+);/gi,(m,n)=>Object.prototype.hasOwnProperty.call(ENTITIES,n.toLowerCase())?ENTITIES[n.toLowerCase()]:m).replace(/\s+/g," ").trim();
+}
+function tagValue(block,name){const match=block.match(new RegExp("<"+name+"(?:\\s[^>]*)?>([\\s\\S]*?)<\\/"+name+">","i"));return match?decodeXml(match[1]):"";}
+function linkValue(block){
+ const atom=block.match(/<link\b[^>]*href=["']([^"']+)["'][^>]*\/?\s*>/i);if(atom)return atom[1].trim();
+ return tagValue(block,"link");
+}
+export function parseDiscoveryFeed(xml,source,{limit=30}={}){
+ if(typeof xml!=="string"||xml.length>5_000_000)throw new TypeError("Feed must be a bounded XML string");
+ if(!source||!source.id||!Array.isArray(source.hosts)||!source.hosts.length)throw new TypeError("A source definition is required");
+ if(!Number.isInteger(limit)||limit<1||limit>100)throw new RangeError("Feed item limit must be from 1 to 100");
+ if(!/<(?:rss|feed|rdf:RDF)\b/i.test(xml))throw new Error("Feed response is not RSS/Atom XML");
+ const blocks=[...xml.matchAll(/<(item|entry)\b[^>]*>([\s\S]*?)<\/\1>/gi)].map(m=>m[2]);
+ const items=[];
+ for(const block of blocks){
+  const title=tagValue(block,"title"),rawLink=linkValue(block),published=tagValue(block,"pubDate")||tagValue(block,"published")||tagValue(block,"updated")||tagValue(block,"dc:date"),summary=tagValue(block,"description")||tagValue(block,"summary")||tagValue(block,"content");
+  let url;try{url=new URL(rawLink);}catch{continue;}
+  if(url.protocol!=="https:"||!source.hosts.includes(url.hostname)||!title)continue;
+  const publishedAt=published&&!Number.isNaN(Date.parse(published))?new Date(published).toISOString():null;
+  const id=source.id+":"+url.href;
+  items.push({id,title:title.slice(0,500),url:url.href,publishedAt,summary:summary.slice(0,1200),sourceId:source.id,sourceName:source.name,sourceKind:source.kind,sourceNote:source.note,reviewStatus:"SOURCE_ITEM_NOT_REVIEWED",dataStatus:"EXTERNAL_SOURCE_METADATA"});
+ }
+ return items.sort((a,b)=>(b.publishedAt||"").localeCompare(a.publishedAt||"")).slice(0,limit);
+}
+export async function fetchDiscoveryFeeds({sources=DISCOVERY_FEEDS,fetchImpl=globalThis.fetch,now=()=>new Date().toISOString(),timeoutMs=12000}={}){
+ if(typeof fetchImpl!=="function")throw new TypeError("A Fetch-compatible function is required");
+ const results=await Promise.all(sources.map(async source=>{
+  try{
+   const response=await fetchImpl(source.url,{headers:{Accept:"application/rss+xml, application/atom+xml, application/xml, text/xml"},signal:AbortSignal.timeout(timeoutMs)});
+   if(!response||!response.ok)throw new Error("HTTP "+(response?.status||"request failed"));
+   const items=parseDiscoveryFeed(await response.text(),source);
+   return {sourceId:source.id,status:"ok",items};
+  }catch(error){return {sourceId:source.id,status:"unavailable",error:String(error?.message||error).slice(0,240),items:[]};}
+ }));
+ const successful=results.filter(x=>x.status==="ok");
+ if(!successful.length)throw new Error("All discovery feeds were unavailable; existing published data was not changed");
+ const retrievedAt=now(),items=successful.flatMap(x=>x.items);
+ return {schemaVersion:1,generatedAt:retrievedAt,retrievedAt,notice:"These are source-linked discovery leads, not verified discoveries. Preprints may not be peer reviewed. Review the original source before relying on any claim.",sources:results.map(({sourceId,status,error})=>({sourceId,status,error:error||null})),items:items.sort((a,b)=>(b.publishedAt||"").localeCompare(a.publishedAt||"")).slice(0,100)};
+}

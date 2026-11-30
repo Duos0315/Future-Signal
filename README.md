@@ -1,47 +1,67 @@
 # FUTURE//SIGNAL
 
-**An open, evolving playground for science questions, engineering experiments and possible futures.**
+**A free, public, browser-based technology universe for exploring research frontiers, testing ideas and understanding possible futures.**
 
-FUTURE//SIGNAL is a participatory digital evolution universe built as a static web laboratory for GitHub Free. It turns cross-disciplinary ideas into testable questions, gives visitors specialist perspectives and conceptual system blueprints, lets them run and compare transparent toy models, and preserves an evidence-labelled trail of discoveries and community-reviewed proposals.
+FUTURE//SIGNAL is a static digital research and learning ecosystem designed for GitHub Pages and GitHub Free. It combines a curated technology atlas, deterministic specialist roles, interactive missions, reproducible teaching simulations, source-linked public research leads, an evidence-aware discovery workflow and open JSON exchange formats.
 
-## The core loop\n\n**Daily signal → specialist council → blueprint → simulation → controlled comparison → evidence ledger → community review → next world cycle.** The goal is not to claim that software predicts the future; it is to make possible futures concrete enough to question, design, test and improve.\n\n## What it does
+## What you can explore
 
-- **Daily signal:** a date-seeded, deterministic rules engine combines science and engineering domains into a structured experiment prompt, with variables, caveats and three transparent research lenses (systems mapper, skeptic, experimentalist).
-- **Interactive experiment:** a shared, tested browser-side network model runs 100 reproducible trials, reports the largest connected component as a share of survivors and as a share of the original population, tracks mean survivors and cluster size, and plots trial outcomes.
-- **Scientific transparency:** every signal exposes its variables and caveats; the model mathematics and interpretation limits are documented in `docs/NETWORK_MODEL.md`.
-- **Signal archive and map:** searchable history plus a traceable signal-to-domain map. The map only displays explicit archive classifications; it does not invent scientific links.
-- **Personal collection:** save and remove signals in local browser storage.
-- **Shareable signals:** URL parameters identify a specific signal for sharing.
-- **Structured community proposals:** GitHub Issue Forms require a testable hypothesis, method, variables, evidence status, limitations and safety notes.
-- **Bug reporting:** a separate reproducible bug form captures steps, expected behavior, actual behavior and environment.
+- **Technology Universe:** searchable fields covering AI, robotics, quantum technologies, IoT, electronics, nanotechnology, energy and climate, space, and biotechnology. Each field includes subtopics, frontier questions, trusted starting points and curated conceptual links to adjacent fields.
+- **Discovery Network:** an interactive map of cross-disciplinary conceptual relationships. Links are curated navigation aids, not measured causal relationships or proof of discovery.
+- **Mission Arcade:** daily scan, prototype and discovery missions, local XP progression, side challenges, named system blueprints and stress tests.
+- **Simulation Lab:** three deterministic browser-side teaching models — network resilience, swarm exploration and bounded-resource/energy resilience. Runs use seeded trials and support baseline comparisons, one-factor sensitivity analysis, CSV export, JSON reproducibility records and shareable setup URLs.
+- **Agent Collaboration:** four deterministic, transparent specialist roles — NOVA / Scout, ATLAS / Systems Architect, ECHO / Skeptic and FORGE / Builder. Each role receives the earlier handoffs in sequence; they are rule-based software roles, not LLMs or autonomous external workers.
+- **Daily Discoveries:** scheduled collection of source-linked RSS/Atom research leads from selected arXiv, NASA and NIST feeds. Feed items are unreviewed leads, not verified discoveries; preprints may not be peer reviewed.
+- **Agent Export:** versioned JSON task and result schemas. Export a research task for an external agent, import a result for structural checks and human review. This is not a remote execution API or agent runtime.
+- **Research provenance contract:** separate knowledge states (established, known unknown, unmapped, potential unexplored, anomaly), data states (observed, derived, imputed, synthetic, hypothetical, unknown) and evidence review states.
+- **Public Data Explorer:** retrieve selected World Development Indicators through the official World Bank API v2 with source URL, retrieval time, observation coverage, missing values, CSV and JSON export.
+- **Archive and evidence trail:** daily signal history, saved signals, local discovery log, user-submitted evidence references, world-record backup/restore and GitHub Issue Forms for community proposals.
 
-## Architecture and constraints
+## The research loop
 
-- GitHub Pages hosts the static frontend.
-- GitHub Actions runs the Node.js generator daily and commits the JSON output to the repository.
-- The frontend uses plain HTML, CSS and JavaScript. Experiments run locally in the visitor's browser.
-- No LLMs, inference APIs, paid APIs, database, or always-on server.
-- No fake users, engagement metrics, or fabricated scientific claims.
+**Explore a field → inspect known evidence → identify a knowledge gap → frame a testable question → design a model or experiment → compare outcomes → challenge the explanation → preserve the evidence and limitations.**
+
+The system supports known fields and research-frontier exploration. A frontier question is not automatically novel or undiscovered. A documented literature review is required before making a novelty claim.
 
 ## Scientific integrity
 
-The daily generator is deterministic and template-based. It does **not** independently discover scientific facts or perform literature review. A signal is a hypothesis starter, not a scientific finding.
+FUTURE//SIGNAL distinguishes:
+- **Observed:** a measurement or record retrieved from a named source.
+- **Derived:** a value calculated from identified observations.
+- **Imputed:** a statistical estimate for missing information.
+- **Synthetic:** computer-generated teaching or test data.
+- **Hypothetical:** an assumed scenario.
+- **Unknown:** insufficient evidence to make a reliable claim.
 
-The network experiment is an explicitly simplified graph model. It reports two distinct quantities across 100 deterministic trials: the largest component as a fraction of surviving nodes (conditional connectivity), and as a fraction of the original node population (overall retained connectivity). It also reports mean survivors and mean largest-cluster size. It is not a validated model of a power grid, city, biological system, or production network. Real applications require measured parameters, domain expertise, independent validation and safety review.
+Daily signal prompts are generated by deterministic templates; they do not independently discover scientific facts or perform literature review. Public feed items are source-linked leads, not verified discoveries. A URL is not proof of source quality, and an arXiv preprint is not automatically peer reviewed.
 
-## Daily publishing
+The three simulation families are simplified synthetic teaching models. They are not validated forecasts, physical engineering simulators, CAD systems, safety cases or evidence of real-world performance. Real-world applications require measured parameters, domain expertise, calibration, independent validation and safety review.
 
-The workflow is scheduled for 00:17 UTC (05:17 Pakistan Standard Time). It can also be started manually:
+## Architecture and constraints
 
-1. Open **Actions** in the repository.
-2. Select **Generate daily signal**.
-3. Choose **Run workflow** on `main`.
+- Static HTML, CSS and JavaScript frontend hosted by GitHub Pages.
+- GitHub Actions for scheduled signal generation, source-feed refresh and regression tests.
+- No LLMs, paid APIs, paid backend, database or always-on server.
+- Research simulations run locally in the visitor's browser.
+- Personal progression, saved signals and evidence entries are browser-local; there is no account, cloud sync or multiplayer state.
+- External agent exchange is file-based JSON. No external agent is called automatically and imported results are not auto-published.
+- No credentials or private user data are required in the static client.
 
-The workflow writes `data/daily.json` and updates `data/archive/index.json`. GitHub Actions may delay scheduled jobs during periods of high load.
+The World Bank explorer and public discovery collector require internet access and depend on external source availability. Scheduled GitHub Actions may be delayed or unavailable under platform limits.
+
+## Daily workflows
+
+- **Generate daily signal:** scheduled for 00:17 UTC (05:17 Pakistan Standard Time), with manual workflow dispatch.
+- **Refresh public discovery leads:** scheduled daily at 06:17 UTC, with manual workflow dispatch.
+- **Verify pull requests:** syntax checks and regression tests run for pull requests targeting main.
+
+The discovery collector retains prior records when an individual feed is unavailable. If every configured feed fails, it exits without replacing the existing snapshot.
 
 ## Run locally
 
-Serve the repository root with any static server, for example:
+Requirements: Node.js 20 or newer.
+
+Serve the repository root with any static server:
 
 ```bash
 python -m http.server 8000
@@ -49,70 +69,45 @@ python -m http.server 8000
 
 Open http://localhost:8000.
 
-Generate a signal:
+Run tests and generate a deterministic daily signal:
 
 ```bash
-node scripts/generate.mjs
+npm test
+npm run generate
+```
+
+Refresh source-linked discovery leads:
+
+```bash
+npm run fetch:discoveries
 ```
 
 ## Project map
 
-- `index.html` — semantic page structure and accessible controls
-- `styles.css` — responsive visual system
-- `app.js` — data loading, archive, saved signals, sharing and comparative experiment interface
-- `data-explorer.js` — source-linked World Bank indicator explorer with JSON/CSV exports
-- `scripts/lib/worldbank.mjs` — validated World Bank Indicators API v2 adapter\n- `universe.js` — daily missions, specialist council, component blueprints, evidence ledger, local progression and world backup/restore
-- `data/daily.json` — latest published signal
-- `data/archive/index.json` — rolling archive (up to 365 entries)
-- `scripts/generate.mjs` — deterministic, schema-validated signal generator
-- `scripts/lib/network.mjs` — shared network experiment engine
-- `tests/core.test.mjs` — zero-dependency regression tests
-- `docs/NETWORK_MODEL.md` — model definition, metric and limitations\n- `docs/UNIVERSE_ARCHITECTURE.md` — universe schema and technical boundaries\n- `docs/PRODUCT_VISION.md` — core product concept and evolution principles
-- `docs/MASTER_ROADMAP.md` — phased product and engineering plan with acceptance gates
-- `docs/RESEARCH_PROTOCOL.md` — evidence classes, experiment metadata and validation standards\n- `CONTRIBUTING.md` — proposal review and contribution process
-- `.github/workflows/daily-signal.yml` — scheduled publishing
+- `index.html`, `styles.css` — accessible, responsive application interface
+- `app.js`, `universe.js`, `data-explorer.js`, `technology-universe.js` — signals, simulations, universe, data explorer, technology atlas and agent exchange
+- `scripts/lib/technology-catalog.mjs` — technology field catalogue and conceptual graph
+- `scripts/lib/agent-council.mjs` — sequential specialist handoff orchestration
+- `scripts/lib/agent-exchange.mjs` — task/result validation contracts
+- `scripts/lib/research-status.mjs` and `schemas/research-record.v1.schema.json` — research provenance and knowledge/data/evidence states
+- `scripts/lib/discovery-feeds.mjs`, `scripts/fetch-discoveries.mjs` — public RSS/Atom ingestion
+- `scripts/lib/csv.mjs` — CSV-safe export serialization
+- `scripts/lib/worldbank.mjs` — World Bank Indicators API v2 adapter
+- `scripts/lib/network.mjs`, `scripts/lib/labs.mjs` — deterministic simulation engines
+- `data/daily.json`, `data/archive/index.json` — daily signal and rolling history
+- `data/discoveries.json` — source-linked, unreviewed discovery leads
+- `schemas/` — versioned external agent task/result JSON schemas
+- `tests/` — zero-dependency Node.js regression tests
+- `docs/TECHNOLOGY_UNIVERSE.md` — technology atlas and graph semantics
+- `docs/DISCOVERY_FEEDS.md` — source ingestion and review policy
+- `docs/AGENT_EXCHANGE.md` — external agent interchange contract
+- `docs/RESEARCH_PROTOCOL.md`, `docs/NETWORK_MODEL.md` — evidence and model limitations
+- `docs/MASTER_ROADMAP.md`, `docs/UNIVERSE_ARCHITECTURE.md` — product and system design
 
 ## Contribute
 
-Use the repository's **Propose a signal** issue form. Include the question, hypothesis, method, variables, references and limitations. Use **Report a bug** for reproducible product issues. For any real-world experiment, include appropriate safety review.
-\n\n## Experiment engine v2\n\nThe browser now includes three deterministic, locally executed experiment families: network resilience (graph connectivity under random node loss), swarm exploration (coverage in an obstacle grid), and energy resilience (storage/generation/demand balance over 120 steps). Daily signals are assigned to a compatible family by transparent domain-name rules; this mapping is a routing heuristic, not scientific evidence. All models expose assumptions and caveats, run 100 seeded trials by default, and support CSV export, shareable setup URLs and one-factor sensitivity analysis. Runs and sensitivity sweeps can also be exported as JSON records with model version, seed, requested/effective parameters, signal context and trial-level outputs.\n\nModel outputs are synthetic teaching models, not validated predictions or empirical discoveries. Use controlled comparisons, change one parameter at a time, and consult domain experts before applying any result to real systems.\n
- 
-## Living universe experience
+Use the repository's **Propose a signal** issue form for a testable question, hypothesis, method, variables, references and limitations. Use **Report a bug** for reproducible issues. Community proposals require human review before they can be considered for inclusion.
 
-The Universe Control Room adds a playable progression loop:
+## License and attribution
 
-- Four transparent specialist roles (Scout, Systems Architect, Skeptic and Builder) analyze the current signal using deterministic rules. They are not LLM agents.
-- Mission directives reward local evolution XP for scanning, building and simulation.
-- The Creation Bay stores named habitat, swarm, city, energy and ecosystem blueprints in browser storage.
-- Blueprints can be stress-tested using the existing deterministic synthetic model families.
-- A discovery log records local actions and can be exported as JSON.
-- Community proposals route through GitHub Issue Forms for human review.
-
-Progress is local to the browser/device. GitHub Pages has no user database, shared multiplayer state or server-side identity. XP is a local game mechanic, not scientific merit. Simulation outputs are synthetic teaching models, not validated predictions.
-
-See docs/UNIVERSE_ARCHITECTURE.md for architecture, limitations and the next evolution path.
-
- 
-## Comparative experimentation and evidence ledger
-The lab now compares a baseline with visitor-selected settings using paired deterministic random streams. It reports mean and median paired score changes and counts improved, tied and declined trials. Pairing improves repeatability but is not statistical proof or model validation.
-
-Blueprints contain typed conceptual modules. Adding modules changes the bounded parameters used by the relevant synthetic stress-test model. This is an educational design proxy, not CAD, a physical bill of materials or an engineering specification.
-
-The evidence ledger attaches HTTPS references to a signal and labels each source type and relationship (supports, challenges or context). Only URL format is checked; source contents and peer-review status are not automatically verified. Entries remain visibly user-submitted and unverified until human review.
-
-Daily signals carry a versioned world-state object with biome, anomaly and a transparent pressure modifier. The modifier changes the initial lab setup and visitors can override it.
-
- 
-## Community review and contribution
-Signal proposals enter through GitHub Issue Forms and are automatically labelled for review. A maintainer must check testability, evidence quality, limitations and safety before any accepted proposal is added to the deterministic generator. Issue submissions are not automatically published as daily signals. See [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## Public data explorer
-
-The open-data panel retrieves World Development Indicators through the official World Bank Indicators API v2. It records the requested period, source URL, retrieval time, observation coverage and missing values. The panel is not a real-time alert service; many World Bank series are annual and may be revised. See [the official API documentation](https://datahelpdesk.worldbank.org/knowledgebase/articles/889392).
-
-## Product and research standards
-
-- [Master product and engineering roadmap](docs/MASTER_ROADMAP.md) — phased delivery plan with measurable exit gates.
-- [Research integrity protocol](docs/RESEARCH_PROTOCOL.md) — evidence classes, experiment metadata, comparison rules, data provenance and validation ladder.
-
-A roadmap item is not complete because it is documented; it is complete only when its acceptance gate is implemented and verified.
+The repository currently has no project license file. It is publicly viewable, but do not assume the source code is licensed for reuse or redistribution until the owner selects and adds a license. Third-party datasets, publications and feeds retain their own terms. Source links do not imply endorsement.

@@ -7,6 +7,10 @@ on:
       - "app.js"
       - "universe.js"
       - "data-explorer.js"
+      - "technology-universe.js"
+      - "styles.css"
+      - "schemas/**"
+      - "docs/**"
       - "index.html"
       - "scripts/**"
       - "tests/**"
@@ -43,7 +47,18 @@ jobs:
           node --check app.js
           node --check universe.js
           node --check data-explorer.js
+          node --check technology-universe.js
+          node --check scripts/lib/technology-catalog.mjs
+          node --check scripts/lib/agent-exchange.mjs
+          node --check scripts/lib/discovery-feeds.mjs
+          node --check scripts/fetch-discoveries.mjs
           node --check scripts/generate.mjs
+          node --check scripts/lib/research-status.mjs
+          node -e "JSON.parse(require('node:fs').readFileSync('schemas/research-record.v1.schema.json','utf8'))"
+          node -e "JSON.parse(require('node:fs').readFileSync('schemas/agent-task.v1.schema.json','utf8'))"
+          node -e "JSON.parse(require('node:fs').readFileSync('schemas/agent-result.v1.schema.json','utf8'))"
+          node --check scripts/lib/agent-council.mjs
+          node --check scripts/lib/csv.mjs
           node --check scripts/lib/network.mjs
           node --check scripts/lib/labs.mjs
           node --check scripts/lib/worldbank.mjs
