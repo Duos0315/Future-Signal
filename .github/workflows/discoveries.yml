@@ -3,11 +3,6 @@ on:
   schedule:
     - cron: "17 6 * * *"
   workflow_dispatch:
-  push:
-    paths:
-      - "scripts/lib/discovery-feeds.mjs"
-      - "scripts/fetch-discoveries.mjs"
-      - ".github/workflows/discoveries.yml"
 permissions:
   contents: write
 concurrency:
@@ -43,4 +38,11 @@ jobs:
             exit 0
           fi
           git commit -m "chore: refresh public discovery leads"
-          git push origin HEAD:main
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then exit 0; fi
+            echo "Push attempt $attempt failed; refreshing main."
+          done
+          echo "Could not publish discovery snapshot after three attempts."
+          exit 1
