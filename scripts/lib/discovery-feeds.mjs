@@ -1,8 +1,6 @@
 const ENTITIES={"amp":"&","lt":"<","gt":">","quot":'"',"apos":"'","nbsp":" "};
 export const DISCOVERY_FEEDS=[
-{id:"arxiv-ai",name:"arXiv — Artificial Intelligence",kind:"research-preprint-feed",url:"https://export.arxiv.org/api/query?search_query=cat:cs.AI&start=0&max_results=30&sortBy=submittedDate&sortOrder=descending",hosts:["arxiv.org","export.arxiv.org"],note:"Preprints; not necessarily peer reviewed."},
-{id:"arxiv-robotics",name:"arXiv — Robotics",kind:"research-preprint-feed",url:"https://export.arxiv.org/api/query?search_query=cat:cs.RO&start=0&max_results=30&sortBy=submittedDate&sortOrder=descending",hosts:["arxiv.org","export.arxiv.org"],note:"Preprints; not necessarily peer reviewed."},
-{id:"arxiv-quantum",name:"arXiv — Quantum Physics",kind:"research-preprint-feed",url:"https://export.arxiv.org/api/query?search_query=cat:quant-ph&start=0&max_results=30&sortBy=submittedDate&sortOrder=descending",hosts:["arxiv.org","export.arxiv.org"],note:"Preprints; not necessarily peer reviewed."},
+{id:"arxiv-frontier",name:"arXiv — AI, Robotics and Quantum",kind:"research-preprint-feed",url:"https://export.arxiv.org/api/query?search_query=cat:cs.AI%20OR%20cat:cs.RO%20OR%20cat:quant-ph&start=0&max_results=50&sortBy=submittedDate&sortOrder=descending",hosts:["arxiv.org","export.arxiv.org"],note:"Preprints across AI, robotics and quantum physics; not necessarily peer reviewed."}
 {id:"nasa",name:"NASA — News",kind:"official-agency-news",url:"https://www.nasa.gov/feed/",hosts:["nasa.gov","www.nasa.gov"],note:"Agency news; not a substitute for the underlying scientific paper or dataset."},
 {id:"nist",name:"NIST — News",kind:"official-agency-news",url:"https://www.nist.gov/news-events/news/rss.xml",hosts:["nist.gov","www.nist.gov"],note:"Agency news; check linked technical publications for research claims."}
 ];
