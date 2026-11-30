@@ -1,0 +1,36 @@
+name: Verify pull requests
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: verify-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check JavaScript syntax
+        run: |
+          node --check app.js
+          node --check universe.js
+          node --check data-explorer.js
+          node --check technology-universe.js
+          node --check scripts/generate.mjs
+          node --check scripts/fetch-discoveries.mjs
+          node --check scripts/lib/network.mjs
+          node --check scripts/lib/labs.mjs
+          node --check scripts/lib/worldbank.mjs
+          node --check scripts/lib/technology-catalog.mjs
+          node --check scripts/lib/agent-exchange.mjs
+          node --check scripts/lib/discovery-feeds.mjs
+      - name: Run regression suite
+        run: npm test
