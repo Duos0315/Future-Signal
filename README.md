@@ -104,6 +104,7 @@ npm run fetch:discoveries
 - `docs/TECHNOLOGY_UNIVERSE.md` — technology atlas and graph semantics
 - `docs/DISCOVERY_FEEDS.md` — source ingestion and review policy
 - `docs/AGENT_EXCHANGE.md` — external agent interchange contract
+- `docs/AGENT_COUNCIL.md` — specialist responsibilities, sequential handoffs and plan-completeness gate
 - `docs/RESEARCH_PROTOCOL.md`, `docs/NETWORK_MODEL.md` — evidence and model limitations
 - `docs/MASTER_ROADMAP.md`, `docs/UNIVERSE_ARCHITECTURE.md` — product and system design
 
