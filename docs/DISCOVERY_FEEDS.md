@@ -6,9 +6,9 @@ The scheduled collector retrieves public RSS/Atom metadata from selected researc
 
 ## Current feeds
 
-- arXiv Artificial Intelligence (cs.AI) — preprints; not necessarily peer reviewed.
-- arXiv Robotics (cs.RO) — preprints; not necessarily peer reviewed.
-- arXiv Quantum Physics (quant-ph) — preprints; not necessarily peer reviewed.
+- arXiv Artificial Intelligence (cs.AI) — Atom API; preprints, not necessarily peer reviewed.
+- arXiv Robotics (cs.RO) — Atom API; preprints, not necessarily peer reviewed.
+- arXiv Quantum Physics (quant-ph) — Atom API; preprints, not necessarily peer reviewed.
 - NASA news — agency news; inspect the underlying paper or dataset.
 - NIST news — agency news; inspect the underlying technical publication.
 
