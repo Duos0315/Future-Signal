@@ -251,15 +251,15 @@ test("research notebook is wired to provenance validation and local-only persist
 
 
 test("research source parser supports multiple bounded HTTPS sources and optional types",()=>{
- const sources=parseResearchSources("Primary dataset | https://data.example.org/series | dataset\\nPaper | https://example.org/paper");
+ const sources=parseResearchSources("Primary dataset | https://data.example.org/series | dataset\nPaper | https://example.org/paper");
  assert.equal(sources.length,2);
  assert.equal(sources[0].sourceType,"dataset");
  assert.equal(sources[1].sourceType,"unspecified");
  assert.throws(()=>parseResearchSources("Unsafe | javascript:alert(1)"),/safe HTTPS/);
  assert.throws(()=>parseResearchSources("Credential URL | https://user:pass@example.org/data"),/safe HTTPS/);
- assert.throws(()=>parseResearchSources("Duplicate A | https://example.org/a\\nDuplicate B | https://example.org/a"),/Duplicate source/);
+ assert.throws(()=>parseResearchSources("Duplicate A | https://example.org/a\nDuplicate B | https://example.org/a"),/Duplicate source/);
  assert.throws(()=>parseResearchSources("Malformed | https://example.org | dataset | extra"),/optional source type/);
- assert.throws(()=>parseResearchSources(Array(21).fill("S | https://example.org/").join("\\n")),/at most 20/);
+ assert.throws(()=>parseResearchSources(Array(21).fill("S | https://example.org/").join("\n")),/at most 20/);
 });
 
 test("research backup validation rejects malformed or oversized collections atomically",()=>{
