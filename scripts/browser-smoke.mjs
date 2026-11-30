@@ -48,6 +48,36 @@ page.on("pageerror", error => pageErrors.push(error.message));
 try {
   await page.goto("http://127.0.0.1:" + address.port + "/", { waitUntil: "domcontentloaded" });
   await page.locator("#technology-network .technology-node").first().waitFor();
+  await page.route("https://api.worldbank.org/**", route => route.fulfill({
+    status: 200,
+    contentType: "application/json",
+    body: JSON.stringify([
+      { page: 1, pages: 1, total: 3, lastupdated: "2026-01-01" },
+      [
+        { country: { id: "PAK", value: "Pakistan" }, indicator: { id: "SP.POP.TOTL", value: "Population, total" }, date: "2020", value: 220892331, unit: "", obs_status: "", note: "" },
+        { country: { id: "PAK", value: "Pakistan" }, indicator: { id: "SP.POP.TOTL", value: "Population, total" }, date: "2021", value: null, unit: "", obs_status: "", note: "" },
+        { country: { id: "PAK", value: "Pakistan" }, indicator: { id: "SP.POP.TOTL", value: "Population, total" }, date: "2022", value: 231402117, unit: "", obs_status: "", note: "" }
+      ]
+    ])
+  }));
+  await page.locator("#load-worldbank-data").click();
+  await page.waitForFunction(() => document.querySelector("#data-status")?.textContent.includes("Source retrieved"));
+  assert.equal(await page.locator("#data-table tbody tr").count(), 3, "World Bank observations, including missing years, must render");
+  const worldCsvPromise = page.waitForEvent("download");
+  await page.locator("#export-data-csv").click();
+  const worldCsv = await worldCsvPromise;
+  assert.match(worldCsv.suggestedFilename(), /world-bank-PAK-SP\.POP\.TOTL\.csv$/i, "World Bank data CSV must use its own CSV filename");
+  const worldCsvText = await readFile(await worldCsv.path(), "utf8");
+  assert.match(worldCsvText, /year,value,unit,observation_status,footnote/);
+  assert.match(worldCsvText, /2021,,people/);
+  const worldJsonPromise = page.waitForEvent("download");
+  await page.locator("#export-data-json").click();
+  const worldJson = await worldJsonPromise;
+  assert.match(worldJson.suggestedFilename(), /world-bank-PAK-SP\.POP\.TOTL\.json$/i, "World Bank data JSON must remain a separate JSON download");
+  const worldJsonRecord = JSON.parse(await readFile(await worldJson.path(), "utf8"));
+  assert.equal(worldJsonRecord.provider, "The World Bank");
+  assert.equal(worldJsonRecord.coverage.missing, 1);
+  assert.equal(worldJsonRecord.observations.length, 3);
   if (browserName === "chromium") {
     await page.addScriptTag({ path: resolve(root, "node_modules/axe-core/axe.min.js") });
     const audit = await page.evaluate(async () => {
