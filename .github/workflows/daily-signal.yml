@@ -8,6 +8,7 @@ on:
       - "universe.js"
       - "data-explorer.js"
       - "technology-universe.js"
+      - "research-notebook.js"
       - "styles.css"
       - "schemas/**"
       - "docs/**"
