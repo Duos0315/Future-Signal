@@ -16,6 +16,8 @@ Core loop: **Explore a field → inspect evidence → identify a gap → frame a
 6. **Simulation Lab:** network, swarm and bounded-resource/energy synthetic teaching models, paired comparisons and sensitivity analysis.
 7. **Evidence and archive:** signal archive, local discovery log, human-supplied evidence references, source-linked lead snapshot and exportable experiment records.
 8. **Agent interchange:** versioned JSON task/result schemas for file-based exchange with external tools and agents.
+9. **Research Notebook:** browser-local, schema-validated records that require provenance appropriate to observed, derived, imputed, synthetic, hypothetical or unknown data classes.
+10. **Data intelligence:** descriptive annual trend summaries, missing-year coverage, linear slope and accessible trend visualization for World Bank series.
 
 ## Implemented interfaces and modules
 
@@ -26,6 +28,8 @@ Core loop: **Explore a field → inspect evidence → identify a gap → frame a
 - scripts/lib/technology-catalog.mjs — field catalogue and explicit conceptual edges.
 - scripts/lib/agent-council.mjs — sequential specialist handoff orchestration.
 - scripts/lib/research-status.mjs and schemas/research-record.v1.schema.json — provenance-aware research record contract.
+- research-notebook.js — local research record creation, validation and JSON backup.
+- scripts/lib/series-analysis.mjs — deterministic descriptive annual trend and missingness analysis.
 - scripts/lib/discovery-feeds.mjs and scripts/fetch-discoveries.mjs — bounded RSS/Atom ingestion and snapshot generation.
 - scripts/lib/agent-exchange.mjs and schemas/ — task/result contracts and validation.
 - scripts/lib/csv.mjs — CSV-safe export serialization.
@@ -62,6 +66,9 @@ The current evidence ledger validates HTTPS URL format only. It does not authent
 Personal progression, saved signals and user-submitted evidence are browser-local. World export/import preserves the local universe record. New data structures must be versioned, validate imports and avoid breaking existing schemaVersion 2 world exports.
 
 ## Next engineering gates
+
+- Research notebook records are stored in browser localStorage and exported as JSON. Evidence status is user-entered; the platform does not authenticate sources or certify review.
+- Trend analysis is descriptive and does not forecast values, fill missing observations or establish causality.
 
 1. Add browser-level end-to-end tests for navigation, graph interactions, downloads, import validation and local storage.
 2. Validate the public feed workflow on GitHub Actions and monitor feed reliability.
