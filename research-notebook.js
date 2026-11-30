@@ -1,4 +1,5 @@
 import { validateResearchRecord, DATA_STATES, KNOWLEDGE_STATES, EVIDENCE_STATES } from "./scripts/lib/research-status.mjs";
+import { parseResearchSources, validateResearchBackup, mergeResearchRecords } from "./scripts/lib/research-notebook.mjs";
 const $=id=>document.getElementById(id),KEY="future-signal:research-notebook:v1";
 const fields=["ai","robotics","quantum","iot","electronics","nanotech","energy","space","biotech"];
 let records=[];
@@ -6,23 +7,12 @@ const el=(tag,value)=>{const node=document.createElement(tag);if(value!==undefin
 function download(name,content){const url=URL.createObjectURL(new Blob([content],{type:"application/json"})),a=el("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 function fillSelect(id,values){const select=$(id);for(const value of values){const option=el("option",value.replaceAll("_"," "));option.value=value;select.append(option);}}
 function parseLines(value){return value.split("\n").map(x=>x.trim()).filter(Boolean);}
-function parseSources(value){
- const lines=parseLines(value);if(lines.length>20)throw new Error("A research record can contain at most 20 sources.");
- return lines.map((line,index)=>{
-  const parts=line.split("|").map(x=>x.trim());if(parts.length<2||parts.length>3)throw new Error("Source line "+(index+1)+" must contain a title, URL and optional source type.");
-  const [title,url,type="unspecified"]=parts;
-  if(!title||!url||url.length>2000)throw new Error("Source line "+(index+1)+" must use: title | https://source.example | source type");
-  let parsed;try{parsed=new URL(url);}catch{throw new Error("Source line "+(index+1)+" has an invalid URL.");}
-  if(parsed.protocol!=="https:"||!parsed.hostname||parsed.username||parsed.password)throw new Error("Source line "+(index+1)+" must use a safe HTTPS URL without credentials.");
-  return {title,url:parsed.href,sourceType:type.slice(0,100)};
- });
-}
 function persist(){
  try{localStorage.setItem(KEY,JSON.stringify(records));return true;}
  catch{return false;}
 }
 function buildRecord(){
- const dataStatus=$("research-data-status").value,sources=parseSources($("research-sources").value);
+ const dataStatus=$("research-data-status").value,sources=parseResearchSources($("research-sources").value);
  const provenance={inputRecordIds:parseLines($("research-input-ids").value),assumptions:parseLines($("research-assumptions").value),isRealObservation:dataStatus==="OBSERVED",isSynthetic:dataStatus==="SYNTHETIC"};
  const method=$("research-method").value.trim();if(method)provenance.method=method;
  if(dataStatus==="SYNTHETIC"){provenance.modelVersion=$("research-model-version").value.trim();provenance.seed=$("research-seed").value.trim();provenance.generatedAt=new Date().toISOString();}
@@ -74,11 +64,9 @@ function init(){
   const file=event.target.files?.[0];if(!file)return;
   try{
    if(file.size>1_000_000)throw new Error("Research backup exceeds the 1 MB import limit.");
-   const payload=JSON.parse(await file.text()),incoming=Array.isArray(payload)?payload:payload?.records;
-   if(!Array.isArray(incoming)||incoming.length>200||!incoming.every(validateResearchRecord))throw new Error("Backup must contain up to 200 structurally valid research records. No records were imported.");
-   const merged=new Map(records.map(record=>[record.recordId,record]));
-   for(const record of incoming)merged.set(record.recordId,record);
-   const previous=records;records=[...merged.values()].slice(-200);
+   const payload=JSON.parse(await file.text()),checked=validateResearchBackup(payload);
+   if(!checked.valid)throw new Error(checked.error+" No records were imported.");
+   const incoming=checked.records,previous=records;records=mergeResearchRecords(records,incoming);
    if(!persist()){records=previous;throw new Error("Could not save imported records to browser storage. Existing records were preserved.");}
    $("research-notebook-status").textContent=incoming.length+" validated record(s) imported or updated locally. Their evidence remains unverified.";
    render();
