@@ -1,6 +1,51 @@
 {
-  "updated": "2026-11-29",
+  "updated": "2026-11-30",
   "items": [
+    {
+      "date": "2026-11-30",
+      "id": "FS-20261130",
+      "domain": "NETWORKS + PHYSICS",
+      "family": "network",
+      "world": {
+        "version": 1,
+        "cycle": "2026-11-30",
+        "biome": "NEON BIOSPHERE",
+        "anomaly": "Dormant network transmission",
+        "modifier": {
+          "parameter": "pressure",
+          "delta": -5,
+          "label": "Dormant network transmission",
+          "description": "A calmer cycle reduces the default pressure setting."
+        }
+      },
+      "title": "Can resilient networks work with less control?",
+      "hook": "What changes when coordination is distributed instead of directed from one central point? Separate measurable behavior from the metaphor.",
+      "experiment": "Build a ring network with local links. Remove nodes randomly, then measure the largest surviving connected component across repeated trials.",
+      "variables": [
+        "network size",
+        "local connection radius",
+        "node failure rate"
+      ],
+      "question": "When does a connected system stop being connected?",
+      "caveat": "A simplified graph model; not a validated model of real infrastructure.",
+      "lenses": [
+        {
+          "role": "Systems mapper",
+          "task": "Map the system boundary, key components, feedback loops and possible bottlenecks."
+        },
+        {
+          "role": "Skeptic",
+          "task": "State one observation that would weaken this hypothesis. Identify a competing explanation."
+        },
+        {
+          "role": "Experimentalist",
+          "task": "Choose a control condition, change one variable, and define a measurable outcome before running the test."
+        }
+      ],
+      "generated_by": "FUTURE//SIGNAL deterministic rules engine",
+      "model": "rules-v4",
+      "status": "hypothesis-prompt"
+    },
     {
       "date": "2026-11-29",
       "id": "FS-20261129",

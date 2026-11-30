@@ -1,30 +1,30 @@
 {
-  "date": "2026-11-29",
-  "id": "FS-20261129",
-  "domain": "OCEANS + SENSORS",
-  "family": "swarm",
+  "date": "2026-11-30",
+  "id": "FS-20261130",
+  "domain": "NETWORKS + PHYSICS",
+  "family": "network",
   "world": {
     "version": 1,
-    "cycle": "2026-11-29",
-    "biome": "MACHINE ECOLOGIES",
-    "anomaly": "Feedback loop amplification",
+    "cycle": "2026-11-30",
+    "biome": "NEON BIOSPHERE",
+    "anomaly": "Dormant network transmission",
     "modifier": {
       "parameter": "pressure",
-      "delta": 10,
-      "label": "Feedback loop amplification",
-      "description": "Amplified feedback raises the default pressure setting."
+      "delta": -5,
+      "label": "Dormant network transmission",
+      "description": "A calmer cycle reduces the default pressure setting."
     }
   },
-  "title": "Can low-power sensors work with less control?",
+  "title": "Can resilient networks work with less control?",
   "hook": "What changes when coordination is distributed instead of directed from one central point? Separate measurable behavior from the metaphor.",
-  "experiment": "Represent mobile sensors as agents exploring a synthetic ocean-observation grid. Vary agent count, local exploration bias and blocked regions; measure reachable area covered.",
+  "experiment": "Build a ring network with local links. Remove nodes randomly, then measure the largest surviving connected component across repeated trials.",
   "variables": [
-    "sensor count",
-    "local exploration bias",
-    "unobserved-region density"
+    "network size",
+    "local connection radius",
+    "node failure rate"
   ],
-  "question": "How can distributed sensors improve coverage when direct measurements are sparse?",
-  "caveat": "Synthetic coverage analogy only; it does not simulate ocean currents or reconstruct real measurements.",
+  "question": "When does a connected system stop being connected?",
+  "caveat": "A simplified graph model; not a validated model of real infrastructure.",
   "lenses": [
     {
       "role": "Systems mapper",
