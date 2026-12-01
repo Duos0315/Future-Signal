@@ -1,6 +1,51 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "items": [
+    {
+      "date": "2026-12-01",
+      "id": "FS-20261201",
+      "domain": "SPACE + AGRICULTURE",
+      "family": "energy",
+      "world": {
+        "version": 1,
+        "cycle": "2026-12-01",
+        "biome": "ORBITAL FRONTIER",
+        "anomaly": "Resource loop instability",
+        "modifier": {
+          "parameter": "pressure",
+          "delta": 5,
+          "label": "Resource loop instability",
+          "description": "A volatile cycle raises the default pressure setting."
+        }
+      },
+      "title": "What can closed-loop habitats teach us about vertical farming?",
+      "hook": "A mechanism from one field may offer a useful lens for another. The point is to make the analogy precise enough to test—and identify where it breaks.",
+      "experiment": "Represent one limiting habitat resource as a bounded reserve. Vary storage capacity, replenishment and demand volatility; measure how often demand is fully served and how much reserve remains.",
+      "variables": [
+        "single-resource storage capacity",
+        "replenishment rate",
+        "resource demand volatility"
+      ],
+      "question": "Which resource becomes the first bottleneck in a sealed habitat?",
+      "caveat": "One-resource proxy only; it does not couple water, nutrients, energy, crop growth, crew health or habitat safety.",
+      "lenses": [
+        {
+          "role": "Systems mapper",
+          "task": "Map the system boundary, key components, feedback loops and possible bottlenecks."
+        },
+        {
+          "role": "Skeptic",
+          "task": "State one observation that would weaken this hypothesis. Identify a competing explanation."
+        },
+        {
+          "role": "Experimentalist",
+          "task": "Choose a control condition, change one variable, and define a measurable outcome before running the test."
+        }
+      ],
+      "generated_by": "FUTURE//SIGNAL deterministic rules engine",
+      "model": "rules-v4",
+      "status": "hypothesis-prompt"
+    },
     {
       "date": "2026-11-30",
       "id": "FS-20261130",
