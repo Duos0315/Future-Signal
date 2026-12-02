@@ -1,6 +1,51 @@
 {
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "items": [
+    {
+      "date": "2026-12-02",
+      "id": "FS-20261202",
+      "domain": "ROBOTICS + ECOLOGY",
+      "family": "swarm",
+      "world": {
+        "version": 1,
+        "cycle": "2026-12-02",
+        "biome": "QUANTUM GARDENS",
+        "anomaly": "Hidden dependency detected",
+        "modifier": {
+          "parameter": "pressure",
+          "delta": 5,
+          "label": "Hidden dependency detected",
+          "description": "A dependency anomaly raises the default pressure setting."
+        }
+      },
+      "title": "What can swarm robotics teach us about ant foraging?",
+      "hook": "A mechanism from one field may offer a useful lens for another. The point is to make the analogy precise enough to test—and identify where it breaks.",
+      "experiment": "Deploy simple agents across a synthetic grid. Vary agent count, local exploration bias and blocked regions; measure the reachable area explored after a fixed number of steps.",
+      "variables": [
+        "agent count",
+        "local exploration bias",
+        "obstacle density"
+      ],
+      "question": "How do local agents explore a shared environment without central coordination?",
+      "caveat": "A simplified grid-search model; it does not reproduce ant behavior or validate a robot deployment.",
+      "lenses": [
+        {
+          "role": "Systems mapper",
+          "task": "Map the system boundary, key components, feedback loops and possible bottlenecks."
+        },
+        {
+          "role": "Skeptic",
+          "task": "State one observation that would weaken this hypothesis. Identify a competing explanation."
+        },
+        {
+          "role": "Experimentalist",
+          "task": "Choose a control condition, change one variable, and define a measurable outcome before running the test."
+        }
+      ],
+      "generated_by": "FUTURE//SIGNAL deterministic rules engine",
+      "model": "rules-v4",
+      "status": "hypothesis-prompt"
+    },
     {
       "date": "2026-12-01",
       "id": "FS-20261201",

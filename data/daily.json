@@ -1,30 +1,30 @@
 {
-  "date": "2026-12-01",
-  "id": "FS-20261201",
-  "domain": "SPACE + AGRICULTURE",
-  "family": "energy",
+  "date": "2026-12-02",
+  "id": "FS-20261202",
+  "domain": "ROBOTICS + ECOLOGY",
+  "family": "swarm",
   "world": {
     "version": 1,
-    "cycle": "2026-12-01",
-    "biome": "ORBITAL FRONTIER",
-    "anomaly": "Resource loop instability",
+    "cycle": "2026-12-02",
+    "biome": "QUANTUM GARDENS",
+    "anomaly": "Hidden dependency detected",
     "modifier": {
       "parameter": "pressure",
       "delta": 5,
-      "label": "Resource loop instability",
-      "description": "A volatile cycle raises the default pressure setting."
+      "label": "Hidden dependency detected",
+      "description": "A dependency anomaly raises the default pressure setting."
     }
   },
-  "title": "What can closed-loop habitats teach us about vertical farming?",
+  "title": "What can swarm robotics teach us about ant foraging?",
   "hook": "A mechanism from one field may offer a useful lens for another. The point is to make the analogy precise enough to test—and identify where it breaks.",
-  "experiment": "Represent one limiting habitat resource as a bounded reserve. Vary storage capacity, replenishment and demand volatility; measure how often demand is fully served and how much reserve remains.",
+  "experiment": "Deploy simple agents across a synthetic grid. Vary agent count, local exploration bias and blocked regions; measure the reachable area explored after a fixed number of steps.",
   "variables": [
-    "single-resource storage capacity",
-    "replenishment rate",
-    "resource demand volatility"
+    "agent count",
+    "local exploration bias",
+    "obstacle density"
   ],
-  "question": "Which resource becomes the first bottleneck in a sealed habitat?",
-  "caveat": "One-resource proxy only; it does not couple water, nutrients, energy, crop growth, crew health or habitat safety.",
+  "question": "How do local agents explore a shared environment without central coordination?",
+  "caveat": "A simplified grid-search model; it does not reproduce ant behavior or validate a robot deployment.",
   "lenses": [
     {
       "role": "Systems mapper",
