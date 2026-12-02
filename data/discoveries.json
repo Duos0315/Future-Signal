@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-01T08:52:54.274Z",
-  "retrievedAt": "2026-12-01T08:52:54.274Z",
+  "generatedAt": "2026-12-02T08:53:59.361Z",
+  "retrievedAt": "2026-12-02T08:53:59.361Z",
   "notice": "These are source-linked discovery leads, not verified discoveries. Preprints may not be peer reviewed. Review the original source before relying on any claim.",
   "sources": [
     {
       "sourceId": "arxiv-frontier",
-      "status": "ok",
-      "error": null,
-      "itemCount": 50
+      "status": "unavailable",
+      "error": "HTTP 403",
+      "itemCount": 0
     },
     {
       "sourceId": "nasa",
       "status": "ok",
       "error": null,
-      "itemCount": 3
+      "itemCount": 2
     },
     {
       "sourceId": "nist",
@@ -24,6 +24,19 @@
     }
   ],
   "items": [
+    {
+      "id": "nasa:https://www.nasa.gov/image-article/hubble-spots-sea-of-stars/",
+      "title": "Hubble Spots Sea of Stars",
+      "url": "https://www.nasa.gov/image-article/hubble-spots-sea-of-stars/",
+      "publishedAt": "2026-12-01T16:13:32.000Z",
+      "summary": "An expanse of stars gleams in a rainbow of colors in this Nov. 25, 2026, image from NASA’s Hubble Space Telescope. This image, along with two others, focuses on an area of sky toward the galactic bulge, a densely packed, spherical region of stars that surrounds the center of a galaxy’s disk. These Hubble observations […]",
+      "sourceId": "nasa",
+      "sourceName": "NASA — News",
+      "sourceKind": "official-agency-news",
+      "sourceNote": "Agency news; not a substitute for the underlying scientific paper or dataset.",
+      "reviewStatus": "SOURCE_ITEM_NOT_REVIEWED",
+      "dataStatus": "EXTERNAL_SOURCE_METADATA"
+    },
     {
       "id": "arxiv-frontier:https://arxiv.org/abs/2611.41911v1",
       "title": "Quantum limits of adiabatic drift filtering",
@@ -1304,19 +1317,6 @@
       "url": "https://arxiv.org/abs/2611.37787v1",
       "publishedAt": "2026-11-27T17:21:02.000Z",
       "summary": "In an absolutely maximally entangled (AME) state, every group of at most half of the parties is maximally entangled with the rest, which makes these states a resource for quantum error correction and multiparty teleportation. They are usually prepared by sequences of quantum gates. Here we show that a single evolution under a time-independent Hamiltonian of pairwise Ising couplings, applied to a product state of qubits that encode the parties, drives all bipartitions of the parties to maximal entanglement at once. Such evolutions exist for four, five and six parties of dimension four and for four parties of dimension eight, including states that are not locally equivalent to any stabilizer state, and an analogous evolution prepares AME states of qutrits. A sequence of local drives and coupling evolutions prepares the real AME state built from a quantum Latin square of order six. When the hardware drives all couplings at once, the state is ready in the time of a single two-qubit gate, and in simulations with decoherence it loses less fidelity than the known gate circuit for the same state.",
-      "sourceId": "arxiv-frontier",
-      "sourceName": "arXiv — AI, Robotics and Quantum",
-      "sourceKind": "research-preprint-feed",
-      "sourceNote": "Preprints across AI, robotics and quantum physics; not necessarily peer reviewed.",
-      "reviewStatus": "SOURCE_ITEM_NOT_REVIEWED",
-      "dataStatus": "EXTERNAL_SOURCE_METADATA"
-    },
-    {
-      "id": "arxiv-frontier:https://arxiv.org/abs/2611.37785v1",
-      "title": "Fractionalized chiral edge dynamics from initial product states",
-      "url": "https://arxiv.org/abs/2611.37785v1",
-      "publishedAt": "2026-11-27T17:20:15.000Z",
-      "summary": "Quantum simulation of fractionalized chiral edge modes is often assumed to require the preparation of a long-range-entangled topological state. Here we show that the dynamics of fractionalized chiral edge modes in Kitaev-type spin liquids can instead be sharply resolved from simple high-energy product states prepared by only single-qubit rotations. These states select the global chirality by fixing a subset of fluxes which break time reversal symmetry on plaquettes with odd number of sites, while at the same time leaving the extensive set of even plaquettes' fluxes unresolved. The latter flux defects bind Majorana zero modes akin to Aharonov-Bohm-cages whose compact support prevents hybridization, preserving the fractionalized band topology despite strong flux disorder. We show that spin correlations of quench dynamics intrinsically average over these unresolved flux sectors, that dynamically dephase nonuniversal oscillations and reveal sharp chiral recurrences and direct signatures of chiral propagation. We demonstrate this mechanism in the Yao-Kivelson model and construct a digital protocol that preserves the Aharonov-Bohm-caged Majorana zero modes despite finite Trotter errors. ",
       "sourceId": "arxiv-frontier",
       "sourceName": "arXiv — AI, Robotics and Quantum",
       "sourceKind": "research-preprint-feed",
