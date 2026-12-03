@@ -1,30 +1,30 @@
 {
-  "date": "2026-12-02",
-  "id": "FS-20261202",
-  "domain": "ROBOTICS + ECOLOGY",
+  "date": "2026-12-03",
+  "id": "FS-20261203",
+  "domain": "ASTRONOMY + COMPUTING",
   "family": "swarm",
   "world": {
     "version": 1,
-    "cycle": "2026-12-02",
-    "biome": "QUANTUM GARDENS",
-    "anomaly": "Hidden dependency detected",
+    "cycle": "2026-12-03",
+    "biome": "OCEANIC NETWORKS",
+    "anomaly": "Distributed route discovery",
     "modifier": {
       "parameter": "pressure",
-      "delta": 5,
-      "label": "Hidden dependency detected",
-      "description": "A dependency anomaly raises the default pressure setting."
+      "delta": -5,
+      "label": "Distributed route discovery",
+      "description": "A new connection lowers the default pressure setting."
     }
   },
-  "title": "What can swarm robotics teach us about ant foraging?",
+  "title": "What can event detection teach us about distributed telescopes?",
   "hook": "A mechanism from one field may offer a useful lens for another. The point is to make the analogy precise enough to test—and identify where it breaks.",
-  "experiment": "Deploy simple agents across a synthetic grid. Vary agent count, local exploration bias and blocked regions; measure the reachable area explored after a fixed number of steps.",
+  "experiment": "Deploy simple agents across a synthetic observation grid. Vary agent count, local exploration bias and blocked regions; measure reachable area explored after a fixed number of steps.",
   "variables": [
     "agent count",
     "local exploration bias",
     "obstacle density"
   ],
-  "question": "How do local agents explore a shared environment without central coordination?",
-  "caveat": "A simplified grid-search model; it does not reproduce ant behavior or validate a robot deployment.",
+  "question": "How does a distributed sensor swarm improve coverage when observations are incomplete?",
+  "caveat": "Synthetic search-coverage model; not an astronomical event detector or observation forecast.",
   "lenses": [
     {
       "role": "Systems mapper",
