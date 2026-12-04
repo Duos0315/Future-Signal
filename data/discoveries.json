@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03T09:00:46.318Z",
-  "retrievedAt": "2026-12-03T09:00:46.318Z",
+  "generatedAt": "2026-12-04T07:49:32.704Z",
+  "retrievedAt": "2026-12-04T07:49:32.704Z",
   "notice": "These are source-linked discovery leads, not verified discoveries. Preprints may not be peer reviewed. Review the original source before relying on any claim.",
   "sources": [
     {
       "sourceId": "arxiv-frontier",
-      "status": "ok",
-      "error": null,
-      "itemCount": 50
+      "status": "unavailable",
+      "error": "The operation was aborted due to timeout",
+      "itemCount": 0
     },
     {
       "sourceId": "nasa",
       "status": "ok",
       "error": null,
-      "itemCount": 3
+      "itemCount": 4
     },
     {
       "sourceId": "nist",
@@ -24,6 +24,58 @@
     }
   ],
   "items": [
+    {
+      "id": "nasa:https://www.nasa.gov/news-release/nasa-head-of-human-spaceflight-lori-glaze-to-retire-after-19-years/",
+      "title": "NASA Head of Human Spaceflight Lori Glaze to Retire After 19 Years",
+      "url": "https://www.nasa.gov/news-release/nasa-head-of-human-spaceflight-lori-glaze-to-retire-after-19-years/",
+      "publishedAt": "2026-12-03T21:14:28.000Z",
+      "summary": "Dr. Lori Glaze, associate administrator for the Human Spaceflight Mission Directorate (HSMD) at NASA Headquarters in Washington, will retire, effective Thursday, Dec. 31. She has served the agency for more than 19 years. Glaze has led NASA’s human spaceflight endeavors during a pivotal time for the nation, as NASA returned Americans to the lunar environment […]",
+      "sourceId": "nasa",
+      "sourceName": "NASA — News",
+      "sourceKind": "official-agency-news",
+      "sourceNote": "Agency news; not a substitute for the underlying scientific paper or dataset.",
+      "reviewStatus": "SOURCE_ITEM_NOT_REVIEWED",
+      "dataStatus": "EXTERNAL_SOURCE_METADATA"
+    },
+    {
+      "id": "nasa:https://www.nasa.gov/general/first-portion-nasa-hybrid-jet-engine-project/",
+      "title": "First Portion of NASA Hybrid Jet Engine Project Yields Successes",
+      "url": "https://www.nasa.gov/general/first-portion-nasa-hybrid-jet-engine-project/",
+      "publishedAt": "2026-12-03T18:00:00.000Z",
+      "summary": "For years, NASA has worked with industry partners to enable a hybrid aircraft engine that runs more efficiently than modern best-in-class engines. Now, with the work at the halfway point, NASA is entering a new phase of its push to bring the technology to market as quickly as possible. When it launched roughly five years […]",
+      "sourceId": "nasa",
+      "sourceName": "NASA — News",
+      "sourceKind": "official-agency-news",
+      "sourceNote": "Agency news; not a substitute for the underlying scientific paper or dataset.",
+      "reviewStatus": "SOURCE_ITEM_NOT_REVIEWED",
+      "dataStatus": "EXTERNAL_SOURCE_METADATA"
+    },
+    {
+      "id": "nasa:https://www.nasa.gov/centers-and-facilities/armstrong/i-am-artemis-patricia-ortiz/",
+      "title": "I Am Artemis: Patricia Ortiz",
+      "url": "https://www.nasa.gov/centers-and-facilities/armstrong/i-am-artemis-patricia-ortiz/",
+      "publishedAt": "2026-12-03T17:00:00.000Z",
+      "summary": "When the Orion capsule reentered Earth’s atmosphere during the historic Artemis II test flight, Patricia Ortiz was focused on the heat shield. Her team designed a system to collect shock-layer radiation data during atmospheric entry, helping improve astronaut safety for future missions. Ortiz is acting chief of Space Projects and Partnerships at NASA’s Armstrong Flight […]",
+      "sourceId": "nasa",
+      "sourceName": "NASA — News",
+      "sourceKind": "official-agency-news",
+      "sourceNote": "Agency news; not a substitute for the underlying scientific paper or dataset.",
+      "reviewStatus": "SOURCE_ITEM_NOT_REVIEWED",
+      "dataStatus": "EXTERNAL_SOURCE_METADATA"
+    },
+    {
+      "id": "nasa:https://www.nasa.gov/image-article/astronaut-installs-irosa/",
+      "title": "Astronaut Installs IROSA",
+      "url": "https://www.nasa.gov/image-article/astronaut-installs-irosa/",
+      "publishedAt": "2026-12-03T15:40:36.000Z",
+      "summary": "NASA astronaut Anil Menon installs an undeployed International Space Station Roll-Out Solar Array (IROSA) panel on the station’s exterior in this Nov. 5. 2026, photo. This final IROSA, in conjunction with seven others, increases the orbital lab’s available power for research and operations by more than 160kW. Image credit: CSA/Joshua Kutryk",
+      "sourceId": "nasa",
+      "sourceName": "NASA — News",
+      "sourceKind": "official-agency-news",
+      "sourceNote": "Agency news; not a substitute for the underlying scientific paper or dataset.",
+      "reviewStatus": "SOURCE_ITEM_NOT_REVIEWED",
+      "dataStatus": "EXTERNAL_SOURCE_METADATA"
+    },
     {
       "id": "nasa:https://www.nasa.gov/centers-and-facilities/johnson/expedition-74-crew-reflects-on-mission-honors-teams-on-earth/",
       "title": "Expedition 74 Crew Reflects on Mission, Honors Teams on Earth",
@@ -1265,58 +1317,6 @@
       "url": "https://arxiv.org/abs/2611.41773v1",
       "publishedAt": "2026-11-30T18:09:40.000Z",
       "summary": "Perturbative/nonperturbative (PNP) relations are concrete relations between the perturbative and nonperturbative contributions in a quantum mechanical system, which directly relate the leading nonperturbative effects to the leading terms from perturbation theory. We derive PNP relations as first-order linear partial differential equations satisfied by the nonperturbative WKB periods, the coefficients of which are determined only by their dual perturbative WKB periods. For periods on higher-genus WKB curves, these relations apply to each perturbative WKB period $ν$ and its nonperturbative dual $ν^D$ separately, without involving the other independent periods. We show how this derivation follows from the Riemann bilinear identity when the condition that the Abelian differentials $ω_1$ and $ω_2$ be residue-free is properly enforced. We construct the residue-free differentials $ω_i$ by introducing deformation parameters into the potential $V(x)$ and taking first-order derivatives of the WKB differential with respect to those parameters. We show that if the number of independent residue-free differentials $ω_i$ constructed in this way is equal to the number of independent periods on the",
-      "sourceId": "arxiv-frontier",
-      "sourceName": "arXiv — AI, Robotics and Quantum",
-      "sourceKind": "research-preprint-feed",
-      "sourceNote": "Preprints across AI, robotics and quantum physics; not necessarily peer reviewed.",
-      "reviewStatus": "SOURCE_ITEM_NOT_REVIEWED",
-      "dataStatus": "EXTERNAL_SOURCE_METADATA"
-    },
-    {
-      "id": "arxiv-frontier:https://arxiv.org/abs/2611.41771v1",
-      "title": "Terrain-Grounded Imagination: A Recipe for Training Perceptive Legged Locomotion through a World Model",
-      "url": "https://arxiv.org/abs/2611.41771v1",
-      "publishedAt": "2026-11-30T18:09:18.000Z",
-      "summary": "Model-free reinforcement learning for perceptive legged locomotion queries the simulator up to billions of times to calculate state transitions at every time step. A world model is a learned, differentiable transition function that requires fewer simulator steps to learn, and model-based reinforcement learning uses it to reduce collection time. Typically, such a model would also have to predict the environment that the robot walks on and the resulting perceptive inputs for the policy. However, the terrain is generated before training and is therefore already known in simulation. We present terrain-grounded imagination (TGI), in which the world model only learns how the robot responds to a pre-generated terrain, and rewards, terminations, and robot perception are computed from differentiable queries of the terrain geometry. New terrain or perception changes the query rather than what the world model learns. Policies are trained on 3D terrains that require contact-rich locomotion for climbing, and we demonstrate using 3D perception to pass under overhangs. A world model that predicts the contact force on every body of the robot also makes rewards on contact forces available in imagin",
-      "sourceId": "arxiv-frontier",
-      "sourceName": "arXiv — AI, Robotics and Quantum",
-      "sourceKind": "research-preprint-feed",
-      "sourceNote": "Preprints across AI, robotics and quantum physics; not necessarily peer reviewed.",
-      "reviewStatus": "SOURCE_ITEM_NOT_REVIEWED",
-      "dataStatus": "EXTERNAL_SOURCE_METADATA"
-    },
-    {
-      "id": "arxiv-frontier:https://arxiv.org/abs/2611.41768v1",
-      "title": "Nothing Is Harder Than Nothing, Until You Write It Down: Absence Conventions in Stateful Tool Use",
-      "url": "https://arxiv.org/abs/2611.41768v1",
-      "publishedAt": "2026-11-30T18:06:47.000Z",
-      "summary": "When a tool updates a record, leaving a field out can keep it unchanged or reset it to a default. LeaveItOutBench tests how large language models (LLMs) handle omitted fields, empty or falsy values, explicit null and values that match the default in stateful function calling. Each task pair changes one update rule for the same request, schema and target state. Models write one JSON call as text. We score the full state after the call and distinguish stored values from inherited defaults. When the tool description leaves the rule unstated, both tasks use the same prompt. Across five pre-registered models and 120 held-out task families, exact accuracy was 76.2% under conventional rules and 49.5% under reversed rules, a gap of 26.7 points. On the 32 omission families, accuracy was 76.9% when omission kept the field unchanged and 3.8% when it reset the field to a default. Defining the operations and adding a rule table raised accuracy under reversed rules by 39.8 percentage points without worked examples and 43.7 with them. Three later models from two vendors also showed a gap under the short description. In a follow-up on Qwen3-14B alone, two interfaces with explicit operations gained",
-      "sourceId": "arxiv-frontier",
-      "sourceName": "arXiv — AI, Robotics and Quantum",
-      "sourceKind": "research-preprint-feed",
-      "sourceNote": "Preprints across AI, robotics and quantum physics; not necessarily peer reviewed.",
-      "reviewStatus": "SOURCE_ITEM_NOT_REVIEWED",
-      "dataStatus": "EXTERNAL_SOURCE_METADATA"
-    },
-    {
-      "id": "arxiv-frontier:https://arxiv.org/abs/2611.41757v1",
-      "title": "WorldOlympiad 2.0: Evaluating Embodied World Models with a Self-Evolving Agent Harness and Continuous Action Evaluation",
-      "url": "https://arxiv.org/abs/2611.41757v1",
-      "publishedAt": "2026-11-30T17:59:09.000Z",
-      "summary": "Evaluating embodied world models requires assessing physical plausibility, 3D geometry, and instruction-aligned behavior across diverse simulators, embodiments, and rollout modes. Existing benchmarks rely on fixed task sets or passive-video judges, which cannot generate new physics-verified tasks or reliably adapt them across incompatible model interfaces--where subtle setup or conversion errors can bias evaluation scores. Meanwhile, prior motion metrics discretize rollouts: action-chunk metrics require explicit action heads and matched control rates, whereas frame judges and 2D tracks cannot recover continuous action trajectories or separate path errors from timing errors. We present WorldOlympiad 2.0, pairing a self-evolving evaluation harness with Continuous Action Evaluation (CAE) on WorldOlympiad's three-track framework. Unlike policy agents that optimize task execution, our harness runs and safeguards the evaluation itself: it synthesizes physics-checked canonical references, adapts them to native rollout interfaces, scores the resulting rollouts, and evolves by turning diagnosed failures into regression-tested updates to its tools, skills, and persistent records under frozen",
-      "sourceId": "arxiv-frontier",
-      "sourceName": "arXiv — AI, Robotics and Quantum",
-      "sourceKind": "research-preprint-feed",
-      "sourceNote": "Preprints across AI, robotics and quantum physics; not necessarily peer reviewed.",
-      "reviewStatus": "SOURCE_ITEM_NOT_REVIEWED",
-      "dataStatus": "EXTERNAL_SOURCE_METADATA"
-    },
-    {
-      "id": "arxiv-frontier:https://arxiv.org/abs/2611.41753v1",
-      "title": "Echo4DMesh: Temporally Consistent 4D Cardiac Mesh Reconstruction from Sparse Echocardiography",
-      "url": "https://arxiv.org/abs/2611.41753v1",
-      "publishedAt": "2026-11-30T17:56:32.000Z",
-      "summary": "We propose Echo4DMesh, an implicit echo based 4D cardiac reconstruction framework that couples patient-specific geometry estimation with temporally consistent mesh generation. Specifically, we use a conditional signed distance function (SDF), pretrained with statistical shape priors, to constrain unobserved anatomy. Then, we propose a SDF-tailored differentiable rendering strategy, jointly refining shape and transducer parameters from 2D masks without paired clinical 3D supervision. To maintain temporal correspondence, we utilize a neural velocity field to propagate a fixed-topology reference mesh, with a radial SDF alignment (RSA) correcting propagated vertices toward the evolving SDF surfaces. Its temporally consistent extension (TC-RSA) integrates bidirectional trajectory fusion and adjacent-frame vertex blending with SDF correction to reduce accumulated drift while preserving surface agreement. Experiments on five synthetic and clinical datasets spanning healthy and pathological anatomy demonstrate reconstruction accuracy, adaptation across disease cohorts, and applicability to whole-heart modeling. Echo4DMesh achieved 98.35\\% observed-view Dice on a public clinical benchmark. ",
       "sourceId": "arxiv-frontier",
       "sourceName": "arXiv — AI, Robotics and Quantum",
       "sourceKind": "research-preprint-feed",
