@@ -1,6 +1,6 @@
 # FUTURE//SIGNAL — Verified Feature Status
 
-**Last reviewed:** 2026-11-30  
+**Last reviewed:** 2026-12-04  
 **Source of truth:** current `main` branch. A feature is marked implemented only when its code and regression coverage exist. This document does not certify scientific validity.
 
 ## Core product feature matrix
@@ -16,7 +16,7 @@
 | Agent Export | **Implemented — file interchange scope** | Versioned JSON task/result schemas, task export, bounded result import and structural/policy validation. | No remote API, task queue, sandbox, external execution or automatic publication. |
 | Research Notebook | **Implemented — local scope** | Provenance-aware records for observed, derived, imputed, synthetic, hypothetical and unknown data; multiple HTTPS sources; JSON export/import with validation. | Browser-local only. No cloud sync, shared editing, reviewer identity or source authentication. |
 | Public Data Explorer | **Implemented — initial provider scope** | World Bank Indicators API v2; seven curated indicators, selected country/global views, date ranges, missingness and retrieval metadata, descriptive trend statistics, chart, CSV and JSON exports. | Not a broad multi-provider observatory, real-time alert system or city-level data service. Browser E2E verifies mocked source retrieval and both export formats; live-source availability remains external. |
-| CSV and JSON exports | **Implemented — browser smoke verified** | Separate CSV and JSON outputs for experiment and data workflows, with CSV quoting and formula-injection mitigation. Chromium, Firefox and WebKit smoke tests verify separate experiment CSV/JSON download filenames. | Expand coverage to World Bank exports, unusual Unicode/quotes, large datasets and browser-specific download edge cases. |
+| CSV and JSON exports | **Implemented — browser smoke verified** | Separate CSV and JSON outputs for experiment and data workflows, with CSV quoting and formula-injection mitigation. Chromium, Firefox and WebKit smoke tests cover experiment and World Bank CSV/JSON export paths. | Continue expanding unusual Unicode, large-dataset and browser-specific download edge cases. |
 | Static deployment and automation | **Implemented** | GitHub Pages frontend; GitHub Actions for pull-request tests, daily signal generation and scheduled public-feed refresh. | No always-on server, account system, backend database or multiplayer service. |
 
 ## Cross-cutting release status
@@ -33,7 +33,7 @@
 
 ## What “complete” can honestly mean
 
-The core static Digital Universe feature set is implemented within the declared constraints: no LLM, no paid API, no always-on backend and GitHub Pages compatibility.
+The current static Digital Universe baseline is implemented without requiring an LLM, paid API or always-on backend, and is compatible with GitHub Pages. These are current architectural choices, not permanent product prohibitions; optional capabilities can be evaluated through explicit, independently reviewed adapters.
 
 The overall project must **not** be described as a scientifically validated discovery engine, autonomous research platform or fully complete open-source release until the remaining cross-cutting gates above are addressed. In particular, empirical validation, browser end-to-end testing and the owner-selected license are separate release decisions—not features that can be honestly marked complete by adding UI code.
 
