@@ -1,6 +1,51 @@
 {
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "items": [
+    {
+      "date": "2026-12-04",
+      "id": "FS-20261204",
+      "domain": "NEUROSCIENCE + SOFTWARE",
+      "family": "network",
+      "world": {
+        "version": 1,
+        "cycle": "2026-12-04",
+        "biome": "MACHINE ECOLOGIES",
+        "anomaly": "Feedback loop amplification",
+        "modifier": {
+          "parameter": "pressure",
+          "delta": 10,
+          "label": "Feedback loop amplification",
+          "description": "Amplified feedback raises the default pressure setting."
+        }
+      },
+      "title": "What can neural plasticity teach us about adaptive software?",
+      "hook": "A mechanism from one field may offer a useful lens for another. The point is to make the analogy precise enough to test—and identify where it breaks.",
+      "experiment": "Represent software modules as a ring network with local dependencies. Remove modules at random and measure the largest surviving connected subsystem across repeated trials.",
+      "variables": [
+        "module count",
+        "dependency radius",
+        "module failure rate"
+      ],
+      "question": "How does modular connectivity affect the resilience of adaptive software systems?",
+      "caveat": "A graph-resilience analogy; it does not model neural tissue or software adaptation.",
+      "lenses": [
+        {
+          "role": "Systems mapper",
+          "task": "Map the system boundary, key components, feedback loops and possible bottlenecks."
+        },
+        {
+          "role": "Skeptic",
+          "task": "State one observation that would weaken this hypothesis. Identify a competing explanation."
+        },
+        {
+          "role": "Experimentalist",
+          "task": "Choose a control condition, change one variable, and define a measurable outcome before running the test."
+        }
+      ],
+      "generated_by": "FUTURE//SIGNAL deterministic rules engine",
+      "model": "rules-v4",
+      "status": "hypothesis-prompt"
+    },
     {
       "date": "2026-12-03",
       "id": "FS-20261203",
