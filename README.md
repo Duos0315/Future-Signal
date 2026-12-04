@@ -10,7 +10,7 @@ FUTURE//SIGNAL is a static digital research and learning ecosystem designed for 
 - **Discovery Network:** a typed research graph connecting curated technology fields, explicit archive classifications, browser-local research records and user-attached sources. Every edge has a named relationship type; no causal or evidence-strength link is inferred.
 - **Mission Arcade:** daily scan, prototype and discovery missions, local XP progression, eleven permanent achievements, named system blueprints and stress tests.
 - **Simulation Lab:** three deterministic browser-side teaching models — network resilience, swarm exploration and bounded-resource/energy resilience. Runs use seeded trials and support baseline comparisons, one-factor sensitivity analysis, CSV export, JSON reproducibility records and shareable setup URLs.
-- **Agent Collaboration:** four deterministic specialist roles — NOVA / Scout, ATLAS / Systems Architect, ECHO / Skeptic and FORGE / Builder — with structured frontier maps, system maps, falsification plans and controlled-test blueprints. A completeness gate checks research-plan structure, never scientific validity. These are rule-based software roles, not LLMs or autonomous external workers.
+- **Agent Collaboration:** four deterministic specialist roles — NOVA / Scout, ATLAS / Systems Architect, ECHO / Skeptic and FORGE / Builder — with structured frontier maps, system maps, falsification plans and controlled-test blueprints. A completeness gate checks research-plan structure, never scientific validity. The current implementation uses deterministic, rule-based software roles rather than LLM-backed or autonomous external workers. Optional AI-backed capabilities and external integrations may be evaluated in future versions, with clear provenance, human oversight and safety controls.
 - **Daily Discoveries:** scheduled collection of source-linked RSS/Atom research leads from selected arXiv, NASA and NIST feeds. Feed items are unreviewed leads, not verified discoveries; preprints may not be peer reviewed.
 - **Agent Export:** versioned JSON task and result schemas. Export a research task for an external agent, import a result for structural checks and human review. This is not a remote execution API or agent runtime.
 - **Research provenance contract:** separate knowledge states (established, known unknown, unmapped, potential unexplored, anomaly), data states (observed, derived, imputed, synthetic, hypothetical, unknown) and evidence review states.
@@ -42,7 +42,7 @@ The three simulation families are simplified synthetic teaching models. They are
 
 - Static HTML, CSS and JavaScript frontend hosted by GitHub Pages.
 - GitHub Actions for scheduled signal generation, source-feed refresh and regression tests.
-- No LLMs, paid APIs, paid backend, database or always-on server.
+- The current public deployment is static and does not require an LLM, paid API, paid backend, database or always-on server. These describe today's implementation, not permanent product restrictions; optional AI/LLM providers, paid APIs and hosted services may be considered as the platform evolves.
 - Research simulations run locally in the visitor's browser.
 - Personal progression, saved signals and evidence entries are browser-local; there is no account, cloud sync or multiplayer state.
 - External agent exchange is file-based JSON. No external agent is called automatically and imported results are not auto-published.
