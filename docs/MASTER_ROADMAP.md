@@ -19,7 +19,7 @@ FUTURE//SIGNAL is a decision-support and learning platform, not an oracle. A gen
 
 ## Engineering principles
 
-- Preserve the static GitHub Pages experience and zero-paid-service baseline until a separately reviewed architecture change is justified.
+- Preserve the static GitHub Pages experience and zero-paid-service baseline for the current release. Keep the architecture extensible so optional AI assistance, additional data providers or services can be evaluated separately with explicit cost, privacy, provenance and safety controls.
 - Keep model code deterministic where possible; record seed, model version and effective parameters.
 - Validate inputs at module boundaries; reject non-finite and structurally invalid values.
 - Keep synthetic outputs visibly distinct from measured observations.
@@ -106,6 +106,8 @@ FUTURE//SIGNAL is a decision-support and learning platform, not an oracle. A gen
 - Privacy, abuse and retention controls are documented.
 
 ### Phase 6 — AI-assisted research
+
+**Status:** Optional future capability, not a permanent exclusion and not required by the current baseline.
 
 **Scope**
 - Optional AI assistance for literature discovery, hypothesis drafting and experiment configuration.
