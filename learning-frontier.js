@@ -165,7 +165,6 @@ function initFrontier() {
       status.textContent = error.message || "Could not create the research record.";
     }
   });
-}
 
   $("review-frontier-evidence").addEventListener("click", () => {
     const feedback = $("frontier-review-status");
@@ -210,6 +209,8 @@ function initFrontier() {
   });
 
   $("export-frontier-record").addEventListener("click", exportActiveFrontier);
+
+}
 
 initLearning();
 initFrontier();
