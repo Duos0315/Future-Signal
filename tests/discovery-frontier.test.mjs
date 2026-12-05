@@ -1,0 +1,76 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  assessFrontierReadiness,
+  createFrontierRecord,
+  recordHumanNoveltyReview,
+  validateFrontierRecord
+} from "../scripts/lib/discovery-frontier.mjs";
+
+const base = () => createFrontierRecord({
+  recordId: "frontier-001",
+  fieldId: "robotics",
+  question: "How does sensor failure change the safe operating envelope of a low-cost mobile robot?",
+  createdAt: "2026-12-05T09:00:00Z",
+  context: ["A prompt from the curated Technology Atlas."]
+});
+
+const protocol = {
+  databases: "IEEE Xplore; arXiv",
+  query: "(mobile robot) AND (sensor failure) AND (safe operating envelope)",
+  searchedAt: "2026-12-05T09:00:00Z",
+  dateRange: "2015-01-01 to 2026-12-05",
+  inclusionCriteria: ["Studies with mobile robot sensor failure experiments"],
+  exclusionCriteria: ["Opinion pieces without methods"]
+};
+
+const evidence = [{
+  title: "Example source record",
+  url: "https://example.org/research",
+  reviewStatus: "METHOD_REVIEWED"
+}];
+
+test("a new frontier record is explicitly not assessed for novelty", () => {
+  const record = base();
+  assert.equal(validateFrontierRecord(record), true);
+  assert.equal(record.noveltyAssessment.status, "NOT_ASSESSED");
+  assert.equal(assessFrontierReadiness(record).status, "LITERATURE_REVIEW_INCOMPLETE");
+});
+
+test("readiness requires a documented search protocol and reviewed source records", () => {
+  const incomplete = { ...base(), searchProtocol: protocol, evidence: [{ ...evidence[0], reviewStatus: "UNREVIEWED" }] };
+  const assessment = assessFrontierReadiness(incomplete);
+  assert.equal(assessment.readyForHumanReview, false);
+  assert.ok(assessment.missing.some(item => item.includes("methods and relevance")));
+
+  const ready = { ...base(), searchProtocol: protocol, evidence };
+  assert.equal(assessFrontierReadiness(ready).status, "READY_FOR_HUMAN_REVIEW");
+});
+
+test("invalid fields, questions, URLs and duplicate context are rejected", () => {
+  const record = base();
+  assert.equal(validateFrontierRecord({ ...record, fieldId: "unknown" }), false);
+  assert.equal(validateFrontierRecord({ ...record, question: "short" }), false);
+  assert.equal(validateFrontierRecord({ ...record, context: ["Same", "same"] }), false);
+  assert.equal(validateFrontierRecord({ ...record, evidence: [{ ...evidence[0], url: "http://example.org" }] }), false);
+});
+
+test("a human review is required before any scoped literature-search outcome is recorded", () => {
+  const ready = { ...base(), searchProtocol: protocol, evidence };
+  const reviewed = recordHumanNoveltyReview(ready, {
+    reviewer: "Research reviewer",
+    reviewedAt: "2026-12-05T09:10:00Z",
+    outcome: "NO_MATCH_IN_SEARCH_SCOPE",
+    scope: "IEEE Xplore and arXiv, English-language results, 2015-2026.",
+    notes: "No matching record was identified in the documented search scope. Expert review is still advisable."
+  });
+  assert.equal(validateFrontierRecord(reviewed), true);
+  assert.equal(reviewed.noveltyAssessment.status, "NO_MATCH_IN_SEARCH_SCOPE");
+  assert.equal(reviewed.noveltyAssessment.status === "NOVEL", false);
+});
+
+test("human review rejects unsupported outcomes and incomplete audit metadata", () => {
+  assert.throws(() => recordHumanNoveltyReview(base(), {
+    reviewer: "R", outcome: "NOVEL", scope: "A documented search scope.", notes: "Review notes."
+  }), /review metadata/);
+});
