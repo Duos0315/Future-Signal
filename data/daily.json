@@ -1,30 +1,30 @@
 {
-  "date": "2026-12-04",
-  "id": "FS-20261204",
-  "domain": "NEUROSCIENCE + SOFTWARE",
-  "family": "network",
+  "date": "2026-12-05",
+  "id": "FS-20261205",
+  "domain": "MATERIALS + ENERGY",
+  "family": "energy",
   "world": {
     "version": 1,
-    "cycle": "2026-12-04",
-    "biome": "MACHINE ECOLOGIES",
-    "anomaly": "Feedback loop amplification",
+    "cycle": "2026-12-05",
+    "biome": "NEON BIOSPHERE",
+    "anomaly": "Dormant network transmission",
     "modifier": {
       "parameter": "pressure",
-      "delta": 10,
-      "label": "Feedback loop amplification",
-      "description": "Amplified feedback raises the default pressure setting."
+      "delta": -5,
+      "label": "Dormant network transmission",
+      "description": "A calmer cycle reduces the default pressure setting."
     }
   },
-  "title": "What can neural plasticity teach us about adaptive software?",
+  "title": "What can phase-change materials teach us about passive cooling?",
   "hook": "A mechanism from one field may offer a useful lens for another. The point is to make the analogy precise enough to test—and identify where it breaks.",
-  "experiment": "Represent software modules as a ring network with local dependencies. Remove modules at random and measure the largest surviving connected subsystem across repeated trials.",
+  "experiment": "Use a bounded stored-energy reserve as a first-order thermal-storage proxy. Vary storage capacity, replenishment and changing heat demand; measure the share of time demand is fully served.",
   "variables": [
-    "module count",
-    "dependency radius",
-    "module failure rate"
+    "storage capacity",
+    "replenishment rate",
+    "heat-demand volatility"
   ],
-  "question": "How does modular connectivity affect the resilience of adaptive software systems?",
-  "caveat": "A graph-resilience analogy; it does not model neural tissue or software adaptation.",
+  "question": "Can a building stay comfortable with less active cooling?",
+  "caveat": "The current resource model is only a storage-and-demand analogy; it does not simulate temperature, heat transfer, phase change or measured material properties.",
   "lenses": [
     {
       "role": "Systems mapper",
