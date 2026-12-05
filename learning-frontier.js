@@ -1,13 +1,13 @@
 import { TECHNOLOGY_FIELDS } from "./scripts/lib/technology-catalog.mjs";
 import { getLearningPath, LEARNING_LEVELS, validateLearningPaths } from "./scripts/lib/learning-paths.mjs";
-import { assessFrontierReadiness, createFrontierRecord } from "./scripts/lib/discovery-frontier.mjs";
+import { assessFrontierReadiness, createFrontierRecord, recordEvidenceReview, recordHumanNoveltyReview } from "./scripts/lib/discovery-frontier.mjs";
 
 const $ = id => document.getElementById(id);
 const safeText = value => typeof value === "string" ? value.trim() : "";
 const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
 }[char]));
-const makeId = prefix => prefix + "-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
+const makeId = prefix => prefix + "-" + (globalThis.crypto?.randomUUID?.() || (Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12)));
 
 function downloadJson(filename, value) {
   const url = URL.createObjectURL(new Blob([JSON.stringify(value, null, 2)], { type: "application/json" }));
@@ -83,6 +83,40 @@ function initLearning() {
   render();
 }
 
+let activeFrontierRecord = null;
+let activeFrontierReadiness = null;
+
+function renderFrontierRecord() {
+  const preview = $("frontier-preview");
+  const panel = $("frontier-review-panel");
+  if (!activeFrontierRecord) return;
+  const record = activeFrontierRecord;
+  const readiness = activeFrontierReadiness;
+  preview.hidden = false;
+  preview.innerHTML = '<span class="eyebrow">LOCAL RESEARCH RECORD · NOT A VERIFIED DISCOVERY</span><h4>' +
+    escapeHtml(record.question) + '</h4><p><b>Field:</b> ' + escapeHtml(record.fieldId) +
+    ' · <b>Novelty:</b> ' + escapeHtml(record.noveltyAssessment.status) +
+    '</p><p><b>Search readiness:</b> ' + escapeHtml(readiness.status) +
+    '</p><ul>' + (readiness.missing.length ? readiness.missing.map(item => "<li>" + escapeHtml(item) + "</li>").join("") :
+      "<li>Search protocol and source references are structurally complete for human review.</li>") +
+    '</ul><p>Evidence entries: ' + record.evidence.length +
+    '. Source review declarations are user-supplied and are not independently authenticated.</p>';
+  panel.hidden = record.evidence.length === 0 && !record.searchProtocol;
+  $("frontier-review-status").textContent = "Novelty: " + record.noveltyAssessment.status +
+    ". This assessment is limited to the written search scope.";
+  $("frontier-status").textContent = "Record updated locally. Novelty: " + record.noveltyAssessment.status +
+    "; " + readiness.status + ".";
+}
+
+function exportActiveFrontier() {
+  if (!activeFrontierRecord) return;
+  downloadJson("future-signal-frontier-" + activeFrontierRecord.fieldId + ".json", {
+    record: activeFrontierRecord,
+    readiness: activeFrontierReadiness,
+    exportNote: "Human review declarations are not identity-authenticated. No novelty or scientific-validity guarantee is made."
+  });
+}
+
 function initFrontier() {
   const create = $("create-frontier-record");
   if (!create) return;
@@ -123,29 +157,59 @@ function initFrontier() {
         searchProtocol,
         evidence
       });
-      const readiness = assessFrontierReadiness(record);
-      preview.hidden = false;
-      preview.innerHTML = '<span class="eyebrow">LOCAL RESEARCH RECORD · NOT A VERIFIED DISCOVERY</span><h4>' +
-        escapeHtml(record.question) + '</h4><p><b>Field:</b> ' + escapeHtml(record.fieldId) +
-        ' · <b>Novelty:</b> NOT ASSESSED</p><p><b>Readiness:</b> ' + escapeHtml(readiness.status) +
-        '</p><ul>' + (readiness.missing.length ? readiness.missing.map(item => "<li>" + escapeHtml(item) + "</li>").join("") :
-          "<li>Search protocol and source references are structurally complete for human review.</li>") +
-        '</ul><p>Export this JSON and preserve it with your research notes. The record is not automatically saved or published.</p>';
-      const exportButton = document.createElement("button");
-      exportButton.type = "button";
-      exportButton.className = "button ghost";
-      exportButton.textContent = "Export research record JSON";
-      exportButton.addEventListener("click", () => downloadJson("future-signal-frontier-" + record.fieldId + ".json", {
-        record, readiness, exportNote: "Human review is required. This file does not claim novelty or verify the attached sources."
-      }));
-      preview.append(exportButton);
-      status.textContent = "Record created locally. Novelty remains NOT ASSESSED; " + readiness.status + ".";
+      activeFrontierRecord = record;
+      activeFrontierReadiness = assessFrontierReadiness(record);
+      renderFrontierRecord();
     } catch (error) {
       preview.hidden = true;
       status.textContent = error.message || "Could not create the research record.";
     }
   });
 }
+
+  $("review-frontier-evidence").addEventListener("click", () => {
+    const feedback = $("frontier-review-status");
+    try {
+      if (!activeFrontierRecord || activeFrontierRecord.evidence.length === 0) {
+        throw new Error("Attach an inspected source before recording an evidence review.");
+      }
+      activeFrontierRecord = recordEvidenceReview(activeFrontierRecord, {
+        sourceUrl: activeFrontierRecord.evidence[0].url,
+        reviewer: safeText($("frontier-reviewer").value),
+        status: $("frontier-evidence-status").value,
+        notes: safeText($("frontier-review-notes").value),
+        replicationUrl: safeText($("frontier-replication-url").value) || null
+      });
+      activeFrontierReadiness = assessFrontierReadiness(activeFrontierRecord);
+      renderFrontierRecord();
+      feedback.textContent = "Source review declaration recorded locally. It is not identity-authenticated.";
+    } catch (error) {
+      feedback.textContent = error.message || "Could not record source review.";
+    }
+  });
+
+  $("record-frontier-novelty").addEventListener("click", () => {
+    const feedback = $("frontier-review-status");
+    try {
+      if (!activeFrontierRecord) throw new Error("Create a research record first.");
+      if (!activeFrontierReadiness.readyForHumanReview) {
+        throw new Error("Complete the search protocol and review every attached source before recording a novelty outcome.");
+      }
+      activeFrontierRecord = recordHumanNoveltyReview(activeFrontierRecord, {
+        reviewer: safeText($("frontier-reviewer").value),
+        outcome: $("frontier-novelty-outcome").value,
+        scope: safeText($("frontier-novelty-scope").value),
+        notes: safeText($("frontier-novelty-notes").value)
+      });
+      activeFrontierReadiness = assessFrontierReadiness(activeFrontierRecord);
+      renderFrontierRecord();
+      feedback.textContent = "Scoped human assessment recorded. It is not a universal novelty claim.";
+    } catch (error) {
+      feedback.textContent = error.message || "Could not record the assessment.";
+    }
+  });
+
+  $("export-frontier-record").addEventListener("click", exportActiveFrontier);
 
 initLearning();
 initFrontier();
