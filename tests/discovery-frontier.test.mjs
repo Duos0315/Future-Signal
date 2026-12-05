@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   assessFrontierReadiness,
   createFrontierRecord,
+  recordEvidenceReview,
   recordHumanNoveltyReview,
   validateFrontierRecord
 } from "../scripts/lib/discovery-frontier.mjs";
@@ -27,7 +28,12 @@ const protocol = {
 const evidence = [{
   title: "Example source record",
   url: "https://example.org/research",
-  reviewStatus: "METHOD_REVIEWED"
+  reviewStatus: "METHOD_REVIEWED",
+  review: {
+    reviewer: "Research reviewer",
+    reviewedAt: "2026-12-05T09:05:00Z",
+    notes: "Methods and relevance checked against the stated research question."
+  }
 }];
 
 test("a new frontier record is explicitly not assessed for novelty", () => {
@@ -73,4 +79,41 @@ test("human review rejects unsupported outcomes and incomplete audit metadata", 
   assert.throws(() => recordHumanNoveltyReview(base(), {
     reviewer: "R", outcome: "NOVEL", scope: "A documented search scope.", notes: "Review notes."
   }), /review metadata/);
+});
+
+test("evidence review is auditable and only applies to an attached source", () => {
+  const record = { ...base(), searchProtocol: protocol, evidence: [{
+    title: "Example source record",
+    url: "https://example.org/research",
+    reviewStatus: "UNREVIEWED"
+  }] };
+  const reviewed = recordEvidenceReview(record, {
+    sourceUrl: "https://example.org/research",
+    reviewer: "Research reviewer",
+    reviewedAt: "2026-12-05T09:05:00Z",
+    status: "METHOD_REVIEWED",
+    notes: "The methods section and relevance were checked."
+  });
+  assert.equal(validateFrontierRecord(reviewed), true);
+  assert.equal(assessFrontierReadiness(reviewed).status, "READY_FOR_HUMAN_REVIEW");
+  assert.throws(() => recordEvidenceReview(record, {
+    sourceUrl: "https://missing.example.org/",
+    reviewer: "Research reviewer",
+    status: "SOURCE_CHECKED",
+    notes: "This source does not belong to the record."
+  }), /not attached/);
+});
+
+test("evidence review rejects unsubstantiated replication status", () => {
+  const record = { ...base(), evidence: [{
+    title: "Example source record",
+    url: "https://example.org/research",
+    reviewStatus: "UNREVIEWED"
+  }] };
+  assert.throws(() => recordEvidenceReview(record, {
+    sourceUrl: "https://example.org/research",
+    reviewer: "Research reviewer",
+    status: "INDEPENDENTLY_REPLICATED",
+    notes: "Replication claim without a replication record."
+  }), /replication URL/);
 });
