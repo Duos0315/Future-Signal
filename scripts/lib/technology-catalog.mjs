@@ -10,14 +10,46 @@ export const TECHNOLOGY_FIELDS = [
 {id:"biotech",name:"Biotechnology and life sciences",short:"BIOTECH",description:"Biological measurement, bioinformatics, biomaterials and responsible computational life-science research.",topics:["Bioinformatics","Computational biology","Biosensors","Biomaterials","Systems biology"],questions:["How do sampling bias and batch effects alter conclusions from a biological dataset?","Which independent measurements would falsify a proposed computational biomarker?","How can reproducible analysis pipelines expose uncertainty without overstating biological meaning?"],connections:[{fieldId:"nanotech",reason:"Nanomaterials intersect with biosensors and biomaterials.",relationship:"conceptual"},{fieldId:"ai",reason:"Computational methods support analysis of biological measurements.",relationship:"conceptual"}],sources:[{label:"NCBI",url:"https://www.ncbi.nlm.nih.gov/"},{label:"EMBL-EBI",url:"https://www.ebi.ac.uk/"}]}
 ];
 export const FRONTIER_NOTICE = "Frontier questions are research prompts, not claims of originality or proof that nobody has studied the topic. Check the literature and evidence before describing a question as unexplored.";
+const cleanText=(value,min=1,max=1000)=>typeof value==="string"&&value.trim().length>=min&&value.length<=max;
+const validHttpsUrl=value=>{
+ if(typeof value!=="string"||value.length>2048)return false;
+ try{
+  const url=new URL(value);
+  return url.protocol==="https:"&&Boolean(url.hostname)&&!url.username&&!url.password;
+ }catch{return false;}
+};
+const uniqueTextList=(values,minItems,maxItems,maxLength,minLength=1)=>{
+ if(!Array.isArray(values)||values.length<minItems||values.length>maxItems)return false;
+ const seen=new Set();
+ for(const value of values){
+  if(!cleanText(value,minLength,maxLength))return false;
+  const key=value.trim().toLocaleLowerCase();
+  if(seen.has(key))return false;
+  seen.add(key);
+ }
+ return true;
+};
 export function validateTechnologyCatalog(fields=TECHNOLOGY_FIELDS){
- if(!Array.isArray(fields)||fields.length<8)return false;
+ if(!Array.isArray(fields)||fields.length<8||fields.length>100)return false;
  const ids=new Set();
  for(const field of fields){
-  if(!field||!/^[a-z0-9-]+$/.test(field.id)||ids.has(field.id)||typeof field.name!=="string"||field.name.length<3||typeof field.description!=="string"||!Array.isArray(field.topics)||field.topics.length<3||!Array.isArray(field.questions)||field.questions.length<2||!Array.isArray(field.sources)||!field.sources.every(s=>s&&s.label&&/^https:\/\//.test(s.url))||!Array.isArray(field.connections))return false;
+  if(!field||typeof field!=="object"||!cleanText(field.id,1,60)||!/^[a-z0-9-]+$/.test(field.id)||ids.has(field.id)
+   ||!cleanText(field.name,3,160)||!cleanText(field.short,1,32)||!cleanText(field.description,10,1000)
+   ||!uniqueTextList(field.topics,3,50,120)||!uniqueTextList(field.questions,2,50,1000,10)
+   ||!Array.isArray(field.sources)||field.sources.length<1||field.sources.length>20
+   ||!field.sources.every(source=>source&&typeof source==="object"&&cleanText(source.label,1,160)&&validHttpsUrl(source.url))
+   ||!Array.isArray(field.connections)||field.connections.length>50)return false;
   ids.add(field.id);
  }
- return fields.every(field=>field.connections.every(edge=>edge&&ids.has(edge.fieldId)&&edge.fieldId!==field.id&&edge.relationship==="conceptual"&&typeof edge.reason==="string"&&edge.reason.length>10));
+ return fields.every(field=>{
+  const targets=new Set();
+  return field.connections.every(edge=>{
+   if(!edge||typeof edge!=="object"||!ids.has(edge.fieldId)||edge.fieldId===field.id
+    ||targets.has(edge.fieldId)||edge.relationship!=="conceptual"||!cleanText(edge.reason,11,500))return false;
+   targets.add(edge.fieldId);
+   return true;
+  });
+ });
 }
 
 
