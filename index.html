@@ -53,6 +53,10 @@
 <label for="frontier-source-url">SOURCE HTTPS URL<input id="frontier-source-url" type="url" maxlength="2048" placeholder="https://…"></label>
 </div>
 <div class="frontier-actions"><button class="button primary" id="create-frontier-record" type="button">Create research record ↗</button><span id="frontier-status" class="data-status" aria-live="polite">Records are generated locally and remain unverified until reviewed.</span></div>
+<div class="frontier-record-toolbar">
+  <label for="frontier-record-history">LOCAL RESEARCH RECORDS<select id="frontier-record-history"><option value="">No saved records yet</option></select></label>
+  <span>Saved on this device only. Export JSON for backup or transfer.</span>
+</div>
 <div id="frontier-preview" class="frontier-preview" hidden></div>
 <div id="frontier-review-panel" class="frontier-review-panel" hidden>
   <h4>HUMAN EVIDENCE REVIEW</h4>
