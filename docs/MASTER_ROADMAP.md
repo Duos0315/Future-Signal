@@ -19,7 +19,7 @@ FUTURE//SIGNAL is a decision-support and learning platform, not an oracle. A gen
 
 ## Engineering principles
 
-- Preserve the static GitHub Pages experience and zero-paid-service baseline until a separately reviewed architecture change is justified.
+- Preserve the static, low-cost GitHub Pages experience as the default deployment profile where practical. Optional AI/LLM capabilities, paid APIs and hosted services may be evaluated as future extensions, subject to explicit architecture, cost, privacy, security, reliability and licensing review.
 - Keep model code deterministic where possible; record seed, model version and effective parameters.
 - Validate inputs at module boundaries; reject non-finite and structurally invalid values.
 - Keep synthetic outputs visibly distinct from measured observations.

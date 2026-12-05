@@ -40,7 +40,7 @@ Core loop: **Explore a field → inspect evidence → identify a gap → frame a
 
 ## GitHub Free architecture
 
-GitHub Pages serves static HTML, CSS and JavaScript. GitHub Actions runs scheduled generation, public-feed refresh and tests. JSON files preserve public daily history and discovery leads. Browser modules execute simulations locally. GitHub Issues provide a human-reviewed contribution path. No paid API, paid backend or always-on server is required.
+GitHub Pages currently serves static HTML, CSS and JavaScript. GitHub Actions runs scheduled generation, public-feed refresh and tests. JSON files preserve public daily history and discovery leads. Browser modules execute simulations locally. GitHub Issues provide a human-reviewed contribution path. This deployment does not currently require a paid API, paid backend or always-on server; those are implementation choices, not permanent product restrictions. Future hosted services and external integrations must be evaluated explicitly.
 
 ## Honest boundaries
 
@@ -79,4 +79,4 @@ Personal progression, saved signals and user-submitted evidence are browser-loca
 4. Add literature-search coverage records before any novelty claim.
 5. Add domain-specific simulation models only with documented equations, calibration data and independent validation.
 6. Expand mission progression and learning paths without treating XP as evidence.
-7. Keep static hosting and zero-paid-service constraints unless a separately reviewed backend proposal is approved.
+7. Preserve the static, low-cost GitHub Pages experience as the default deployment profile where practical. Do not treat it as a permanent ban on optional AI/LLM providers, paid APIs or hosted services. Evaluate each proposed integration for cost, privacy, security, reliability, licensing, data provenance, user consent and a practical fallback path.
