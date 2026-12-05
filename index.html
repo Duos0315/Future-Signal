@@ -51,6 +51,7 @@
 <label for="frontier-exclusion">EXCLUSION CRITERIA<input id="frontier-exclusion" maxlength="500" placeholder="Which sources are excluded?"></label>
 <label for="frontier-source-title">INSPECTED SOURCE TITLE<input id="frontier-source-title" maxlength="300" placeholder="Publication or dataset title"></label>
 <label for="frontier-source-url">SOURCE HTTPS URL<input id="frontier-source-url" type="url" maxlength="2048" placeholder="https://…"></label>
+<label for="frontier-additional-sources">ADDITIONAL SOURCES (one per line: title | HTTPS URL)<textarea id="frontier-additional-sources" rows="3" maxlength="12000" placeholder="Dataset title | https://example.org/data&#10;Research paper | https://example.org/paper"></textarea></label>
 </div>
 <div class="frontier-actions"><button class="button primary" id="create-frontier-record" type="button">Create research record ↗</button><span id="frontier-status" class="data-status" aria-live="polite">Records are generated locally and remain unverified until reviewed.</span></div>
 <div class="frontier-record-toolbar">
@@ -65,6 +66,7 @@
   <p>Review the attached source yourself. The application records your declaration; it does not authenticate identity or independently verify the source.</p>
   <div class="frontier-form-grid">
     <label for="frontier-reviewer">REVIEWER LABEL<input id="frontier-reviewer" maxlength="160" autocomplete="name"></label>
+    <label for="frontier-evidence-source">SOURCE TO REVIEW<select id="frontier-evidence-source"></select></label>
     <label for="frontier-evidence-status">SOURCE REVIEW STATUS<select id="frontier-evidence-status"><option value="SOURCE_CHECKED">Source checked</option><option value="METHOD_REVIEWED">Methods reviewed</option><option value="INDEPENDENTLY_REPLICATED">Independently replicated</option></select></label>
     <label for="frontier-review-notes">REVIEW NOTES<textarea id="frontier-review-notes" rows="3" maxlength="2000"></textarea></label>
     <label for="frontier-replication-url">INDEPENDENT REPLICATION HTTPS URL<input id="frontier-replication-url" type="url" maxlength="2048" placeholder="Required only for independent replication"></label>
