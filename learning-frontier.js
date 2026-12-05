@@ -225,6 +225,50 @@ function initFrontier() {
   });
 
   renderFrontierHistory();
+  $("export-frontier-backup").addEventListener("click", () => {
+    downloadJson("future-signal-frontier-backup.json", {
+      schemaVersion: 1,
+      exportedAt: new Date().toISOString(),
+      records: readFrontierRecords()
+    });
+  });
+
+  $("import-frontier-backup").addEventListener("change", async event => {
+    const feedback = $("frontier-status");
+    const file = event.target.files?.[0];
+    if (!file) return;
+    try {
+      if (file.size > 2_000_000) throw new Error("Frontier backup exceeds the 2 MB import limit.");
+      const payload = JSON.parse(await file.text());
+      if (!payload || payload.schemaVersion !== 1 || !Array.isArray(payload.records) ||
+          payload.records.length > FRONTIER_RECORD_LIMIT) throw new Error("Unsupported or oversized frontier backup.");
+      const valid = [];
+      for (const item of payload.records) {
+        if (!item || !item.record || !item.readiness ||
+            !item.record.recordId || !item.record.schemaVersion ||
+            !["NOT_ASSESSED", "PRIOR_WORK_FOUND", "NO_MATCH_IN_SEARCH_SCOPE", "INCONCLUSIVE", "EXPERT_REVIEW_REQUIRED"].includes(item.record.noveltyAssessment?.status) ||
+            !Array.isArray(item.record.evidence)) throw new Error("Backup contains an invalid research record.");
+        const { validateFrontierRecord } = await import("./scripts/lib/discovery-frontier.mjs");
+        if (!validateFrontierRecord(item.record)) throw new Error("Backup contains a record that failed validation.");
+        valid.push({ record: item.record, readiness: assessFrontierReadiness(item.record), savedAt: item.savedAt || new Date().toISOString() });
+      }
+      const existing = readFrontierRecords();
+      const merged = [...valid, ...existing.filter(old => !valid.some(item => item.record.recordId === old.record.recordId))].slice(0, FRONTIER_RECORD_LIMIT);
+      localStorage.setItem(FRONTIER_STORAGE_KEY, JSON.stringify(merged));
+      renderFrontierHistory(merged[0]?.record.recordId || "");
+      if (merged[0]) {
+        activeFrontierRecord = merged[0].record;
+        activeFrontierReadiness = merged[0].readiness;
+        renderFrontierRecord();
+      }
+      feedback.textContent = "Validated frontier backup imported locally. No sources or reviewer identities were authenticated.";
+    } catch (error) {
+      feedback.textContent = error.message || "Could not import frontier backup.";
+    } finally {
+      event.target.value = "";
+    }
+  });
+
   $("frontier-record-history").addEventListener("change", () => {
     const found = readFrontierRecords().find(item => item.record.recordId === $("frontier-record-history").value);
     if (!found) return;
