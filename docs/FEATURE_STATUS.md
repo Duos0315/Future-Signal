@@ -1,12 +1,14 @@
 # FUTURE//SIGNAL — Verified Feature Status
 
-**Last reviewed:** 2026-11-30  
-**Source of truth:** current `main` branch. A feature is marked implemented only when its code and regression coverage exist. This document does not certify scientific validity.
+**Last reviewed:** 2026-12-05  
+**Review scope:** `main` plus proposed PR #27 (`engineering/frontier-learning-foundation`). Entries marked “PR #27 — pending merge” are implemented on that branch, not yet part of the deployed `main` site. This document does not certify scientific validity.
 
 ## Core product feature matrix
 
 | Product feature | Status | What exists now | Boundary / remaining work |
 |---|---|---|---|
+| Learning Universe | **PR #27 — pending merge** | Four learning levels across all nine curated fields, with plain-language explanations, objectives, worked examples, guided activities, research questions and knowledge checks. | Content breadth and subject-matter accuracy need ongoing expert review; checks are not certification. |
+| Discovery Frontier | **PR #27 — pending merge** | Versioned frontier records, complete search protocol, multiple HTTPS sources, auditable user-declared source reviews, scoped human novelty outcomes, local storage and JSON backup/restore. | No automated literature search, identity authentication, source authenticity check, universal novelty detector or cloud collaboration. |
 | Technology Universe | **Implemented** | Searchable nine-field atlas: AI, robotics, quantum, IoT, electronics, nanotechnology, energy/climate, space and biotechnology; subtopics, frontier prompts, starting sources and curated links. | Coverage is curated, not exhaustive. New domains and specialist literature reviews remain future work. |
 | Mission Arcade | **Implemented** | Three daily directives (scan, prototype, discover), local XP/stages, blueprints, synthetic stress tests and eleven permanent achievements. | No multiplayer, cloud identity, seasonal competition or large campaign/level editor. |
 | Simulation Lab | **Implemented — teaching scope** | Network, swarm and bounded-resource/energy models; deterministic seeds, 100-trial runs, paired baseline/intervention comparisons, one-factor sensitivity, CSV and JSON exports. | Models are synthetic teaching abstractions. They are not calibrated physical simulators, validated forecasts or safety tools. |
@@ -33,13 +35,14 @@
 
 ## What “complete” can honestly mean
 
-The core static Digital Universe feature set is implemented within the declared constraints: no LLM, no paid API, no always-on backend and GitHub Pages compatibility.
+The current static Digital Universe baseline is designed for GitHub Pages and does not require paid APIs, an always-on backend or an LLM. These are current implementation choices, not permanent product prohibitions.
 
 The overall project must **not** be described as a scientifically validated discovery engine, autonomous research platform or fully complete open-source release until the remaining cross-cutting gates above are addressed. In particular, empirical validation, browser end-to-end testing and the owner-selected license are separate release decisions—not features that can be honestly marked complete by adding UI code.
 
 ## Release checklist
 
 - [x] Main feature modules and their explicit boundaries documented.
+- [x] Learning and frontier workflow documented on PR #27; pending merge and browser verification.
 - [x] Research data classes and provenance rules documented.
 - [x] Synthetic-model limitations disclosed.
 - [x] CSV and JSON export paths remain separate.

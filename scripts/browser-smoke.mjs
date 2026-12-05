@@ -48,6 +48,53 @@ page.on("pageerror", error => pageErrors.push(error.message));
 try {
   await page.goto("http://127.0.0.1:" + address.port + "/", { waitUntil: "domcontentloaded" });
   await page.locator("#technology-network .technology-node").first().waitFor();
+  await page.locator("#learning-field").selectOption("ai");
+  await page.locator("#learning-level").selectOption("BEGINNER");
+  assert.ok((await page.locator("#learning-lesson").innerText()).includes("PLAIN-LANGUAGE EXPLANATION"));
+  await page.locator('#learning-lesson input[name="learning-answer"][value="0"]').check();
+  await page.locator("#check-learning-answer").click();
+  assert.ok((await page.locator("#learning-feedback").innerText()).includes("Correct."));
+
+  await page.locator("#frontier-question").fill("How does sensor failure change the safe operating envelope of a low-cost mobile robot?");
+  await page.locator("#frontier-context").fill("A browser smoke test of a bounded research question.");
+  await page.locator("#frontier-databases").fill("IEEE Xplore; arXiv");
+  await page.locator("#frontier-query").fill("(mobile robot) AND (sensor failure)");
+  await page.locator("#frontier-date-range").fill("2015-01-01 to 2026-12-05");
+  await page.locator("#frontier-inclusion").fill("Studies reporting mobile robot sensor failure methods.");
+  await page.locator("#frontier-exclusion").fill("Opinion pieces without methods.");
+  await page.locator("#frontier-source-title").fill("Illustrative research source A");
+  await page.locator("#frontier-source-url").fill("https://example.org/source-a");
+  await page.locator("#frontier-additional-sources").fill("Illustrative research source B | https://example.org/source-b");
+  await page.locator("#create-frontier-record").click();
+  await page.waitForFunction(() => document.querySelector("#frontier-preview")?.textContent.includes("LITERATURE_REVIEW_INCOMPLETE"));
+  assert.equal(await page.locator("#frontier-record-history option").count(), 1, "frontier records should persist locally");
+  await page.locator("#frontier-reviewer").fill("Browser test reviewer");
+  await page.locator("#frontier-evidence-status").selectOption("METHOD_REVIEWED");
+  await page.locator("#frontier-review-notes").fill("Reviewed the source method and relevance for this test record.");
+  const sourceSelector = page.locator("#frontier-evidence-source");
+  assert.equal(await sourceSelector.locator("option").count(), 2, "both attached sources must be available for review");
+  await sourceSelector.selectOption({ index: 0 });
+  await page.locator("#review-frontier-evidence").click();
+  await sourceSelector.selectOption({ index: 1 });
+  await page.locator("#review-frontier-evidence").click();
+  await page.waitForFunction(() => document.querySelector("#frontier-preview")?.textContent.includes("READY_FOR_HUMAN_REVIEW"));
+  await page.locator("#frontier-novelty-outcome").selectOption("NO_MATCH_IN_SEARCH_SCOPE");
+  await page.locator("#frontier-novelty-scope").fill("The two illustrative sources and the stated date range only.");
+  await page.locator("#frontier-novelty-notes").fill("No match was identified in this deliberately bounded smoke-test scope.");
+  await page.locator("#record-frontier-novelty").click();
+  await page.waitForFunction(() => document.querySelector("#frontier-preview")?.textContent.includes("NO_MATCH_IN_SEARCH_SCOPE"));
+  const frontierBackupPromise = page.waitForEvent("download");
+  await page.locator("#export-frontier-backup").click();
+  const frontierBackup = await frontierBackupPromise;
+  assert.match(frontierBackup.suggestedFilename(), /frontier-backup\.json$/i);
+  const frontierBackupBuffer = await readFile(await frontierBackup.path());
+  await page.locator("#import-frontier-backup").setInputFiles({
+    name: "frontier-backup.json", mimeType: "application/json", buffer: frontierBackupBuffer
+  });
+  await page.waitForFunction(() => document.querySelector("#frontier-status")?.textContent.includes("imported locally"));
+  const frontierRecords = await page.evaluate(() => JSON.parse(localStorage.getItem("future-signal.frontier-records.v1") || "[]"));
+  assert.equal(frontierRecords.length, 1, "frontier backup import should preserve one validated record");
+
   await page.route("https://api.worldbank.org/**", route => route.fulfill({
     status: 200,
     contentType: "application/json",
