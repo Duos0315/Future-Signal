@@ -149,6 +149,14 @@ function renderFrontierRecord() {
     '</ul><p>Evidence entries: ' + record.evidence.length +
     '. Source review declarations are user-supplied and are not independently authenticated.</p>';
   panel.hidden = record.evidence.length === 0 && !record.searchProtocol;
+  const sourceSelect = $("frontier-evidence-source");
+  sourceSelect.replaceChildren();
+  for (const item of record.evidence) {
+    const option = document.createElement("option");
+    option.value = item.url;
+    option.textContent = item.title + " · " + item.reviewStatus;
+    sourceSelect.append(option);
+  }
   $("frontier-review-status").textContent = "Novelty: " + record.noveltyAssessment.status +
     ". This assessment is limited to the written search scope.";
   $("frontier-status").textContent = "Record updated locally. Novelty: " + record.noveltyAssessment.status +
@@ -185,15 +193,29 @@ function initFrontier() {
       const exclusion = safeText($("frontier-exclusion").value);
       const sourceTitle = safeText($("frontier-source-title").value);
       const sourceUrl = safeText($("frontier-source-url").value);
+      const additionalSourcesText = safeText($("frontier-additional-sources").value);
       if (!question) throw new Error("Enter a specific research question.");
       if (Boolean(sourceTitle) !== Boolean(sourceUrl)) throw new Error("Provide both the source title and URL, or leave both empty.");
-      let evidence = [];
-      if (sourceTitle && sourceUrl) {
-        const url = new URL(sourceUrl);
+      const evidence = [];
+      const sourceLines = [
+        ...(sourceTitle && sourceUrl ? [sourceTitle + " | " + sourceUrl] : []),
+        ...additionalSourcesText.split("\\n").map(line => line.trim()).filter(Boolean)
+      ];
+      if (sourceLines.length > 100) throw new Error("A frontier record can contain at most 100 sources.");
+      const seenSources = new Set();
+      for (const line of sourceLines) {
+        const parts = line.split("|").map(value => value.trim());
+        if (parts.length !== 2 || !parts[0] || !parts[1]) {
+          throw new Error("Each additional source must use: title | HTTPS URL.");
+        }
+        let url;
+        try { url = new URL(parts[1]); } catch { throw new Error("A source URL is malformed."); }
         if (url.protocol !== "https:" || !url.hostname || url.username || url.password) {
           throw new Error("Source URLs must use HTTPS and must not contain credentials.");
         }
-        evidence = [{ title: sourceTitle, url: url.href, reviewStatus: "UNREVIEWED" }];
+        if (seenSources.has(url.href)) throw new Error("Duplicate source URL: " + url.href);
+        seenSources.add(url.href);
+        evidence.push({ title: parts[0], url: url.href, reviewStatus: "UNREVIEWED" });
       }
       const hasProtocol = [databases, query, dateRange, inclusion, exclusion].some(Boolean);
       if (hasProtocol && [databases, query, dateRange, inclusion, exclusion].some(value => !value)) {
@@ -284,7 +306,7 @@ function initFrontier() {
         throw new Error("Attach an inspected source before recording an evidence review.");
       }
       activeFrontierRecord = recordEvidenceReview(activeFrontierRecord, {
-        sourceUrl: activeFrontierRecord.evidence[0].url,
+        sourceUrl: $("frontier-evidence-source").value,
         reviewer: safeText($("frontier-reviewer").value),
         status: $("frontier-evidence-status").value,
         notes: safeText($("frontier-review-notes").value),
