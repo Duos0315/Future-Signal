@@ -23,8 +23,8 @@ const safeHttps = value => {
     return false;
   }
 };
-const uniqueStrings = (items, maxItems, maxLength) => {
-  if (!Array.isArray(items) || items.length > maxItems) return false;
+const uniqueStrings = (items, maxItems, maxLength, minItems = 0) => {
+  if (!Array.isArray(items) || items.length < minItems || items.length > maxItems) return false;
   const seen = new Set();
   for (const item of items) {
     if (!text(item, 1, maxLength)) return false;
@@ -34,12 +34,19 @@ const uniqueStrings = (items, maxItems, maxLength) => {
   }
   return true;
 };
-const validEvidence = item =>
-  item && typeof item === "object" &&
-  text(item.title, 1, 300) &&
-  safeHttps(item.url) &&
-  ["UNREVIEWED", "SOURCE_CHECKED", "METHOD_REVIEWED", "INDEPENDENTLY_REPLICATED"].includes(item.reviewStatus);
-
+const validEvidence = item => {
+  if (!item || typeof item !== "object" ||
+      !text(item.title, 1, 300) ||
+      !safeHttps(item.url) ||
+      !["UNREVIEWED", "SOURCE_CHECKED", "METHOD_REVIEWED", "INDEPENDENTLY_REPLICATED"].includes(item.reviewStatus)) return false;
+  if (item.reviewStatus === "UNREVIEWED") return item.review == null;
+  const review = item.review;
+  return Boolean(review && typeof review === "object" &&
+    text(review.reviewer, 2, 160) &&
+    isoDate(review.reviewedAt) &&
+    text(review.notes, 10, 2000) &&
+    (item.reviewStatus !== "INDEPENDENTLY_REPLICATED" || safeHttps(review.replicationUrl)));
+};
 export function createFrontierRecord({
   recordId,
   fieldId,
@@ -94,8 +101,8 @@ export function validateFrontierRecord(record) {
         !text(protocol.query, 3, 2000) ||
         !isoDate(protocol.searchedAt) ||
         !text(protocol.dateRange, 2, 200) ||
-        !uniqueStrings(protocol.inclusionCriteria, 1, 500) ||
-        !uniqueStrings(protocol.exclusionCriteria, 1, 500)) return false;
+        !uniqueStrings(protocol.inclusionCriteria, 20, 500, 1) ||
+        !uniqueStrings(protocol.exclusionCriteria, 20, 500, 1)) return false;
   }
 
   if (record.humanReview !== null) {
@@ -143,6 +150,37 @@ export function assessFrontierReadiness(record) {
     missing,
     note: "Readiness means the search process is documented for human review. It does not establish novelty, correctness, completeness or peer-review quality."
   };
+}
+
+export function recordEvidenceReview(record, {
+  sourceUrl,
+  reviewer,
+  reviewedAt = new Date().toISOString(),
+  status,
+  notes,
+  replicationUrl = null
+} = {}) {
+  if (!validateFrontierRecord(record)) throw new TypeError("A valid frontier record is required.");
+  if (!safeHttps(sourceUrl) || !text(reviewer, 2, 160) || !isoDate(reviewedAt) ||
+      !["SOURCE_CHECKED", "METHOD_REVIEWED", "INDEPENDENTLY_REPLICATED"].includes(status) ||
+      !text(notes, 10, 2000) ||
+      (status === "INDEPENDENTLY_REPLICATED" && !safeHttps(replicationUrl))) {
+    throw new TypeError("Evidence review requires a valid source, reviewer, date, supported status, notes and replication URL when applicable.");
+  }
+  let found = false;
+  const evidence = record.evidence.map(item => {
+    if (item.url !== sourceUrl) return item;
+    found = true;
+    return {
+      ...item,
+      reviewStatus: status,
+      review: { reviewer, reviewedAt, notes, ...(replicationUrl ? { replicationUrl } : {}) }
+    };
+  });
+  if (!found) throw new TypeError("The reviewed source is not attached to this record.");
+  const reviewed = { ...record, evidence };
+  if (!validateFrontierRecord(reviewed)) throw new TypeError("Evidence review failed record validation.");
+  return reviewed;
 }
 
 export function recordHumanNoveltyReview(record, {
