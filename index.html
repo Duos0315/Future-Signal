@@ -54,6 +54,27 @@
 </div>
 <div class="frontier-actions"><button class="button primary" id="create-frontier-record" type="button">Create research record ↗</button><span id="frontier-status" class="data-status" aria-live="polite">Records are generated locally and remain unverified until reviewed.</span></div>
 <div id="frontier-preview" class="frontier-preview" hidden></div>
+<div id="frontier-review-panel" class="frontier-review-panel" hidden>
+  <h4>HUMAN EVIDENCE REVIEW</h4>
+  <p>Review the attached source yourself. The application records your declaration; it does not authenticate identity or independently verify the source.</p>
+  <div class="frontier-form-grid">
+    <label for="frontier-reviewer">REVIEWER LABEL<input id="frontier-reviewer" maxlength="160" autocomplete="name"></label>
+    <label for="frontier-evidence-status">SOURCE REVIEW STATUS<select id="frontier-evidence-status"><option value="SOURCE_CHECKED">Source checked</option><option value="METHOD_REVIEWED">Methods reviewed</option><option value="INDEPENDENTLY_REPLICATED">Independently replicated</option></select></label>
+    <label for="frontier-review-notes">REVIEW NOTES<textarea id="frontier-review-notes" rows="3" maxlength="2000"></textarea></label>
+    <label for="frontier-replication-url">INDEPENDENT REPLICATION HTTPS URL<input id="frontier-replication-url" type="url" maxlength="2048" placeholder="Required only for independent replication"></label>
+  </div>
+  <button class="button ghost" id="review-frontier-evidence" type="button">Record source review</button>
+  <h4>SCOPED NOVELTY REVIEW</h4>
+  <p>Only record an outcome after the search protocol and every attached source have been reviewed. “No match” applies only to the scope written here; it does not mean universally novel.</p>
+  <div class="frontier-form-grid">
+    <label for="frontier-novelty-outcome">REVIEW OUTCOME<select id="frontier-novelty-outcome"><option value="PRIOR_WORK_FOUND">Prior work found</option><option value="NO_MATCH_IN_SEARCH_SCOPE">No match in search scope</option><option value="INCONCLUSIVE">Inconclusive</option><option value="EXPERT_REVIEW_REQUIRED">Expert review required</option></select></label>
+    <label for="frontier-novelty-scope">SEARCH SCOPE<textarea id="frontier-novelty-scope" rows="3" maxlength="2000"></textarea></label>
+    <label for="frontier-novelty-notes">REVIEW NOTES<textarea id="frontier-novelty-notes" rows="3" maxlength="4000"></textarea></label>
+  </div>
+  <button class="button ghost" id="record-frontier-novelty" type="button">Record scoped human assessment</button>
+  <p id="frontier-review-status" class="data-status" aria-live="polite">Novelty remains NOT_ASSESSED until a human assessment is recorded.</p>
+  <button class="button primary" id="export-frontier-record" type="button">Export latest research record JSON</button>
+</div>
 </div>
 </section>
 <section class="hero"><div class="hero-inner"><div class="eyebrow"><span class="pulse"></span> AN OPEN EXPERIMENT IN WHAT COMES NEXT</div>
