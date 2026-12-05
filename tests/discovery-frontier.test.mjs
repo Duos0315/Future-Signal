@@ -44,7 +44,7 @@ test("a new frontier record is explicitly not assessed for novelty", () => {
 });
 
 test("readiness requires a documented search protocol and reviewed source records", () => {
-  const incomplete = { ...base(), searchProtocol: protocol, evidence: [{ ...evidence[0], reviewStatus: "UNREVIEWED" }] };
+  const incomplete = { ...base(), searchProtocol: protocol, evidence: [{ title: evidence[0].title, url: evidence[0].url, reviewStatus: "UNREVIEWED" }] };
   const assessment = assessFrontierReadiness(incomplete);
   assert.equal(assessment.readyForHumanReview, false);
   assert.ok(assessment.missing.some(item => item.includes("methods and relevance")));
