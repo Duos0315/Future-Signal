@@ -94,6 +94,7 @@ npm run fetch:discoveries
 - `scripts/lib/agent-council.mjs` — sequential specialist handoffs, structured deliverables and a non-validation plan completeness gate
 - `scripts/lib/agent-exchange.mjs` — task/result validation contracts
 - `scripts/lib/research-status.mjs`, `scripts/lib/research-notebook.mjs`, `scripts/lib/series-analysis.mjs` and `schemas/research-record.v1.schema.json` — research provenance, validated multi-source notebook backups, annual trend analysis and knowledge/data/evidence states
+- `scripts/lib/discovery-frontier.mjs`, `scripts/lib/learning-paths.mjs`, `learning-frontier.js` — frontier research records, human review gates, local backup/restore and structured learning content
 - `scripts/lib/discovery-feeds.mjs`, `scripts/fetch-discoveries.mjs` — public RSS/Atom ingestion
 - `scripts/lib/csv.mjs` — CSV-safe export serialization
 - `scripts/lib/worldbank.mjs` — World Bank Indicators API v2 adapter
@@ -104,6 +105,7 @@ npm run fetch:discoveries
 - `tests/` — zero-dependency Node.js regression tests
 - `scripts/browser-smoke.mjs` — Chromium/Firefox/WebKit end-to-end smoke suite including mocked World Bank CSV/JSON exports, plus a Chromium axe-core WCAG A/AA gate blocking critical/serious violations (run in pull-request CI)
 - `scripts/lib/discovery-network.mjs` — typed graph builder for explicit field, archive, research-record and source relationships
+- `docs/LEARNING_UNIVERSE.md`, `docs/DISCOVERY_FRONTIER.md` — learning levels, research protocol and review boundaries
 - `docs/TECHNOLOGY_UNIVERSE.md` — technology atlas and graph semantics
 - `docs/DISCOVERY_FEEDS.md` — source ingestion and review policy
 - `docs/AGENT_EXCHANGE.md` — external agent interchange contract
