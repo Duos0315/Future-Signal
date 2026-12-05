@@ -117,3 +117,30 @@ test("evidence review rejects unsubstantiated replication status", () => {
     notes: "Replication claim without a replication record."
   }), /replication URL/);
 });
+
+test("source URLs must be unique and a basic source check is not a methods review", () => {
+  const duplicate = { ...base(), evidence: [
+    { title: "Source one", url: "https://example.org/paper", reviewStatus: "UNREVIEWED" },
+    { title: "Duplicate URL", url: "https://example.org/paper", reviewStatus: "UNREVIEWED" }
+  ] };
+  assert.equal(validateFrontierRecord(duplicate), false);
+
+  const checkedOnly = { ...base(), searchProtocol: protocol, evidence: [{
+    title: "Example source record",
+    url: "https://example.org/research",
+    reviewStatus: "SOURCE_CHECKED",
+    review: {
+      reviewer: "Research reviewer",
+      reviewedAt: "2026-12-05T09:05:00Z",
+      notes: "The source URL and publication metadata were checked."
+    }
+  }] };
+  assert.equal(assessFrontierReadiness(checkedOnly).readyForHumanReview, false);
+  assert.throws(() => recordHumanNoveltyReview(checkedOnly, {
+    reviewer: "Research reviewer",
+    reviewedAt: "2026-12-05T09:10:00Z",
+    outcome: "NO_MATCH_IN_SEARCH_SCOPE",
+    scope: "A documented search scope across the listed databases.",
+    notes: "No matching source was identified within the recorded scope."
+  }), /method-review/);
+});
