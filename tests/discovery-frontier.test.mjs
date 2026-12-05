@@ -78,7 +78,7 @@ test("a human review is required before any scoped literature-search outcome is 
 test("human review rejects unsupported outcomes and incomplete audit metadata", () => {
   assert.throws(() => recordHumanNoveltyReview(base(), {
     reviewer: "R", outcome: "NOVEL", scope: "A documented search scope.", notes: "Review notes."
-  }), /review metadata/);
+  }), /supported outcome/);
 });
 
 test("evidence review is auditable and only applies to an attached source", () => {
