@@ -277,3 +277,26 @@ input[type=range]{accent-color:#c7ff57}
 .council-quality li.needs-input{color:#e6bd7a}
 .council-quality p{font-size:9px;line-height:1.6;color:var(--muted);margin:8px 0 0}
 @media(max-width:760px){.council-quality ul{grid-template-columns:1fr}}
+
+.learning-universe-layout{display:grid;grid-template-columns:minmax(220px,.7fr) minmax(0,1.6fr);gap:16px;margin-top:20px}
+.learning-path-controls,.learning-lesson,.frontier-workbench{padding:20px;border:1px solid var(--line);background:linear-gradient(145deg,#111827,#0b111a);min-width:0}
+.learning-path-controls{display:grid;align-content:start;gap:14px}
+.learning-path-controls label,.frontier-form-grid label{display:grid;gap:7px;color:#aab7c6;font:9px var(--mono);letter-spacing:.08em}
+.learning-path-controls select,.frontier-form-grid input,.frontier-form-grid textarea{width:100%;min-width:0;padding:12px;border:1px solid var(--line);background:#080e17;color:var(--text);font:12px var(--sans);letter-spacing:normal}
+.learning-path-overview{font-size:11px;line-height:1.7;color:var(--muted)}
+.learning-lesson h3{font-size:20px;margin:0 0 10px}
+.learning-lesson h4{font:10px var(--mono);letter-spacing:.08em;color:var(--cyan);margin:18px 0 7px}
+.learning-lesson p,.learning-lesson li{font-size:12px;line-height:1.75;color:#c1cbd7}
+.learning-lesson ul,.learning-lesson ol{padding-left:20px}
+.learning-quiz{padding:14px;border:1px solid var(--line);margin-top:16px}
+.learning-quiz label{display:flex;gap:8px;align-items:flex-start;margin:10px 0;font-size:11px;line-height:1.6;color:#c1cbd7}
+.learning-quiz button{margin-top:10px}
+.learning-feedback{font-size:11px;line-height:1.6;margin-top:10px;color:var(--cyan)}
+.frontier-workbench{margin-top:24px}
+.frontier-workbench h3{font-size:20px;margin:8px 0}
+.frontier-workbench>p{font-size:11px;line-height:1.7;color:var(--muted);max-width:900px}
+.frontier-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.frontier-form-grid textarea{resize:vertical;line-height:1.6}
+.frontier-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
+.frontier-preview{margin-top:14px;padding:14px;border:1px solid var(--line);background:#ffffff04;overflow-wrap:anywhere}
+@media(max-width:760px){.learning-universe-layout,.frontier-form-grid{grid-template-columns:1fr}.learning-path-controls{position:static}}
