@@ -1,6 +1,6 @@
 import { TECHNOLOGY_FIELDS } from "./scripts/lib/technology-catalog.mjs";
 import { getLearningPath, LEARNING_LEVELS, validateLearningPaths } from "./scripts/lib/learning-paths.mjs";
-import { assessFrontierReadiness, createFrontierRecord, recordEvidenceReview, recordHumanNoveltyReview } from "./scripts/lib/discovery-frontier.mjs";
+import { assessFrontierReadiness, createFrontierRecord, recordEvidenceReview, recordHumanNoveltyReview, validateFrontierRecord } from "./scripts/lib/discovery-frontier.mjs";
 
 const $ = id => document.getElementById(id);
 const safeText = value => typeof value === "string" ? value.trim() : "";
@@ -94,11 +94,11 @@ function readFrontierRecords() {
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed) || parsed.length > FRONTIER_RECORD_LIMIT) return [];
-    return parsed.filter(item => item && item.record && item.readiness &&
-      item.record.schemaVersion === "1.0.0" &&
-      typeof item.record.recordId === "string" &&
-      item.record.noveltyAssessment?.status &&
-      Array.isArray(item.record.evidence));
+    return parsed.filter(item => item && validateFrontierRecord(item.record)).map(item => ({
+      record: item.record,
+      readiness: assessFrontierReadiness(item.record),
+      savedAt: typeof item.savedAt === "string" ? item.savedAt : ""
+    }));
   } catch {
     return [];
   }
@@ -221,7 +221,7 @@ function initFrontier() {
       if (hasProtocol && [databases, query, dateRange, inclusion, exclusion].some(value => !value)) {
         throw new Error("Complete all five search protocol fields, or leave all five empty.");
       }
-      if (hasProtocol && !sourceTitle) {
+      if (hasProtocol && evidence.length === 0) {
         throw new Error("Attach at least one inspected source when recording a literature search.");
       }
       const searchProtocol = hasProtocol ? {
@@ -270,7 +270,6 @@ function initFrontier() {
             !item.record.recordId || !item.record.schemaVersion ||
             !["NOT_ASSESSED", "PRIOR_WORK_FOUND", "NO_MATCH_IN_SEARCH_SCOPE", "INCONCLUSIVE", "EXPERT_REVIEW_REQUIRED"].includes(item.record.noveltyAssessment?.status) ||
             !Array.isArray(item.record.evidence)) throw new Error("Backup contains an invalid research record.");
-        const { validateFrontierRecord } = await import("./scripts/lib/discovery-frontier.mjs");
         if (!validateFrontierRecord(item.record)) throw new Error("Backup contains a record that failed validation.");
         valid.push({ record: item.record, readiness: assessFrontierReadiness(item.record), savedAt: item.savedAt || new Date().toISOString() });
       }
