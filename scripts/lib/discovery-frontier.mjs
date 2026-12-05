@@ -89,6 +89,7 @@ export function validateFrontierRecord(record) {
       !uniqueStrings(record.context, 20, 1000) ||
       !Array.isArray(record.evidence) || record.evidence.length > 100 ||
       !record.evidence.every(validEvidence) ||
+      new Set(record.evidence.map(item => item.url)).size !== record.evidence.length ||
       !record.noveltyAssessment ||
       record.noveltyAssessment.status !== "NOT_ASSESSED" &&
         !["PRIOR_WORK_FOUND", "NO_MATCH_IN_SEARCH_SCOPE", "INCONCLUSIVE", "EXPERT_REVIEW_REQUIRED"].includes(record.noveltyAssessment.status) ||
@@ -140,7 +141,7 @@ export function assessFrontierReadiness(record) {
   if (record.evidence.length === 0) {
     missing.push("Attach source records inspected during the search.");
   }
-  if (record.evidence.some(item => item.reviewStatus === "UNREVIEWED")) {
+  if (record.evidence.some(item => !["METHOD_REVIEWED", "INDEPENDENTLY_REPLICATED"].includes(item.reviewStatus))) {
     missing.push("Review the methods and relevance of every attached source.");
   }
   const ready = missing.length === 0;
@@ -191,6 +192,9 @@ export function recordHumanNoveltyReview(record, {
   notes
 } = {}) {
   if (!validateFrontierRecord(record)) throw new TypeError("A valid frontier record is required.");
+  if (!assessFrontierReadiness(record).readyForHumanReview) {
+    throw new TypeError("Complete the documented search protocol and method-review every attached source before recording a novelty outcome.");
+  }
   if (!FRONTIER_REVIEW_OUTCOMES.includes(outcome) ||
       !text(reviewer, 2, 160) ||
       !isoDate(reviewedAt) ||
