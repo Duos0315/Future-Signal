@@ -85,6 +85,53 @@ function initLearning() {
 
 let activeFrontierRecord = null;
 let activeFrontierReadiness = null;
+const FRONTIER_STORAGE_KEY = "future-signal.frontier-records.v1";
+const FRONTIER_RECORD_LIMIT = 100;
+
+function readFrontierRecords() {
+  try {
+    const raw = localStorage.getItem(FRONTIER_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed) || parsed.length > FRONTIER_RECORD_LIMIT) return [];
+    return parsed.filter(item => item && item.record && item.readiness &&
+      item.record.schemaVersion === "1.0.0" &&
+      typeof item.record.recordId === "string" &&
+      item.record.noveltyAssessment?.status &&
+      Array.isArray(item.record.evidence));
+  } catch {
+    return [];
+  }
+}
+
+function saveFrontierRecord(record, readiness) {
+  const records = readFrontierRecords().filter(item => item.record.recordId !== record.recordId);
+  records.unshift({ record, readiness, savedAt: new Date().toISOString() });
+  localStorage.setItem(FRONTIER_STORAGE_KEY, JSON.stringify(records.slice(0, FRONTIER_RECORD_LIMIT)));
+  renderFrontierHistory();
+}
+
+function renderFrontierHistory(selectedId = activeFrontierRecord?.recordId || "") {
+  const select = $("frontier-record-history");
+  if (!select) return;
+  const records = readFrontierRecords();
+  select.replaceChildren();
+  if (!records.length) {
+    const option = document.createElement("option");
+    option.value = "";
+    option.textContent = "No saved records yet";
+    select.append(option);
+    return;
+  }
+  for (const item of records) {
+    const option = document.createElement("option");
+    option.value = item.record.recordId;
+    option.textContent = item.record.fieldId.toUpperCase() + " · " +
+      item.record.question.slice(0, 76) + " · " + item.record.noveltyAssessment.status;
+    select.append(option);
+  }
+  select.value = records.some(item => item.record.recordId === selectedId) ? selectedId : records[0].record.recordId;
+}
 
 function renderFrontierRecord() {
   const preview = $("frontier-preview");
@@ -106,6 +153,11 @@ function renderFrontierRecord() {
     ". This assessment is limited to the written search scope.";
   $("frontier-status").textContent = "Record updated locally. Novelty: " + record.noveltyAssessment.status +
     "; " + readiness.status + ".";
+  try {
+    saveFrontierRecord(record, readiness);
+  } catch {
+    $("frontier-status").textContent += " Browser storage is unavailable or full; export the JSON as a backup.";
+  }
 }
 
 function exportActiveFrontier() {
@@ -144,6 +196,12 @@ function initFrontier() {
         evidence = [{ title: sourceTitle, url: url.href, reviewStatus: "UNREVIEWED" }];
       }
       const hasProtocol = [databases, query, dateRange, inclusion, exclusion].some(Boolean);
+      if (hasProtocol && [databases, query, dateRange, inclusion, exclusion].some(value => !value)) {
+        throw new Error("Complete all five search protocol fields, or leave all five empty.");
+      }
+      if (hasProtocol && !sourceTitle) {
+        throw new Error("Attach at least one inspected source when recording a literature search.");
+      }
       const searchProtocol = hasProtocol ? {
         databases, query, searchedAt: new Date().toISOString(), dateRange,
         inclusionCriteria: inclusion ? [inclusion] : [],
@@ -164,6 +222,15 @@ function initFrontier() {
       preview.hidden = true;
       status.textContent = error.message || "Could not create the research record.";
     }
+  });
+
+  renderFrontierHistory();
+  $("frontier-record-history").addEventListener("change", () => {
+    const found = readFrontierRecords().find(item => item.record.recordId === $("frontier-record-history").value);
+    if (!found) return;
+    activeFrontierRecord = found.record;
+    activeFrontierReadiness = assessFrontierReadiness(activeFrontierRecord);
+    renderFrontierRecord();
   });
 
   $("review-frontier-evidence").addEventListener("click", () => {
