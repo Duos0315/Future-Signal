@@ -1,6 +1,51 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "items": [
+    {
+      "date": "2026-12-08",
+      "id": "FS-20261208",
+      "domain": "SPACE + AGRICULTURE",
+      "family": "energy",
+      "world": {
+        "version": 1,
+        "cycle": "2026-12-08",
+        "biome": "OCEANIC NETWORKS",
+        "anomaly": "Distributed route discovery",
+        "modifier": {
+          "parameter": "pressure",
+          "delta": -5,
+          "label": "Distributed route discovery",
+          "description": "A new connection lowers the default pressure setting."
+        }
+      },
+      "title": "Find the tipping point in closed-loop habitats",
+      "hook": "Many systems change gradually until one threshold causes a disproportionate shift. This prompt asks where that threshold might be.",
+      "experiment": "Represent one limiting habitat resource as a bounded reserve. Vary storage capacity, replenishment and demand volatility; measure how often demand is fully served and how much reserve remains.",
+      "variables": [
+        "single-resource storage capacity",
+        "replenishment rate",
+        "resource demand volatility"
+      ],
+      "question": "Which resource becomes the first bottleneck in a sealed habitat?",
+      "caveat": "One-resource proxy only; it does not couple water, nutrients, energy, crop growth, crew health or habitat safety.",
+      "lenses": [
+        {
+          "role": "Systems mapper",
+          "task": "Map the system boundary, key components, feedback loops and possible bottlenecks."
+        },
+        {
+          "role": "Skeptic",
+          "task": "State one observation that would weaken this hypothesis. Identify a competing explanation."
+        },
+        {
+          "role": "Experimentalist",
+          "task": "Choose a control condition, change one variable, and define a measurable outcome before running the test."
+        }
+      ],
+      "generated_by": "FUTURE//SIGNAL deterministic rules engine",
+      "model": "rules-v4",
+      "status": "hypothesis-prompt"
+    },
     {
       "date": "2026-12-07",
       "id": "FS-20261207",
