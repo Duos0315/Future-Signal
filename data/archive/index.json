@@ -1,6 +1,51 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "items": [
+    {
+      "date": "2026-12-09",
+      "id": "FS-20261209",
+      "domain": "ROBOTICS + ECOLOGY",
+      "family": "swarm",
+      "world": {
+        "version": 1,
+        "cycle": "2026-12-09",
+        "biome": "MACHINE ECOLOGIES",
+        "anomaly": "Feedback loop amplification",
+        "modifier": {
+          "parameter": "pressure",
+          "delta": 10,
+          "label": "Feedback loop amplification",
+          "description": "Amplified feedback raises the default pressure setting."
+        }
+      },
+      "title": "Find the tipping point in swarm robotics",
+      "hook": "Many systems change gradually until one threshold causes a disproportionate shift. This prompt asks where that threshold might be.",
+      "experiment": "Deploy simple agents across a synthetic grid. Vary agent count, local exploration bias and blocked regions; measure the reachable area explored after a fixed number of steps.",
+      "variables": [
+        "agent count",
+        "local exploration bias",
+        "obstacle density"
+      ],
+      "question": "How do local agents explore a shared environment without central coordination?",
+      "caveat": "A simplified grid-search model; it does not reproduce ant behavior or validate a robot deployment.",
+      "lenses": [
+        {
+          "role": "Systems mapper",
+          "task": "Map the system boundary, key components, feedback loops and possible bottlenecks."
+        },
+        {
+          "role": "Skeptic",
+          "task": "State one observation that would weaken this hypothesis. Identify a competing explanation."
+        },
+        {
+          "role": "Experimentalist",
+          "task": "Choose a control condition, change one variable, and define a measurable outcome before running the test."
+        }
+      ],
+      "generated_by": "FUTURE//SIGNAL deterministic rules engine",
+      "model": "rules-v4",
+      "status": "hypothesis-prompt"
+    },
     {
       "date": "2026-12-08",
       "id": "FS-20261208",
