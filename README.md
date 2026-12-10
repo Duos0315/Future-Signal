@@ -106,6 +106,7 @@ npm run fetch:discoveries
 - `scripts/browser-smoke.mjs` — Chromium/Firefox/WebKit end-to-end smoke suite including mocked World Bank CSV/JSON exports, plus a Chromium axe-core WCAG A/AA gate blocking critical/serious violations (run in pull-request CI)
 - `scripts/lib/discovery-network.mjs` — typed graph builder for explicit field, archive, research-record and source relationships
 - `docs/LEARNING_UNIVERSE.md`, `docs/DISCOVERY_FRONTIER.md` — learning levels, research protocol and review boundaries
+- `docs/ACCESSIBILITY_AUDIT.md` — automated accessibility coverage and manual WCAG release checklist
 - `docs/TECHNOLOGY_UNIVERSE.md` — technology atlas and graph semantics
 - `docs/DISCOVERY_FEEDS.md` — source ingestion and review policy
 - `docs/AGENT_EXCHANGE.md` — external agent interchange contract
