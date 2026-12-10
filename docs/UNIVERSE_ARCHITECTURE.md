@@ -44,7 +44,7 @@ Core loop: **Explore a field → inspect evidence → identify a gap → frame a
 
 ## GitHub Free architecture
 
-GitHub Pages currently serves static HTML, CSS and JavaScript. GitHub Actions runs scheduled generation, public-feed refresh and tests. JSON files preserve public daily history and discovery leads. Browser modules execute simulations locally. GitHub Issues provide a human-reviewed contribution path. The current deployment does not require a paid API, paid backend or always-on server; these are implementation choices, not permanent product restrictions. Optional providers and hosted services require separate architecture, cost, privacy, security, reliability and licensing review.
+GitHub Pages currently serves the static HTML, CSS and JavaScript experience. GitHub Actions runs scheduled generation, public-feed refresh and tests. JSON files preserve public daily history and discovery leads. Browser modules execute simulations locally. GitHub Issues provide a human-reviewed contribution path. The architecture remains extensible to optional AI/LLM providers, public or commercial APIs, hosted services and future backends. Each integration requires separate architecture, cost, privacy, security, reliability, licensing and human-oversight review. GitHub Pages is a supported deployment profile, not a permanent product constraint.
 
 ## Honest boundaries
 
