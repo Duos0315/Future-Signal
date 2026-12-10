@@ -44,7 +44,7 @@ The three simulation families are simplified synthetic teaching models. They are
 
 - Static HTML, CSS and JavaScript frontend hosted by GitHub Pages.
 - GitHub Actions for scheduled signal generation, source-feed refresh and regression tests.
-- The current public deployment is static and does not require an LLM, paid API, paid backend, database or always-on server. These describe today's implementation, not permanent product restrictions; optional AI/LLM providers, paid APIs and hosted services may be evaluated later with explicit architecture, cost, privacy, security, reliability, licensing and human-oversight review.
+- FUTURE//SIGNAL has an extensible integration architecture: AI/LLM providers, public or commercial APIs, hosted services and local deterministic capabilities can be evaluated and integrated as the product evolves. Each integration must pass architecture, cost, privacy, security, reliability, licensing and human-oversight review. GitHub Pages remains a supported low-cost deployment profile, not a product-wide limitation.
 - Research simulations run locally in the visitor's browser.
 - Personal progression, saved signals and evidence entries are browser-local; there is no account, cloud sync or multiplayer state.
 - External agent exchange is file-based JSON. No external agent is called automatically and imported results are not auto-published.
