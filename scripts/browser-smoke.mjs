@@ -126,6 +126,10 @@ try {
   await page.locator("#load-worldbank-data").click();
   await page.waitForFunction(() => document.querySelector("#data-status")?.textContent.includes("Source retrieved"));
   assert.equal(await page.locator("#data-table tbody tr").count(), 3, "World Bank observations, including missing years, must render");
+  assert.equal(await page.locator(".data-table-wrap").getAttribute("tabindex"), "0", "scrollable data table must be keyboard focusable");
+  await page.locator(".data-table-wrap").focus();
+  assert.equal(await page.evaluate(() => document.activeElement?.classList.contains("data-table-wrap")), true, "scrollable data table must receive keyboard focus");
+  await page.keyboard.press("ArrowRight");
   const worldCsvPromise = page.waitForEvent("download");
   await page.locator("#export-data-csv").click();
   const worldCsv = await worldCsvPromise;
