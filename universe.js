@@ -49,9 +49,9 @@ $("world-missions-board").addEventListener("click",e=>{const b=e.target.closest(
 $("blueprint-list").addEventListener("click",e=>{const link=e.target.closest("[data-link-module]");if(link){connectBlueprint(link.dataset.linkModule);return;}const add=e.target.closest("[data-add-module]");if(add){addModule(add.dataset.addModule);return;}const b=e.target.closest("[data-test]");if(b)testBlueprint(b.dataset.test);});
 $("import-world-file").addEventListener("change",function(event){
  const file=event.target.files&&event.target.files[0];if(!file)return;
+ if(file.size>1_000_000){$("evidence-feedback").textContent="World backup exceeds the 1 MB import limit.";event.target.value="";return;}
  file.text().then(function(raw){
   try{
-   if(file.size>1_000_000)throw new Error("World backup exceeds the 1 MB import limit.");
    const data=JSON.parse(raw),checked=validateWorldBackup(data);
    if(!checked.valid)throw new Error(checked.error);
    const incoming=normalizeWorldState(data.world,{today,catalog,achievementIds:ARCADE_ACHIEVEMENTS.map(item=>item.id),missionIds:missions.map(item=>item[0])});
