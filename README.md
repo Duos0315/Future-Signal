@@ -44,7 +44,7 @@ The three simulation families are simplified synthetic teaching models. They are
 
 - Static HTML, CSS and JavaScript frontend hosted by GitHub Pages.
 - GitHub Actions for scheduled signal generation, source-feed refresh and regression tests.
-- The current public deployment is static and does not require paid services, an LLM, a paid backend or an always-on server. Optional future integrations must be explicitly documented, permissioned and compatible with the project's cost and privacy goals.
+- The current public deployment is static and does not require an LLM, paid API, paid backend, database or always-on server. These describe today's implementation, not permanent product restrictions; optional AI/LLM providers, paid APIs and hosted services may be evaluated later with explicit architecture, cost, privacy, security, reliability, licensing and human-oversight review.
 - Research simulations run locally in the visitor's browser.
 - Personal progression, saved signals and evidence entries are browser-local; there is no account, cloud sync or multiplayer state.
 - External agent exchange is file-based JSON. No external agent is called automatically and imported results are not auto-published.
