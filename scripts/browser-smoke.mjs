@@ -196,7 +196,7 @@ try {
   assert.match(worldBackup.suggestedFilename(), /^future-signal-world-.*\.json$/i);
   const importedWorld = JSON.parse(await readFile(await worldBackup.path(), "utf8"));
   importedWorld.world.events = [null, { date: "2026-12-10", text: "Validated import fixture" }];
-  importedWorld.world.agentReports = [{ signalId: "FS-IMPORT-001", outputs: [null, { name: "NOVA", title: "Scout", text: "Safe imported report" }] }];
+  importedWorld.world.agentReports = [{ signalId: await page.evaluate(() => window.FUTURE_SIGNAL_CURRENT.id), outputs: [null, { name: "NOVA", title: "Scout", text: "Safe imported report" }] }];
   await page.locator("#import-world-file").setInputFiles({
     name: "world-backup.json", mimeType: "application/json",
     buffer: Buffer.from(JSON.stringify(importedWorld))
