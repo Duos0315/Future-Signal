@@ -46,6 +46,7 @@ jobs:
           node --check scripts/lib/discovery-feeds.mjs
           node --check scripts/lib/discovery-frontier.mjs
           node --check scripts/lib/learning-paths.mjs
+          node --check scripts/lib/world-state.mjs
           node --check learning-frontier.js
       - name: Run regression suite
         run: npm test
