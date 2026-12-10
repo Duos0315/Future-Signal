@@ -38,8 +38,11 @@ export function normalizeWorldState(raw, { today, catalog, achievementIds, missi
     const definitions = catalog[blueprint.type];
     const seen = new Set();
     const components = blueprint.components.slice(0, 12).flatMap((item, index) => {
-      const moduleId = item && definitions.some(def => def.id === item.moduleId) ? item.moduleId : null;
-      const instanceId = item && safeId(item.instanceId) ? item.instanceId : "mod-" + index;
+      const legacy = typeof item === "string";
+      const moduleId = legacy
+        ? definitions.find(def => def.label === item)?.id
+        : item && definitions.some(def => def.id === item.moduleId) ? item.moduleId : null;
+      const instanceId = !legacy && item && safeId(item.instanceId) ? item.instanceId : "mod-" + index;
       if (!moduleId || seen.has(instanceId)) return [];
       seen.add(instanceId);
       return [{ instanceId, moduleId }];
