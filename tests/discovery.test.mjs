@@ -365,7 +365,7 @@ test("daily workflow verifies code pushes without publishing extra daily signals
  for(const path of ["app.js","universe.js","data-explorer.js","technology-universe.js","research-notebook.js","styles.css","index.html"])assert.ok(workflow.includes('"'+path+'"'),"missing workflow path filter for "+path);
  assert.ok(workflow.includes("node-version: 22"),"daily workflow must use the supported Node 22 runtime");
  assert.ok(discoveryWorkflow.includes("node-version: 22"),"discovery workflow must use the same Node 22 runtime");
- assert.equal((workflow.match(/if: github.event_name == 'schedule' \\|\\| github.event_name == 'workflow_dispatch'/g)||[]).length,2,"generation and publication must run only on schedule or manual dispatch");
+ assert.equal(workflow.split("if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'").length-1,2,"generation and publication must run only on schedule or manual dispatch");
  assert.ok(workflow.includes("Run automated regression tests"),"daily workflow must run the regression suite before generation");
 });
 
