@@ -311,3 +311,5 @@ input[type=range]{accent-color:#c7ff57}
 .frontier-review-panel button{margin-top:12px}
 .frontier-review-panel input:focus-visible,.frontier-review-panel textarea:focus-visible,.frontier-review-panel select:focus-visible,.frontier-review-panel button:focus-visible,.frontier-record-toolbar select:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 @media(max-width:760px){.frontier-record-toolbar{align-items:stretch}.frontier-record-toolbar label,.frontier-record-toolbar select{width:100%;min-width:0}}
+
+.data-table-wrap:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
