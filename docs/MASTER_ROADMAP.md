@@ -154,7 +154,7 @@ These are bounded static-site capabilities, not autonomous scientific discovery.
 
 ## Current verified baseline
 
-The current main branch contains:
+The current `main` branch plus the proposed PR #27 release candidate contains the following baseline (PR #27 items are not live on Pages until merged):
 - Static HTML/CSS/JavaScript frontend.
 - Searchable nine-field Technology Atlas and interactive conceptual cross-field graph, with typed research-record and source links in the Discovery Network.
 - Frontier research prompts, with no unsupported originality claims.
