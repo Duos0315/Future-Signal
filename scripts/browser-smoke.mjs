@@ -45,8 +45,24 @@ const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, acc
 const pageErrors = [];
 page.on("pageerror", error => pageErrors.push(error.message));
 
+async function auditAccessibility(label) {
+  if (browserName !== "chromium") return;
+  const audit = await page.evaluate(async () => {
+    const result = await axe.run(document, {
+      runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }
+    });
+    return result.violations.map(({ id, impact, help, nodes }) => ({
+      id, impact, help, targets: nodes.map(node => node.target)
+    }));
+  });
+  const blocking = audit.filter(item => item.impact === "critical" || item.impact === "serious");
+  process.stdout.write("Accessibility audit (" + label + ", Chromium WCAG 2.0/2.1/2.2 A/AA): " + JSON.stringify(audit) + "\\n");
+  assert.equal(blocking.length, 0, "no critical or serious accessibility violations in state: " + label);
+}
+
 try {
   await page.goto("http://127.0.0.1:" + address.port + "/", { waitUntil: "domcontentloaded" });
+  if (browserName === "chromium") await page.addScriptTag({ path: resolve(root, "node_modules/axe-core/axe.min.js") });
   await page.locator("#technology-network .technology-node").first().waitFor();
   await page.locator("#learning-field").selectOption("ai");
   await page.locator("#learning-level").selectOption("BEGINNER");
@@ -125,26 +141,14 @@ try {
   assert.equal(worldJsonRecord.provider, "The World Bank");
   assert.equal(worldJsonRecord.coverage.missing, 1);
   assert.equal(worldJsonRecord.observations.length, 3);
-  if (browserName === "chromium") {
-    await page.addScriptTag({ path: resolve(root, "node_modules/axe-core/axe.min.js") });
-    const audit = await page.evaluate(async () => {
-      const result = await axe.run(document, {
-        runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }
-      });
-      return result.violations.map(({ id, impact, help, nodes }) => ({
-        id, impact, help, targets: nodes.map(node => node.target)
-      }));
-    });
-    const blocking = audit.filter(item => item.impact === "critical" || item.impact === "serious");
-    process.stdout.write("Accessibility audit (Chromium, WCAG 2.0/2.1/2.2 A/AA): " + JSON.stringify(audit) + "\n");
-    assert.equal(blocking.length, 0, "automated accessibility audit must have no critical or serious violations");
-  }
+  await auditAccessibility("learning, frontier and data explorer state");
   assert.equal(await page.locator("#technology-network .technology-node").count(), 9, "all nine technology fields must render in the atlas graph");
 
   await page.locator("#run-council").click();
   await page.waitForFunction(() => document.querySelector("#council-quality")?.textContent.includes("STRUCTURE COMPLETE NOT VALIDATED"));
   assert.equal(await page.locator("#agent-council .agent-card").count(), 4, "all four specialists must produce handoffs");
   assert.ok((await page.locator("#world-achievements").innerText()).includes("Frontier Scout"), "council completion should unlock its local achievement");
+  await auditAccessibility("agent council and achievement state");
 
   await page.locator("#run-sim").click();
   await page.waitForFunction(() => document.querySelector("#run-status")?.textContent.includes("100 TRIALS COMPLETE"));
@@ -156,6 +160,7 @@ try {
   await page.locator("#export-experiment-json").click();
   const experimentJson = await jsonPromise;
   assert.match(experimentJson.suggestedFilename(), /\.json$/i, "experiment JSON must remain a separate JSON download");
+  await auditAccessibility("simulation results and export state");
 
   await page.locator("#research-field").selectOption("ai");
   await page.locator("#research-knowledge-state").selectOption("KNOWN_UNKNOWN");
@@ -188,6 +193,7 @@ try {
   await page.setViewportSize({ width: 390, height: 844 });
   assert.equal(await page.locator("#knowledge-map").isVisible(), false, "mobile uses the accessible text graph instead of a compressed canvas");
   assert.equal(await page.locator("#knowledge-graph-details").isVisible(), true, "mobile graph relationships remain readable");
+  await auditAccessibility("mobile reflow state");
 
   assert.deepEqual(pageErrors, [], "browser page must not emit uncaught JavaScript errors");
   process.stdout.write(`Browser smoke passed on ${browserName}: Technology Atlas, Agent Council, Mission Arcade, Simulation CSV/JSON, Research Notebook, backup import/export and mobile graph accessibility.\n`);
