@@ -8,9 +8,11 @@ FUTURE//SIGNAL is a static digital research and learning ecosystem designed for 
 
 - **Technology Universe:** searchable fields covering AI, robotics, quantum technologies, IoT, electronics, nanotechnology, energy and climate, space, and biotechnology. Each field includes subtopics, frontier questions, trusted starting points and curated conceptual links to adjacent fields.
 - **Discovery Network:** a typed research graph connecting curated technology fields, explicit archive classifications, browser-local research records and user-attached sources. Every edge has a named relationship type; no causal or evidence-strength link is inferred.
+- **Learning Universe:** structured Beginner, Intermediate, Advanced and Expert learning paths across all nine fields, with plain-language explanations, worked examples, guided activities, research questions and knowledge checks. These checks are educational feedback, not certification.
+- **Discovery Frontier:** create research records with an explicit literature-search protocol, multiple source references, auditable human source-review declarations and a scoped novelty assessment. New records start as `NOT_ASSESSED`; no automated novelty detector or source authentication is claimed. Records are stored locally and can be exported/imported as JSON.
 - **Mission Arcade:** daily scan, prototype and discovery missions, local XP progression, eleven permanent achievements, named system blueprints and stress tests.
 - **Simulation Lab:** three deterministic browser-side teaching models — network resilience, swarm exploration and bounded-resource/energy resilience. Runs use seeded trials and support baseline comparisons, one-factor sensitivity analysis, CSV export, JSON reproducibility records and shareable setup URLs.
-- **Agent Collaboration:** four deterministic specialist roles — NOVA / Scout, ATLAS / Systems Architect, ECHO / Skeptic and FORGE / Builder — with structured frontier maps, system maps, falsification plans and controlled-test blueprints. A completeness gate checks research-plan structure, never scientific validity. These are rule-based software roles, not LLMs or autonomous external workers.
+- **Agent Collaboration:** four deterministic specialist roles — NOVA / Scout, ATLAS / Systems Architect, ECHO / Skeptic and FORGE / Builder — with structured frontier maps, system maps, falsification plans and controlled-test blueprints. A completeness gate checks research-plan structure, never scientific validity. The current implementation is rule-based; optional AI-backed capabilities may be evaluated separately with explicit provenance, human oversight and safeguards.
 - **Daily Discoveries:** scheduled collection of source-linked RSS/Atom research leads from selected arXiv, NASA and NIST feeds. Feed items are unreviewed leads, not verified discoveries; preprints may not be peer reviewed.
 - **Agent Export:** versioned JSON task and result schemas. Export a research task for an external agent, import a result for structural checks and human review. This is not a remote execution API or agent runtime.
 - **Research provenance contract:** separate knowledge states (established, known unknown, unmapped, potential unexplored, anomaly), data states (observed, derived, imputed, synthetic, hypothetical, unknown) and evidence review states.
@@ -42,7 +44,7 @@ The three simulation families are simplified synthetic teaching models. They are
 
 - Static HTML, CSS and JavaScript frontend hosted by GitHub Pages.
 - GitHub Actions for scheduled signal generation, source-feed refresh and regression tests.
-- No LLMs, paid APIs, paid backend, database or always-on server.
+- FUTURE//SIGNAL has an extensible integration architecture: AI/LLM providers, public or commercial APIs, hosted services and local deterministic capabilities can be evaluated and integrated as the product evolves. Each integration must pass architecture, cost, privacy, security, reliability, licensing and human-oversight review. GitHub Pages remains a supported low-cost deployment profile, not a product-wide limitation.
 - Research simulations run locally in the visitor's browser.
 - Personal progression, saved signals and evidence entries are browser-local; there is no account, cloud sync or multiplayer state.
 - External agent exchange is file-based JSON. No external agent is called automatically and imported results are not auto-published.
@@ -92,6 +94,7 @@ npm run fetch:discoveries
 - `scripts/lib/agent-council.mjs` — sequential specialist handoffs, structured deliverables and a non-validation plan completeness gate
 - `scripts/lib/agent-exchange.mjs` — task/result validation contracts
 - `scripts/lib/research-status.mjs`, `scripts/lib/research-notebook.mjs`, `scripts/lib/series-analysis.mjs` and `schemas/research-record.v1.schema.json` — research provenance, validated multi-source notebook backups, annual trend analysis and knowledge/data/evidence states
+- `scripts/lib/discovery-frontier.mjs`, `scripts/lib/learning-paths.mjs`, `learning-frontier.js` — frontier research records, human review gates, local backup/restore and structured learning content
 - `scripts/lib/discovery-feeds.mjs`, `scripts/fetch-discoveries.mjs` — public RSS/Atom ingestion
 - `scripts/lib/csv.mjs` — CSV-safe export serialization
 - `scripts/lib/worldbank.mjs` — World Bank Indicators API v2 adapter
@@ -102,6 +105,8 @@ npm run fetch:discoveries
 - `tests/` — zero-dependency Node.js regression tests
 - `scripts/browser-smoke.mjs` — Chromium/Firefox/WebKit end-to-end smoke suite including mocked World Bank CSV/JSON exports, plus a Chromium axe-core WCAG A/AA gate blocking critical/serious violations (run in pull-request CI)
 - `scripts/lib/discovery-network.mjs` — typed graph builder for explicit field, archive, research-record and source relationships
+- `docs/LEARNING_UNIVERSE.md`, `docs/DISCOVERY_FRONTIER.md` — learning levels, research protocol and review boundaries
+- `docs/ACCESSIBILITY_AUDIT.md` — automated accessibility coverage and manual WCAG release checklist
 - `docs/TECHNOLOGY_UNIVERSE.md` — technology atlas and graph semantics
 - `docs/DISCOVERY_FEEDS.md` — source ingestion and review policy
 - `docs/AGENT_EXCHANGE.md` — external agent interchange contract

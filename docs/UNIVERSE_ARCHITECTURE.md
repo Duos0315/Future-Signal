@@ -18,6 +18,8 @@ Core loop: **Explore a field → inspect evidence → identify a gap → frame a
 8. **Agent interchange:** versioned JSON task/result schemas for file-based exchange with external tools and agents.
 9. **Research Notebook:** browser-local, schema-validated records that require provenance appropriate to observed, derived, imputed, synthetic, hypothetical or unknown data classes; multiple HTTPS sources and validated JSON backup/restore are supported.
 10. **Data intelligence:** descriptive annual trend summaries, missing-year coverage, linear slope and accessible trend visualization for World Bank series.
+11. **Learning Universe:** four progressive learning levels across the nine curated technology fields, with plain-language explanations, worked examples, guided activities, research questions and knowledge checks. Quiz feedback is not certification.
+12. **Discovery Frontier:** versioned research records with a complete search protocol, multiple HTTPS references, declared source-review states and scoped human novelty outcomes. Readiness means a process record is complete for human review; it does not prove novelty, source authenticity or scientific validity.
 
 ## Implemented interfaces and modules
 
@@ -31,6 +33,8 @@ Core loop: **Explore a field → inspect evidence → identify a gap → frame a
 - scripts/lib/agent-council.mjs — sequential handoffs, structured role deliverables and plan-completeness checks.
 - scripts/lib/research-status.mjs and schemas/research-record.v1.schema.json — provenance-aware research record contract.
 - research-notebook.js — local research record creation, validation and JSON backup.
+- scripts/lib/learning-paths.mjs and learning-frontier.js — curated four-level lessons and browser learning/Discovery Frontier interface.
+- scripts/lib/discovery-frontier.mjs — versioned frontier record contract, search readiness gate, evidence review declarations and scoped human novelty review.
 - scripts/lib/series-analysis.mjs — deterministic descriptive annual trend and missingness analysis.
 - scripts/lib/discovery-feeds.mjs and scripts/fetch-discoveries.mjs — bounded RSS/Atom ingestion and snapshot generation.
 - scripts/lib/agent-exchange.mjs and schemas/ — task/result contracts and validation.
@@ -40,7 +44,7 @@ Core loop: **Explore a field → inspect evidence → identify a gap → frame a
 
 ## GitHub Free architecture
 
-GitHub Pages serves static HTML, CSS and JavaScript. GitHub Actions runs scheduled generation, public-feed refresh and tests. JSON files preserve public daily history and discovery leads. Browser modules execute simulations locally. GitHub Issues provide a human-reviewed contribution path. No paid API, paid backend or always-on server is required.
+GitHub Pages currently serves the static HTML, CSS and JavaScript experience. GitHub Actions runs scheduled generation, public-feed refresh and tests. JSON files preserve public daily history and discovery leads. Browser modules execute simulations locally. GitHub Issues provide a human-reviewed contribution path. The architecture remains extensible to optional AI/LLM providers, public or commercial APIs, hosted services and future backends. Each integration requires separate architecture, cost, privacy, security, reliability, licensing and human-oversight review. GitHub Pages is a supported deployment profile, not a permanent product constraint.
 
 ## Honest boundaries
 
@@ -61,7 +65,7 @@ GitHub Pages serves static HTML, CSS and JavaScript. GitHub Actions runs schedul
 
 Observed, derived, imputed, synthetic, hypothetical and unknown records must remain distinguishable. Every future dataset adapter must preserve source identity, source URL, retrieval time, period, geography, units, missingness and licensing context. Synthetic and hypothetical data must never be merged invisibly with observed measurements.
 
-The current evidence ledger validates HTTPS URL format only. It does not authenticate a source, inspect paper contents or verify peer-review status. A separate versioned research-record contract defines knowledge, data and evidence states; it provides a safe schema foundation but is not yet a complete source-verification service.
+The Research Notebook validates HTTPS URL format and records user-declared evidence states; it does not authenticate a source, inspect paper contents or verify peer-review status. The Discovery Frontier adds a separate search-protocol and methods-review workflow. Its reviewer labels and review declarations are not identity-authenticated, and the platform does not independently verify source contents or replication. Both systems are provenance and review-recording tools, not source-verification services.
 
 ## Local state and compatibility
 
@@ -73,10 +77,10 @@ Personal progression, saved signals and user-submitted evidence are browser-loca
 - The Discovery Network reads those local records in the current browser only. It links records to their declared field and attached URLs; these are author-declared associations, not independently verified relationships.
 - Trend analysis is descriptive and does not forecast values, fill missing observations or establish causality.
 
-1. Add browser-level end-to-end tests for navigation, graph interactions, downloads, import validation and local storage.
+1. Expand browser journeys to Edge and additional keyboard-only and assistive-technology states; the current automated axe scan is clean but is not a manual WCAG audit.
 2. Validate the public feed workflow on GitHub Actions and monitor feed reliability.
 3. Expand source coverage with licensing, provenance and review metadata.
-4. Add literature-search coverage records before any novelty claim.
-5. Add domain-specific simulation models only with documented equations, calibration data and independent validation.
-6. Expand mission progression and learning paths without treating XP as evidence.
-7. Keep static hosting and zero-paid-service constraints unless a separately reviewed backend proposal is approved.
+4. Evaluate scholarly search-provider integrations only after coverage, licensing, cost and privacy review; retain human review for novelty outcomes.
+5. Add domain-specific simulation models only with documented equations, calibration data, benchmarks and independent validation.
+6. Expand learning content with subject-matter review; do not treat quiz scores or XP as evidence of competence.
+7. Preserve static hosting as the default while allowing optional integrations through separately reviewed architecture proposals.

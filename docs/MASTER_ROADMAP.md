@@ -19,7 +19,7 @@ FUTURE//SIGNAL is a decision-support and learning platform, not an oracle. A gen
 
 ## Engineering principles
 
-- Preserve the static GitHub Pages experience and zero-paid-service baseline until a separately reviewed architecture change is justified.
+- Preserve the static, low-cost GitHub Pages experience as the default deployment profile where practical. Optional AI/LLM capabilities, paid APIs and hosted services may be evaluated as future extensions, subject to explicit architecture, cost, privacy, security, reliability, licensing and safety review.
 - Keep model code deterministic where possible; record seed, model version and effective parameters.
 - Validate inputs at module boundaries; reject non-finite and structurally invalid values.
 - Keep synthetic outputs visibly distinct from measured observations.
@@ -81,6 +81,8 @@ FUTURE//SIGNAL is a decision-support and learning platform, not an oracle. A gen
 
 ### Phase 4 — Research and education
 
+**Current delivery:** PR #27 adds a four-level Learning Universe across all nine curated fields and a Discovery Frontier workflow for documented searches, multiple evidence references, user-declared methods reviews and scoped human novelty assessments. These capabilities are a learning/research workflow foundation, not a credentialing system or automated literature-review service.
+
 **Scope**
 - Guided research questions and experiment templates.
 - Shared beginner/intermediate/expert explanations.
@@ -106,6 +108,8 @@ FUTURE//SIGNAL is a decision-support and learning platform, not an oracle. A gen
 - Privacy, abuse and retention controls are documented.
 
 ### Phase 6 — AI-assisted research
+
+**Status:** Optional future capability. The current implementation is deterministic and does not require an LLM; this is not a permanent product prohibition.
 
 **Scope**
 - Optional AI assistance for literature discovery, hypothesis drafting and experiment configuration.
@@ -150,7 +154,7 @@ These are bounded static-site capabilities, not autonomous scientific discovery.
 
 ## Current verified baseline
 
-The current main branch contains:
+The current `main` branch plus the proposed PR #27 release candidate contains the following baseline (PR #27 items are not live on Pages until merged):
 - Static HTML/CSS/JavaScript frontend.
 - Searchable nine-field Technology Atlas and interactive conceptual cross-field graph, with typed research-record and source links in the Discovery Network.
 - Frontier research prompts, with no unsupported originality claims.
@@ -162,8 +166,11 @@ The current main branch contains:
 - Paired deterministic baseline/intervention comparisons and sensitivity analysis.
 - Browser-local universe progress, missions, blueprints, evidence entries and eleven permanent Mission Arcade achievements.
 - World Bank Indicators API v2 data explorer with CSV/JSON exports.
+- Learning Universe with Beginner, Intermediate, Advanced and Expert paths across all nine fields (PR #27 candidate).
+- Discovery Frontier with documented search protocol, multiple source references, human-declared methods review, scoped novelty assessment and local JSON backup/restore (PR #27 candidate).
 - GitHub Actions generation and regression workflow.
 - GitHub Issue Forms for proposals and bug reports.
+- PR #27 candidate regression verification: 92 Node tests passed; Chromium, Firefox and WebKit browser smoke suites passed; the initial interactive-page axe-core WCAG 2.0/2.1/2.2 A/AA scan reported zero violations. This is automated evidence, not a complete manual accessibility audit.
 
 The current platform does **not** provide a permanent backend, shared identity, multiplayer state, autonomous literature review, semantic novelty detection, validated real-world forecasts or independently verified discoveries. Feed records are source-linked leads until human review; the field graph is conceptual, not an empirical citation or causal graph. The repository is public but currently has no LICENSE file, so open-source reuse rights remain pending an owner-selected license.
 
