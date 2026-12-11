@@ -10,6 +10,7 @@ import {DISCOVERY_FEEDS,parseDiscoveryFeed,decodeXml,fetchDiscoveryFeeds,mergeDi
 import {parseResearchSources,validateResearchBackup,mergeResearchRecords} from "../scripts/lib/research-notebook.mjs";
 import {ARCADE_ACHIEVEMENTS,evaluateAchievements,getAchievementStatus} from "../scripts/lib/mission-arcade.mjs";
 import {buildDiscoveryNetwork} from "../scripts/lib/discovery-network.mjs";
+import {normalizeWorldState,validateWorldBackup} from "../scripts/lib/world-state.mjs";
 
 test("technology atlas has unique fields, topics, frontier prompts and HTTPS sources",()=>{
  assert.equal(validateTechnologyCatalog(),true);
@@ -359,9 +360,14 @@ test("unified discovery graph is connected to the app and local notebook lifecyc
 });
 
 
-test("daily verification workflow is triggered by every top-level browser module",async()=>{
+test("daily workflow verifies code pushes without publishing extra daily signals",async()=>{
  const workflow=await readFile(".github/workflows/daily-signal.yml","utf8");
+ const discoveryWorkflow=await readFile(".github/workflows/discoveries.yml","utf8");
  for(const path of ["app.js","universe.js","data-explorer.js","technology-universe.js","research-notebook.js","styles.css","index.html"])assert.ok(workflow.includes('"'+path+'"'),"missing workflow path filter for "+path);
+ assert.ok(workflow.includes("node-version: 22"),"daily workflow must use the supported Node 22 runtime");
+ assert.ok(discoveryWorkflow.includes("node-version: 22"),"discovery workflow must use the same Node 22 runtime");
+ assert.equal(workflow.split("if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'").length-1,2,"generation and publication must run only on schedule or manual dispatch");
+ assert.ok(workflow.includes("Run automated regression tests"),"daily workflow must run the regression suite before generation");
 });
 
 
@@ -407,4 +413,36 @@ test("browser smoke suite covers core flows and separate CSV/JSON downloads",asy
  assert.ok(smoke.includes("pageErrors"));
  assert.ok(workflow.includes("node scripts/browser-smoke.mjs"));
  assert.ok(workflow.includes("playwright@1.61.0"));
+});
+
+
+test("world backup validation rejects malformed and oversized imports",()=>{
+ const valid={product:"FUTURE//SIGNAL",schemaVersion:2,exportedAt:"2026-12-10T09:00:00.000Z",world:{xp:50,exportCount:1,blueprints:[],events:[],missions:[],evidence:[],agentReports:[],achievements:[]}};
+ assert.equal(validateWorldBackup(valid).valid,true);
+ assert.equal(validateWorldBackup({...valid,world:{...valid.world,events:Array(31).fill({})}}).valid,false);
+ assert.equal(validateWorldBackup({...valid,world:{...valid.world,xp:Infinity}}).valid,false);
+ assert.equal(validateWorldBackup({...valid,product:"OTHER"}).valid,false);
+});
+
+test("world state normalization safely drops malformed records and preserves valid bounded data",()=>{
+ const catalog={network:[{id:"node",label:"Node"},{id:"link",label:"Link"}]};
+ const state=normalizeWorldState({
+  xp:1e20,missionCycle:"2026-12-10",missions:["scan","unknown"],
+  blueprints:[{id:"BP-1",name:"Safe blueprint",type:"network",components:[{instanceId:"a",moduleId:"node"},{instanceId:"b",moduleId:"link"}],connections:[{from:"a",to:"b",relation:"depends-on"},{from:"a",to:"missing",relation:"cross-link"}],tests:999999,lastScore:120,lastDelta:-150},null],
+  events:[null,{date:"2026-12-10",text:"Valid event"},{date:4,text:"bad"}],
+  evidence:[{id:"EV-1",title:"Source",url:"https://example.org/paper",type:"preprint",relation:"supports",signalId:"FS-001"},{id:"EV-2",title:"Unsafe",url:"https://user:pass@example.org",type:"preprint",relation:"supports",signalId:"FS-001"}],
+  agentReports:[{signalId:"FS-001",outputs:[{name:"NOVA",title:"Scout",text:"Safe"},{name:"Broken"}]}],
+  achievements:["first-scan","unknown"],exportCount:2
+ },{today:"2026-12-10",catalog,achievementIds:["first-scan"],missionIds:["scan"]});
+ assert.equal(state.xp,1_000_000_000);
+ assert.deepEqual(state.missions,["scan"]);
+ assert.equal(state.blueprints.length,1);
+ assert.equal(state.blueprints[0].connections.length,1);
+ assert.equal(state.blueprints[0].tests,10000);
+ assert.equal(state.blueprints[0].lastScore,null);
+ assert.equal(state.blueprints[0].lastDelta,null);
+ assert.equal(state.events.length,1);
+ assert.equal(state.evidence.length,1);
+ assert.equal(state.agentReports[0].outputs.length,1);
+ assert.deepEqual(state.achievements,["first-scan"]);
 });

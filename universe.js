@@ -1,6 +1,7 @@
 import {runLab,compareLabs} from "./scripts/lib/labs.mjs";
 import {runSpecialistCouncil,evaluateCouncilCompleteness,SPECIALIST_ROLES as roles} from "./scripts/lib/agent-council.mjs";
 import {ARCADE_ACHIEVEMENTS,evaluateAchievements,getAchievementStatus} from "./scripts/lib/mission-arcade.mjs";
+import {normalizeWorldState,validateWorldBackup} from "./scripts/lib/world-state.mjs";
 const $=id=>document.getElementById(id),KEY="future-signal:universe:v2",today=new Date().toISOString().slice(0,10);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const missions=[["scan","Map the unknown","Run the specialist council and record a frontier scan.",30],["prototype","Build a future system","Create a blueprint and complete its first stress test.",45],["discover","Record an experiment result","Run a simulation and preserve its synthetic result and limitations.",35]];
@@ -13,7 +14,12 @@ ecosystem:[{id:"primary-producer",label:"Primary producer",kind:"production",res
 };
 const fresh=()=>({schemaVersion:2,missionCycle:today,xp:0,missions:[],blueprints:[],events:[],evidence:[],agentReports:[],achievements:[],exportCount:0});
 function normalizeComponents(type,items){const defs=catalog[type];if(!Array.isArray(items))items=defs.slice(0,2);return items.slice(0,12).map((item,i)=>{const legacy=typeof item==="string",moduleId=legacy?(defs.find(x=>x.label===item)||defs[0]).id:(defs.some(x=>x.id===item?.moduleId)?item.moduleId:defs[0].id);return{instanceId:typeof item?.instanceId==="string"?item.instanceId:"mod-"+i,moduleId};});}
-function loadState(){try{const raw=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem("future-signal:universe:v1")||"null")||{};return{...fresh(),...raw,schemaVersion:2,missionCycle:today,xp:Number.isFinite(raw.xp)?Math.max(0,raw.xp):0,missions:raw.missionCycle===today&&Array.isArray(raw.missions)?raw.missions.filter(x=>missions.some(m=>m[0]===x)):[],blueprints:Array.isArray(raw.blueprints)?raw.blueprints.filter(b=>b&&typeof b.id==="string"&&catalog[b.type]).slice(0,20).map(b=>{const components=normalizeComponents(b.type,b.components);return{...b,components,connections:Array.isArray(b.connections)?b.connections.filter(x=>x&&typeof x.from==="string"&&typeof x.to==="string"&&components.some(c=>c.instanceId===x.from)&&components.some(c=>c.instanceId===x.to)).slice(0,60):components.length>1?[{from:components[0].instanceId,to:components[1].instanceId,relation:"depends-on"}]:[],constraints:{moduleLimit:12,resourceBudget:24},tests:Number.isFinite(b.tests)?b.tests:0,lastScore:Number.isFinite(b.lastScore)?b.lastScore:null,lastDelta:Number.isFinite(b.lastDelta)?b.lastDelta:null};}):[],events:Array.isArray(raw.events)?raw.events.slice(0,30):[],evidence:Array.isArray(raw.evidence)?raw.evidence.filter(x=>x&&typeof x.title==="string"&&typeof x.url==="string"&&x.url.startsWith("https://")&&["peer-reviewed","dataset","preprint","technical-report","commentary"].includes(x.type)&&["supports","challenges","context"].includes(x.relation)&&typeof x.signalId==="string").slice(0,100):[],agentReports:Array.isArray(raw.agentReports)?raw.agentReports.slice(0,20):[],achievements:Array.isArray(raw.achievements)?[...new Set(raw.achievements.filter(x=>ARCADE_ACHIEVEMENTS.some(a=>a.id===x)))]:[],exportCount:Number.isSafeInteger(raw.exportCount)?Math.min(1000000,Math.max(0,raw.exportCount)):0};}catch{return fresh();}}
+function loadState(){
+ try{
+  const raw=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem("future-signal:universe:v1")||"null");
+  return normalizeWorldState(raw,{today,catalog,achievementIds:ARCADE_ACHIEVEMENTS.map(item=>item.id),missionIds:missions.map(item=>item[0])});
+ }catch{return normalizeWorldState(null,{today,catalog,achievementIds:ARCADE_ACHIEVEMENTS.map(item=>item.id),missionIds:missions.map(item=>item[0])});}
+}
 let state=loadState();
 const signal=()=>window.FUTURE_SIGNAL_CURRENT||{id:"FS-"+today,domain:"SYSTEMS + FUTURES",title:"What can we test?",question:"What can we test?",variables:[],experiment:"Define a test.",caveat:"Synthetic model only."};
 const stage=()=>state.xp>=500?"TRANSCENDENCE":state.xp>=300?"SINGULARITY":state.xp>=160?"EXPANSION":state.xp>=60?"AWAKENING":"GENESIS";
@@ -43,8 +49,15 @@ $("world-missions-board").addEventListener("click",e=>{const b=e.target.closest(
 $("blueprint-list").addEventListener("click",e=>{const link=e.target.closest("[data-link-module]");if(link){connectBlueprint(link.dataset.linkModule);return;}const add=e.target.closest("[data-add-module]");if(add){addModule(add.dataset.addModule);return;}const b=e.target.closest("[data-test]");if(b)testBlueprint(b.dataset.test);});
 $("import-world-file").addEventListener("change",function(event){
  const file=event.target.files&&event.target.files[0];if(!file)return;
+ if(file.size>1_000_000){$("evidence-feedback").textContent="World backup exceeds the 1 MB import limit.";event.target.value="";return;}
  file.text().then(function(raw){
-  try{const data=JSON.parse(raw),incoming=data.world;if(data.product!=="FUTURE//SIGNAL"||data.schemaVersion!==2||!incoming||!Array.isArray(incoming.blueprints)||!Array.isArray(incoming.events)||!Array.isArray(incoming.missions))throw new Error("This is not a compatible FUTURE//SIGNAL world export.");localStorage.setItem(KEY,JSON.stringify({...fresh(),...incoming,missionCycle:today}));state=loadState();$("evidence-feedback").textContent="World record imported. Browser-local progress has been restored.";render();}
+  try{
+   const data=JSON.parse(raw),checked=validateWorldBackup(data);
+   if(!checked.valid)throw new Error(checked.error);
+   const incoming=normalizeWorldState(data.world,{today,catalog,achievementIds:ARCADE_ACHIEVEMENTS.map(item=>item.id),missionIds:missions.map(item=>item[0])});
+   localStorage.setItem(KEY,JSON.stringify(incoming));state=loadState();
+   $("evidence-feedback").textContent="Validated world backup imported. Unsupported or malformed entries were safely skipped.";render();
+  }
   catch(err){$("evidence-feedback").textContent=err.message||"Could not import this world record.";}
  }).catch(function(){$("evidence-feedback").textContent="Could not read the selected world record."}).finally(function(){event.target.value="";});
 });

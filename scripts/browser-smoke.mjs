@@ -154,6 +154,7 @@ try {
   assert.ok((await page.locator("#world-achievements").innerText()).includes("Frontier Scout"), "council completion should unlock its local achievement");
   await auditAccessibility("agent council and achievement state");
 
+  assert.ok((await page.locator(".result-explanation-note").innerText()).includes("not a completion percentage"), "model result must explain that 100% is not completion");
   await page.locator("#run-sim").click();
   await page.waitForFunction(() => document.querySelector("#run-status")?.textContent.includes("100 TRIALS COMPLETE"));
   const csvPromise = page.waitForEvent("download");
@@ -193,6 +194,17 @@ try {
   await page.locator("#export-world").click();
   const worldBackup = await worldPromise;
   assert.match(worldBackup.suggestedFilename(), /^future-signal-world-.*\.json$/i);
+  const importedWorld = JSON.parse(await readFile(await worldBackup.path(), "utf8"));
+  importedWorld.world.events = [null, { date: "2026-12-10", text: "Validated import fixture" }];
+  importedWorld.world.agentReports = [{ signalId: await page.evaluate(() => window.FUTURE_SIGNAL_CURRENT.id), outputs: [null, { name: "NOVA", title: "Scout", text: "Safe imported report" }] }];
+  await page.locator("#import-world-file").setInputFiles({
+    name: "world-backup.json", mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(importedWorld))
+  });
+  await page.waitForFunction(() => document.querySelector("#evidence-feedback")?.textContent.includes("Validated world backup imported"));
+  assert.equal(await page.locator("#discovery-log .discovery-entry").count(), 1, "malformed event entries must be skipped safely");
+  assert.equal(await page.locator("#agent-council .agent-card").count(), 1, "malformed agent handoffs must be skipped safely");
+  assert.deepEqual(pageErrors, [], "malformed but structurally valid imported entries must not crash the UI");
 
   await page.setViewportSize({ width: 390, height: 844 });
   assert.equal(await page.locator("#knowledge-map").isVisible(), false, "mobile uses the accessible text graph instead of a compressed canvas");

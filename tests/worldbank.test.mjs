@@ -9,3 +9,12 @@ test("World Bank adapter reports HTTP and malformed response errors",async()=>{a
 test("indicator catalog contains only unique valid codes",()=>{const codes=INDICATOR_CATALOG.map(x=>x.code);assert.equal(new Set(codes).size,codes.length);assert.ok(codes.every(x=>/^[A-Z0-9]{2}(\.[A-Z0-9]+)+$/.test(x)));});
 
 test("World Bank adapter normalizes lowercase indicator codes",async()=>{const payload=[{page:1,pages:1,total:1},[{country:{id:"PAK",value:"Pakistan"},indicator:{id:"SP.POP.TOTL",value:"Population, total"},date:"2020",value:220000000}]];const record=await fetchWorldBankIndicator({indicator:"sp.pop.totl",fetchImpl:async()=>({ok:true,json:async()=>payload})});assert.equal(record.indicator.code,"SP.POP.TOTL");});
+
+
+test("World Bank requests always receive a bounded timeout signal",async()=>{
+ let requestOptions;
+ await fetchWorldBankIndicator({timeoutMs:5000,fetchImpl:async(_url,options)=>{requestOptions=options;return{ok:true,json:async()=>[{page:1,pages:1,total:0},[{country:{id:"PAK",value:"Pakistan"},indicator:{id:"SP.POP.TOTL",value:"Population"},date:"2020",value:1}]]};}});
+ assert.ok(requestOptions.signal);
+ assert.equal(requestOptions.signal.aborted,false);
+ await assert.rejects(()=>fetchWorldBankIndicator({timeoutMs:100,fetchImpl:async()=>({ok:true,json:async()=>[]})}),/timeoutMs must be/);
+});

@@ -22,11 +22,14 @@ export function buildWorldBankUrl({country="PAK",indicator="SP.POP.TOTL",startYe
  url.searchParams.set("format","json");url.searchParams.set("date",startYear+":"+endYear);url.searchParams.set("per_page","1000");url.searchParams.set("source",String(WORLD_BANK_SOURCE_ID));
  return url.href;
 }
-export async function fetchWorldBankIndicator({country="PAK",indicator="SP.POP.TOTL",startYear=2000,endYear=new Date().getUTCFullYear(),fetchImpl=globalThis.fetch,signal}={}){
+export async function fetchWorldBankIndicator({country="PAK",indicator="SP.POP.TOTL",startYear=2000,endYear=new Date().getUTCFullYear(),fetchImpl=globalThis.fetch,signal,timeoutMs=15000}={}){
  if(typeof fetchImpl!=="function")throw new TypeError("A Fetch-compatible function is required");
+ if(!Number.isInteger(timeoutMs)||timeoutMs<1000||timeoutMs>60000)throw new RangeError("timeoutMs must be an integer from 1000 to 60000");
  const seriesCode=String(indicator).trim().toUpperCase();
  const url=buildWorldBankUrl({country,indicator:seriesCode,startYear,endYear});
- const response=await fetchImpl(url,{headers:{Accept:"application/json"},signal});
+ const timeoutSignal=AbortSignal.timeout(timeoutMs);
+ const requestSignal=signal?AbortSignal.any([signal,timeoutSignal]):timeoutSignal;
+ const response=await fetchImpl(url,{headers:{Accept:"application/json"},signal:requestSignal});
  if(!response||response.ok!==true)throw new Error("World Bank request failed"+(response?.status?" (HTTP "+response.status+")":""));
  let payload;try{payload=await response.json();}catch{throw new Error("World Bank returned invalid JSON");}
  if(!Array.isArray(payload)||!payload[0]||!Array.isArray(payload[1]))throw new Error(payload?.[0]?.message?.[0]?.value||"World Bank response did not contain an indicator series");
