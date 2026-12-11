@@ -1,30 +1,30 @@
 {
-  "date": "2026-12-10",
-  "id": "FS-20261210",
-  "domain": "ASTRONOMY + COMPUTING",
-  "family": "swarm",
+  "date": "2026-12-11",
+  "id": "FS-20261211",
+  "domain": "NEUROSCIENCE + SOFTWARE",
+  "family": "network",
   "world": {
     "version": 1,
-    "cycle": "2026-12-10",
-    "biome": "NEON BIOSPHERE",
-    "anomaly": "Dormant network transmission",
+    "cycle": "2026-12-11",
+    "biome": "ORBITAL FRONTIER",
+    "anomaly": "Resource loop instability",
     "modifier": {
       "parameter": "pressure",
-      "delta": -5,
-      "label": "Dormant network transmission",
-      "description": "A calmer cycle reduces the default pressure setting."
+      "delta": 5,
+      "label": "Resource loop instability",
+      "description": "A volatile cycle raises the default pressure setting."
     }
   },
-  "title": "Find the tipping point in event detection",
+  "title": "Find the tipping point in neural plasticity",
   "hook": "Many systems change gradually until one threshold causes a disproportionate shift. This prompt asks where that threshold might be.",
-  "experiment": "Deploy simple agents across a synthetic observation grid. Vary agent count, local exploration bias and blocked regions; measure reachable area explored after a fixed number of steps.",
+  "experiment": "Represent software modules as a ring network with local dependencies. Remove modules at random and measure the largest surviving connected subsystem across repeated trials.",
   "variables": [
-    "agent count",
-    "local exploration bias",
-    "obstacle density"
+    "module count",
+    "dependency radius",
+    "module failure rate"
   ],
-  "question": "How does a distributed sensor swarm improve coverage when observations are incomplete?",
-  "caveat": "Synthetic search-coverage model; not an astronomical event detector or observation forecast.",
+  "question": "How does modular connectivity affect the resilience of adaptive software systems?",
+  "caveat": "A graph-resilience analogy; it does not model neural tissue or software adaptation.",
   "lenses": [
     {
       "role": "Systems mapper",
