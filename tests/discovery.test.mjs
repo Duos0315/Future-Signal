@@ -446,3 +446,19 @@ test("world state normalization safely drops malformed records and preserves val
  assert.equal(state.agentReports[0].outputs.length,1);
  assert.deepEqual(state.achievements,["first-scan"]);
 });
+
+
+test("agent exchange rejects credential-bearing URLs, malformed timestamps, oversized collections and undeclared fields",()=>{
+ const task=createAgentTask({taskId:"FS-TASK-SEC1",fieldId:"ai",objective:"Review source trust boundaries"});
+ assert.equal(validateAgentTask(task),true);
+ assert.equal(validateAgentTask({...task,createdAt:"yesterday"}),false);
+ assert.equal(validateAgentTask({...task,extra:"not in schema"}),false);
+ assert.equal(validateAgentTask({...task,expectedOutput:Array(21).fill("summary")}),false);
+ const result={schema:RESULT_SCHEMA,schemaVersion:"1.0.0",resultId:"FS-RESULT-SEC1",taskId:"FS-TASK-SEC1",generatedAt:"2026-12-11T00:00:00.000Z",agent:"External agent",status:"partial",summary:"A bounded result.",findings:[{claim:"A sourced claim.",claimType:"observed",sourceUrls:["https://example.org/paper"]}],limitations:["Independent review remains necessary."],permissions:{externalActionsTaken:false}};
+ assert.equal(validateAgentResult(result,{taskId:task.taskId}),true);
+ assert.equal(validateAgentResult({...result,findings:[{...result.findings[0],sourceUrls:["https://user:pass@example.org/paper"]}]}),false);
+ assert.equal(validateAgentResult({...result,findings:[{...result.findings[0],extra:"undeclared"}]}),false);
+ assert.equal(validateAgentResult({...result,generatedAt:"not-a-date"}),false);
+ assert.equal(validateAgentResult({...result,limitations:Array(101).fill("limit")}),false);
+ assert.equal(validateAgentResult({...result,extra:"undeclared"}),false);
+});
