@@ -2,12 +2,13 @@ import { validateResearchRecord, DATA_STATES, KNOWLEDGE_STATES, EVIDENCE_STATES 
 import { parseResearchSources, validateResearchBackup, mergeResearchRecords } from "./scripts/lib/research-notebook.mjs";
 const $=id=>document.getElementById(id),KEY="future-signal:research-notebook:v1";
 const fields=["ai","robotics","quantum","iot","electronics","nanotech","energy","space","biotech"];
-let records=[];
+let records=[],storageRecoveryRequired=false;
 const el=(tag,value)=>{const node=document.createElement(tag);if(value!==undefined)node.textContent=String(value);return node;};
 function download(name,content){const url=URL.createObjectURL(new Blob([content],{type:"application/json"})),a=el("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 function fillSelect(id,values){const select=$(id);for(const value of values){const option=el("option",value.replaceAll("_"," "));option.value=value;select.append(option);}}
 function parseLines(value){return value.split("\n").map(x=>x.trim()).filter(Boolean);}
 function persist(){
+ if(storageRecoveryRequired)return false;
  try{localStorage.setItem(KEY,JSON.stringify(records));return true;}
  catch{return false;}
 }
@@ -68,8 +69,8 @@ function init(){
    if(file.size>1_000_000)throw new Error("Research backup exceeds the 1 MB import limit.");
    const payload=JSON.parse(await file.text()),checked=validateResearchBackup(payload);
    if(!checked.valid)throw new Error(checked.error+" No records were imported.");
-   const incoming=checked.records,previous=records;records=mergeResearchRecords(records,incoming);
-   if(!persist()){records=previous;throw new Error("Could not save imported records to browser storage. Existing records were preserved.");}
+   const incoming=checked.records,previous=records,wasRecoveryRequired=storageRecoveryRequired;records=mergeResearchRecords(storageRecoveryRequired?[]:records,incoming);storageRecoveryRequired=false;
+   if(!persist()){records=previous;storageRecoveryRequired=wasRecoveryRequired;throw new Error("Could not save imported records to browser storage. Existing records were preserved.");}
    $("research-notebook-status").textContent=incoming.length+" validated record(s) imported or updated locally. Their evidence remains unverified.";
    render();
   }catch(error){$("research-notebook-status").textContent=error.message||"Could not import research backup.";}
