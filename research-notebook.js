@@ -17,7 +17,7 @@ function buildRecord(){
  const method=$("research-method").value.trim();if(method)provenance.method=method;
  if(dataStatus==="SYNTHETIC"){provenance.modelVersion=$("research-model-version").value.trim();provenance.seed=$("research-seed").value.trim();provenance.generatedAt=new Date().toISOString();}
  if(dataStatus==="UNKNOWN")provenance.unknownReason=$("research-unknown-reason").value.trim();
- return {schemaVersion:"1.0.0",recordId:"FS-REC-"+Date.now().toString(36).toUpperCase(),fieldId:$("research-field").value,createdAt:new Date().toISOString(),knowledgeState:$("research-knowledge-state").value,dataStatus,evidenceStatus:$("research-evidence-status").value,statement:$("research-statement").value.trim(),sources,provenance,limitations:parseLines($("research-limitations").value)};
+ return {schemaVersion:"1.0.0",recordId:"FS-REC-"+crypto.randomUUID().toUpperCase(),fieldId:$("research-field").value,createdAt:new Date().toISOString(),knowledgeState:$("research-knowledge-state").value,dataStatus,evidenceStatus:$("research-evidence-status").value,statement:$("research-statement").value.trim(),sources,provenance,limitations:parseLines($("research-limitations").value)};
 }
 function render(){
  const list=$("research-record-list");list.replaceChildren();
@@ -58,7 +58,7 @@ function init(){
  $("research-data-status").addEventListener("change",updateDataGuidance);
  $("research-record-form").addEventListener("submit",event=>{
   event.preventDefault();
-  try{const record=buildRecord();if(!validateResearchRecord(record))throw new Error("Record is incomplete or violates the selected evidence/data policy. Check the required provenance fields.");records.push(record);records=records.slice(-200);if(!persist())throw new Error("Browser storage is unavailable or full. Export existing records before continuing.");$("research-notebook-status").textContent="Record saved locally as "+record.recordId+". It has not been independently verified or published.";event.target.reset();updateDataGuidance();render();}
+  try{const record=buildRecord();if(!validateResearchRecord(record))throw new Error("Record is incomplete or violates the selected evidence/data policy. Check the required provenance fields.");const previous=records;records=[...records,record].slice(-200);if(!persist()){records=previous;throw new Error("Browser storage is unavailable or full. Existing records were preserved; export a backup before continuing.");}$("research-notebook-status").textContent="Record saved locally as "+record.recordId+". It has not been independently verified or published.";event.target.reset();updateDataGuidance();render();}
   catch(error){$("research-notebook-status").textContent=error.message;}
  });
  $("export-research-records").addEventListener("click",()=>download("future-signal-research-records.json",JSON.stringify({product:"FUTURE//SIGNAL",schemaVersion:1,exportedAt:new Date().toISOString(),records},null,2)));
