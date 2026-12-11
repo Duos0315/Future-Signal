@@ -85,7 +85,8 @@
             "items": {
               "type": "string",
               "format": "uri",
-              "pattern": "^https://"
+              "pattern": "^https://(?![^/]*@)",
+              "minLength": 1
             },
             "maxItems": 20
           }
@@ -97,7 +98,8 @@
       "type": "array",
       "items": {
         "type": "string",
-        "maxLength": 2000
+        "maxLength": 2000,
+        "minLength": 1
       },
       "maxItems": 100
     },
