@@ -86,7 +86,8 @@
               "type": "string",
               "format": "uri",
               "pattern": "^https://"
-            }
+            },
+            "maxItems": 20
           }
         },
         "additionalProperties": false
@@ -97,7 +98,8 @@
       "items": {
         "type": "string",
         "maxLength": 2000
-      }
+      },
+      "maxItems": 100
     },
     "permissions": {
       "type": "object",
