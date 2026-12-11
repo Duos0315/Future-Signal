@@ -178,6 +178,10 @@ try {
   await page.waitForFunction(() => document.querySelector("#research-notebook-status")?.textContent.includes("Record saved locally"));
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("future-signal:research-notebook:v1") || "[]"));
   assert.equal(saved.length, 1, "research record should persist in browser storage");
+  const invalidResearchBackup = { schemaVersion: 1, records: [{ ...saved[0], unexpected: "must be rejected" }] };
+  await page.locator("#import-research-records").setInputFiles({ name: "invalid-research.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(invalidResearchBackup)) });
+  await page.waitForFunction(() => document.querySelector("#research-notebook-status")?.textContent.includes("invalid research record"));
+  assert.equal(JSON.parse(await page.evaluate(() => localStorage.getItem("future-signal:research-notebook:v1"))).length, 1, "invalid import must not mutate saved notebook records");
   await page.waitForFunction(() => document.querySelector("#graph-summary")?.textContent.includes("1 local research records"));
   const notebookPromise = page.waitForEvent("download");
   await page.locator("#export-research-records").click();
