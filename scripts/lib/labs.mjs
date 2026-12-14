@@ -32,7 +32,7 @@ export function runLab({family="network",scale=60,pressure=20,noise=4,trials=100
 const median=values=>{const sorted=[...values].sort((a,b)=>a-b),m=Math.floor(sorted.length/2);return sorted.length%2?sorted[m]:(sorted[m-1]+sorted[m])/2;};
 export function compareLabs({family="network",baseline={},intervention={},trials=100,seed="future-signal"}={}){
  const a=runLab({family,...baseline,trials,seed}),b=runLab({family,...intervention,trials,seed}),deltas=b.results.map((x,i)=>x.score-a.results[i].score),wins=deltas.filter(x=>x>0).length,ties=deltas.filter(x=>x===0).length,meanDelta=deltas.reduce((s,v)=>s+v,0)/deltas.length;
- return {family,modelVersion:MODEL_VERSION,trials,baselineMean:a.mean,interventionMean:b.mean,meanDelta,medianDelta:median(deltas),minDelta:Math.min(...deltas),maxDelta:Math.max(...deltas),improvedTrials:wins,tiedTrials:ties,declinedTrials:trials-wins-ties,improvedRate:wins/trials*100,baseline:a,intervention:b,deltas};
+ return {family,modelVersion:MODEL_VERSION,trials,baselineMean:a.mean,interventionMean:b.mean,meanDelta,...sampleStats(deltas),medianDelta:median(deltas),minDelta:Math.min(...deltas),maxDelta:Math.max(...deltas),improvedTrials:wins,tiedTrials:ties,declinedTrials:trials-wins-ties,improvedRate:wins/trials*100,baseline:a,intervention:b,deltas};
 }
 
 export function runSensitivity({family="network",parameters={},trials=100,seed="future-signal",multipliers=[0.8,0.9,1,1.1,1.2]}={}){
