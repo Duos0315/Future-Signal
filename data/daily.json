@@ -1,30 +1,30 @@
 {
-  "date": "2026-12-13",
-  "id": "FS-20261213",
-  "domain": "BIOLOGY + COMPUTING",
+  "date": "2026-12-14",
+  "id": "FS-20261214",
+  "domain": "GEOMETRY + ARCHITECTURE",
   "family": "network",
   "world": {
     "version": 1,
-    "cycle": "2026-12-13",
-    "biome": "OCEANIC NETWORKS",
-    "anomaly": "Distributed route discovery",
+    "cycle": "2026-12-14",
+    "biome": "MACHINE ECOLOGIES",
+    "anomaly": "Feedback loop amplification",
     "modifier": {
       "parameter": "pressure",
-      "delta": -5,
-      "label": "Distributed route discovery",
-      "description": "A new connection lowers the default pressure setting."
+      "delta": 10,
+      "label": "Feedback loop amplification",
+      "description": "Amplified feedback raises the default pressure setting."
     }
   },
-  "title": "Can distributed computers work with less control?",
+  "title": "Can lightweight structures work with less control?",
   "hook": "What changes when coordination is distributed instead of directed from one central point? Separate measurable behavior from the metaphor.",
-  "experiment": "Represent modules as a ring graph with local dependencies. Remove nodes at random and measure the largest surviving connected subsystem across repeated trials.",
+  "experiment": "Represent structural modules as nodes and load-transfer connections as links. Remove modules at random and compare the largest connected subsystem as a topology proxy.",
   "variables": [
     "module count",
-    "dependency radius",
+    "connection radius",
     "module failure rate"
   ],
-  "question": "Can local rules create robust global coordination?",
-  "caveat": "Graph-connectivity analogy only; it does not simulate packet routing, delivery success, neural activity or biological adaptation.",
+  "question": "How does connection layout affect continuity in a modular structure?",
+  "caveat": "Connectivity proxy only; it does not calculate stress, deformation, buckling or structural safety.",
   "lenses": [
     {
       "role": "Systems mapper",
