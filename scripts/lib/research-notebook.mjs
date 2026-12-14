@@ -33,6 +33,7 @@ export function validateResearchBackup(payload, { maxRecords = 200 } = {}) {
   if (!Array.isArray(records)) return { valid: false, records: [], error: "Backup does not contain a records array." };
   if (records.length > maxRecords) return { valid: false, records: [], error: "Backup exceeds the " + maxRecords + " record limit." };
   if (!records.every(validateResearchRecord)) return { valid: false, records: [], error: "Backup contains an invalid research record." };
+  if (new Set(records.map(record => record.recordId)).size !== records.length) return { valid: false, records: [], error: "Backup contains duplicate record IDs." };
   return { valid: true, records, error: null };
 }
 

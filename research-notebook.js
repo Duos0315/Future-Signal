@@ -2,12 +2,13 @@ import { validateResearchRecord, DATA_STATES, KNOWLEDGE_STATES, EVIDENCE_STATES 
 import { parseResearchSources, validateResearchBackup, mergeResearchRecords } from "./scripts/lib/research-notebook.mjs";
 const $=id=>document.getElementById(id),KEY="future-signal:research-notebook:v1";
 const fields=["ai","robotics","quantum","iot","electronics","nanotech","energy","space","biotech"];
-let records=[];
+let records=[],storageRecoveryRequired=false;
 const el=(tag,value)=>{const node=document.createElement(tag);if(value!==undefined)node.textContent=String(value);return node;};
 function download(name,content){const url=URL.createObjectURL(new Blob([content],{type:"application/json"})),a=el("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 function fillSelect(id,values){const select=$(id);for(const value of values){const option=el("option",value.replaceAll("_"," "));option.value=value;select.append(option);}}
 function parseLines(value){return value.split("\n").map(x=>x.trim()).filter(Boolean);}
 function persist(){
+ if(storageRecoveryRequired)return false;
  try{localStorage.setItem(KEY,JSON.stringify(records));return true;}
  catch{return false;}
 }
@@ -17,7 +18,7 @@ function buildRecord(){
  const method=$("research-method").value.trim();if(method)provenance.method=method;
  if(dataStatus==="SYNTHETIC"){provenance.modelVersion=$("research-model-version").value.trim();provenance.seed=$("research-seed").value.trim();provenance.generatedAt=new Date().toISOString();}
  if(dataStatus==="UNKNOWN")provenance.unknownReason=$("research-unknown-reason").value.trim();
- return {schemaVersion:"1.0.0",recordId:"FS-REC-"+Date.now().toString(36).toUpperCase(),fieldId:$("research-field").value,createdAt:new Date().toISOString(),knowledgeState:$("research-knowledge-state").value,dataStatus,evidenceStatus:$("research-evidence-status").value,statement:$("research-statement").value.trim(),sources,provenance,limitations:parseLines($("research-limitations").value)};
+ return {schemaVersion:"1.0.0",recordId:"FS-REC-"+crypto.randomUUID().toUpperCase(),fieldId:$("research-field").value,createdAt:new Date().toISOString(),knowledgeState:$("research-knowledge-state").value,dataStatus,evidenceStatus:$("research-evidence-status").value,statement:$("research-statement").value.trim(),sources,provenance,limitations:parseLines($("research-limitations").value)};
 }
 function render(){
  const list=$("research-record-list");list.replaceChildren();
@@ -58,7 +59,7 @@ function init(){
  $("research-data-status").addEventListener("change",updateDataGuidance);
  $("research-record-form").addEventListener("submit",event=>{
   event.preventDefault();
-  try{const record=buildRecord();if(!validateResearchRecord(record))throw new Error("Record is incomplete or violates the selected evidence/data policy. Check the required provenance fields.");records.push(record);records=records.slice(-200);if(!persist())throw new Error("Browser storage is unavailable or full. Export existing records before continuing.");$("research-notebook-status").textContent="Record saved locally as "+record.recordId+". It has not been independently verified or published.";event.target.reset();updateDataGuidance();render();}
+  try{const record=buildRecord();if(!validateResearchRecord(record))throw new Error("Record is incomplete or violates the selected evidence/data policy. Check the required provenance fields.");const previous=records;records=[...records,record].slice(-200);if(!persist()){records=previous;throw new Error("Browser storage is unavailable or full. Existing records were preserved; export a backup before continuing.");}$("research-notebook-status").textContent="Record saved locally as "+record.recordId+". It has not been independently verified or published.";event.target.reset();updateDataGuidance();render();}
   catch(error){$("research-notebook-status").textContent=error.message;}
  });
  $("export-research-records").addEventListener("click",()=>download("future-signal-research-records.json",JSON.stringify({product:"FUTURE//SIGNAL",schemaVersion:1,exportedAt:new Date().toISOString(),records},null,2)));
@@ -68,8 +69,8 @@ function init(){
    if(file.size>1_000_000)throw new Error("Research backup exceeds the 1 MB import limit.");
    const payload=JSON.parse(await file.text()),checked=validateResearchBackup(payload);
    if(!checked.valid)throw new Error(checked.error+" No records were imported.");
-   const incoming=checked.records,previous=records;records=mergeResearchRecords(records,incoming);
-   if(!persist()){records=previous;throw new Error("Could not save imported records to browser storage. Existing records were preserved.");}
+   const incoming=checked.records,previous=records,wasRecoveryRequired=storageRecoveryRequired;records=mergeResearchRecords(storageRecoveryRequired?[]:records,incoming);storageRecoveryRequired=false;
+   if(!persist()){records=previous;storageRecoveryRequired=wasRecoveryRequired;throw new Error("Could not save imported records to browser storage. Existing records were preserved.");}
    $("research-notebook-status").textContent=incoming.length+" validated record(s) imported or updated locally. Their evidence remains unverified.";
    render();
   }catch(error){$("research-notebook-status").textContent=error.message||"Could not import research backup.";}

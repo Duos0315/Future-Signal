@@ -82,7 +82,8 @@
           "url": {
             "type": "string",
             "format": "uri",
-            "pattern": "^https://"
+            "pattern": "^https://(?![^/]*@)",
+            "maxLength": 2048
           },
           "sourceType": {
             "type": "string",
@@ -90,7 +91,8 @@
           }
         },
         "additionalProperties": false
-      }
+      },
+      "maxItems": 20
     },
     "provenance": {
       "type": "object",
@@ -103,21 +105,26 @@
       "properties": {
         "method": {
           "type": "string",
-          "maxLength": 1000
+          "maxLength": 1000,
+          "minLength": 1
         },
         "inputRecordIds": {
           "type": "array",
           "items": {
             "type": "string",
-            "maxLength": 120
-          }
+            "maxLength": 120,
+            "minLength": 1
+          },
+          "maxItems": 100
         },
         "assumptions": {
           "type": "array",
           "items": {
             "type": "string",
-            "maxLength": 2000
-          }
+            "maxLength": 2000,
+            "minLength": 1
+          },
+          "maxItems": 100
         },
         "isRealObservation": {
           "type": "boolean"
@@ -127,19 +134,23 @@
         },
         "unknownReason": {
           "type": "string",
-          "maxLength": 1000
+          "maxLength": 1000,
+          "minLength": 1
         },
         "modelVersion": {
           "type": "string",
-          "maxLength": 120
+          "maxLength": 120,
+          "minLength": 1
         },
         "seed": {
           "type": "string",
-          "maxLength": 200
+          "maxLength": 200,
+          "minLength": 1
         },
         "generatedAt": {
           "type": "string",
-          "format": "date-time"
+          "format": "date-time",
+          "pattern": "Z$"
         }
       },
       "additionalProperties": false
@@ -150,7 +161,8 @@
         "type": "string",
         "minLength": 1,
         "maxLength": 2000
-      }
+      },
+      "maxItems": 100
     }
   },
   "allOf": [

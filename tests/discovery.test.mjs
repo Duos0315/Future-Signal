@@ -462,3 +462,24 @@ test("agent exchange rejects credential-bearing URLs, malformed timestamps, over
  assert.equal(validateAgentResult({...result,limitations:Array(101).fill("limit")}),false);
  assert.equal(validateAgentResult({...result,extra:"undeclared"}),false);
 });
+
+
+test("research record validation rejects undeclared fields, duplicate sources and oversized provenance",()=>{
+ const base={schemaVersion:"1.0.0",recordId:"FS-REC-SEC1",fieldId:"ai",createdAt:"2026-11-30T00:00:00.000Z",knowledgeState:"ESTABLISHED",dataStatus:"OBSERVED",evidenceStatus:"UNREVIEWED",statement:"A bounded sourced observation",sources:[{title:"Source",url:"https://example.org/data"}],provenance:{inputRecordIds:[],assumptions:[],isRealObservation:true,isSynthetic:false},limitations:[]};
+ assert.equal(validateResearchRecord(base),true);
+ assert.equal(validateResearchRecord({...base,unexpected:"extra"}),false);
+ assert.equal(validateResearchRecord({...base,sources:[...base.sources,...base.sources]}),false);
+ assert.equal(validateResearchRecord({...base,sources:Array(21).fill(base.sources[0])}),false);
+ assert.equal(validateResearchRecord({...base,limitations:Array(101).fill("limit")}),false);
+ assert.equal(validateResearchRecord({...base,provenance:{...base.provenance,extra:"unexpected"}}),false);
+ assert.equal(validateResearchRecord({...base,provenance:{...base.provenance,inputRecordIds:Array(101).fill("FS-INPUT-001")}}),false);
+ assert.equal(validateResearchRecord({...base,sources:[{title:"Credential URL",url:"https://user:pass@example.org/data"}]}),false);
+});
+
+test("research backup rejects duplicate IDs and merge keeps the configured retention bound",()=>{
+ const record={schemaVersion:"1.0.0",recordId:"FS-REC-BOUND1",fieldId:"ai",createdAt:"2026-11-30T00:00:00.000Z",knowledgeState:"ESTABLISHED",dataStatus:"OBSERVED",evidenceStatus:"UNREVIEWED",statement:"Observation",sources:[{title:"Source",url:"https://example.org/data"}],provenance:{inputRecordIds:[],assumptions:[],isRealObservation:true,isSynthetic:false},limitations:[]};
+ assert.equal(validateResearchBackup({records:[record,record]}).valid,false);
+ const records=Array.from({length:3},(_,i)=>({...record,recordId:"FS-REC-BOUND"+i}));
+ assert.deepEqual(mergeResearchRecords([],records,{limit:2}).map(x=>x.recordId),["FS-REC-BOUND1","FS-REC-BOUND2"]);
+ assert.throws(()=>mergeResearchRecords([],records,{limit:0}),/limit must be/);
+});
