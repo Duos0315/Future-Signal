@@ -1,7 +1,8 @@
 import { createRng, hashSeed, runExperiment } from "./network.mjs";
 export const MODEL_VERSION="1.2.0";
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
-const mean=a=>a.reduce((s,v)=>s+v,0)/Math.max(1,a.length);\nconst sampleStats=values=>{const average=mean(values),variance=values.length>1?values.reduce((sum,value)=>sum+(value-average)**2,0)/(values.length-1):0,standardDeviation=Math.sqrt(variance),standardError=standardDeviation/Math.sqrt(values.length),margin=1.96*standardError;return{sampleStandardDeviation:standardDeviation,standardError,approximate95PercentInterval:{lower:average-margin,upper:average+margin,method:"normal approximation; descriptive simulation uncertainty only"}};};
+const mean=a=>a.reduce((s,v)=>s+v,0)/Math.max(1,a.length);
+const sampleStats=values=>{const average=mean(values),variance=values.length>1?values.reduce((sum,value)=>sum+(value-average)**2,0)/(values.length-1):0,standardDeviation=Math.sqrt(variance),standardError=standardDeviation/Math.sqrt(values.length),margin=1.96*standardError;return{sampleStandardDeviation:standardDeviation,standardError,approximate95PercentInterval:{lower:average-margin,upper:average+margin,method:"normal approximation; descriptive simulation uncertainty only"}};};
 function swarmTrial(agents,radius,obstacles,rng){
  const side=24,total=side*side,blocked=new Uint8Array(total),visited=new Uint8Array(total);
  for(let i=0;i<total;i++)blocked[i]=rng()*100<obstacles?1:0;
@@ -16,7 +17,8 @@ function energyTrial(capacity,recovery,volatility,rng){
  return{score:served/120*100,reserve:reserve/120,unmet};
 }
 export function runLab({family="network",scale=60,pressure=20,noise=4,trials=100,seed="future-signal"}={}){
- if(!["network","swarm","energy"].includes(family))throw new RangeError("Unknown experiment family");\n if(typeof seed!=="string"||!seed.trim()||seed.length>200)throw new TypeError("seed must be a non-empty string of at most 200 characters");
+ if(!["network","swarm","energy"].includes(family))throw new RangeError("Unknown experiment family");
+ if(typeof seed!=="string"||!seed.trim()||seed.length>200)throw new TypeError("seed must be a non-empty string of at most 200 characters");
  if(!Number.isInteger(trials)||trials<1||trials>10000)throw new RangeError("trials must be an integer from 1 to 10000");
  for(const [name,value] of [["scale",scale],["pressure",pressure],["noise",noise]])if(!Number.isFinite(value))throw new RangeError(name+" must be a finite number");
  const trialRng=index=>createRng(hashSeed([seed,family,index].join("|")));
