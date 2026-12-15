@@ -29,6 +29,22 @@ test("missing observations and absent calendar years remain visible", () => {
   assert.equal(result.coveragePercent, 50);
 });
 
+test("requested periods exclude observations outside the selected date range", () => {
+  const result = analyzeAnnualSeries([
+    { year: 2018, value: 1000 },
+    { year: 2020, value: 10 },
+    { year: 2021, value: 20 },
+    { year: 2024, value: -500 }
+  ], { startYear: 2020, endYear: 2021 });
+  assert.equal(result.observationCount, 2);
+  assert.equal(result.validCount, 2);
+  assert.equal(result.first.year, 2020);
+  assert.equal(result.last.year, 2021);
+  assert.equal(result.mean, 15);
+  assert.equal(result.coveragePercent, 100);
+  assert.deepEqual(result.missingYears, []);
+});
+
 test("zero and negative baselines do not produce misleading percentage change", () => {
   const zero = analyzeAnnualSeries([{ year: 2020, value: 0 }, { year: 2021, value: 5 }]);
   const negative = analyzeAnnualSeries([{ year: 2020, value: -5 }, { year: 2021, value: 5 }]);
