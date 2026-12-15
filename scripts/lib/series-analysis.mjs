@@ -25,15 +25,20 @@ export function analyzeAnnualSeries(observations, requestedPeriod = {}) {
     throw new RangeError("requested startYear must not exceed endYear");
   }
 
-  const valid = rows.filter(row => row.value !== null);
-  const missingRows = rows.filter(row => row.value === null).map(row => row.year);
+  const periodRows = rows.filter(row =>
+    (startYear === null || row.year >= startYear) &&
+    (endYear === null || row.year <= endYear)
+  );
+  const periodYears = new Set(periodRows.map(row => row.year));
+  const valid = periodRows.filter(row => row.value !== null);
+  const missingRows = periodRows.filter(row => row.value === null).map(row => row.year);
   const missingCalendarYears = [];
   if (startYear !== null && endYear !== null && endYear - startYear <= 1000) {
     for (let year = startYear; year <= endYear; year += 1) {
-      if (!years.has(year)) missingCalendarYears.push(year);
+      if (!periodYears.has(year)) missingCalendarYears.push(year);
     }
   }
-  const expected = startYear !== null && endYear !== null ? endYear - startYear + 1 : rows.length;
+  const expected = startYear !== null && endYear !== null ? endYear - startYear + 1 : periodRows.length;
   const missingCount = missingRows.length + missingCalendarYears.length;
   const values = valid.map(row => row.value);
   const mean = values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null;
@@ -67,7 +72,7 @@ export function analyzeAnnualSeries(observations, requestedPeriod = {}) {
         : "FLAT";
 
   return {
-    observationCount: rows.length,
+    observationCount: periodRows.length,
     validCount: valid.length,
     missingCount,
     missingYears: [...missingRows, ...missingCalendarYears].sort((a, b) => a - b),
