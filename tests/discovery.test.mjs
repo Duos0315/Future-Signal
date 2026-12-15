@@ -49,6 +49,23 @@ test("discovery feed parser accepts only HTTPS URLs from the configured source h
  assert.equal(items[0].reviewStatus,"SOURCE_ITEM_NOT_REVIEWED");
  assert.equal(items[0].dataStatus,"EXTERNAL_SOURCE_METADATA");
 });
+test("discovery feed parser rejects credential-bearing and non-default-port URLs",()=>{
+ const source=DISCOVERY_FEEDS.find(x=>x.id==="arxiv-frontier");
+ const xml='<rss><channel><item><title>Credential URL</title><link>https://user:secret@arxiv.org/abs/2601.01001</link></item><item><title>Alternate port</title><link>https://arxiv.org:8443/abs/2601.01002</link></item><item><title>Valid URL</title><link>https://arxiv.org/abs/2601.01003</link></item></channel></rss>';
+ const items=parseDiscoveryFeed(xml,source);
+ assert.deepEqual(items.map(item=>item.url),["https://arxiv.org/abs/2601.01003"]);
+});
+
+test("discovery merge drops unsafe, credential-bearing and non-HTTPS historical URLs",()=>{
+ const items=mergeDiscoveryItems([
+  {id:"safe",url:"https://arxiv.org/abs/1",title:"Safe"},
+  {id:"credentials",url:"https://user:secret@arxiv.org/abs/2",title:"Credentials"},
+  {id:"port",url:"https://arxiv.org:8443/abs/3",title:"Port"},
+  {id:"http",url:"http://arxiv.org/abs/4",title:"HTTP"}
+ ],[],{limit:10});
+ assert.deepEqual(items.map(item=>item.id),["safe"]);
+});
+
 test("feed parser supports Atom links and XML entity decoding",()=>{
  const source=DISCOVERY_FEEDS.find(x=>x.id==="arxiv-frontier");
  const xml='<feed><entry><title>Quantum &lt;systems&gt;</title><link href="https://arxiv.org/abs/2601.01235" rel="alternate"/><updated>2026-11-29T10:00:00Z</updated><summary>Line one &amp; line two</summary></entry></feed>';

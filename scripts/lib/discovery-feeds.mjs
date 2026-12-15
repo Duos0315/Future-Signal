@@ -26,7 +26,7 @@ export function parseDiscoveryFeed(xml,source,{limit=30}={}){
   const title=tagValue(block,"title"),rawLink=linkValue(block,entry.attributes),published=tagValue(block,"pubDate")||tagValue(block,"published")||tagValue(block,"updated")||tagValue(block,"dc:date"),summary=tagValue(block,"description")||tagValue(block,"summary")||tagValue(block,"content");
   let url;try{url=new URL(rawLink);}catch{continue;}
   if(url.protocol==="http:"&&source.hosts.includes(url.hostname))url.protocol="https:";
-  if(url.protocol!=="https:"||!source.hosts.includes(url.hostname)||!title)continue;
+  if(url.protocol!=="https:"||url.username||url.password||url.port||!source.hosts.includes(url.hostname)||!title)continue;
   const publishedAt=published&&!Number.isNaN(Date.parse(published))?new Date(published).toISOString():null;
   const id=source.id+":"+url.href;
   items.push({id,title:title.slice(0,500),url:url.href,publishedAt,summary:summary.slice(0,1200),sourceId:source.id,sourceName:source.name,sourceKind:source.kind,sourceNote:source.note,reviewStatus:"SOURCE_ITEM_NOT_REVIEWED",dataStatus:"EXTERNAL_SOURCE_METADATA"});
@@ -57,7 +57,7 @@ export function mergeDiscoveryItems(freshItems=[],previousItems=[],{limit=100}={
   if(!item||typeof item!=="object")continue;
   let key=item.url||item.id;
   if(typeof key!=="string"||!key)continue;
-  try{const url=new URL(key);if(url.protocol==="https:")key=url.href;}catch{}
+  try{const url=new URL(key);if(url.protocol!=="https:"||url.username||url.password||url.port)continue;key=url.href;}catch{continue;}
   if(!merged.has(key))merged.set(key,item);
  }
  return [...merged.values()].sort((a,b)=>(b.publishedAt||"").localeCompare(a.publishedAt||"")).slice(0,limit);
