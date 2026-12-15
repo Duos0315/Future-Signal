@@ -10,10 +10,12 @@ export const FRONTIER_REVIEW_OUTCOMES = Object.freeze([
 
 const text = (value, min = 1, max = 4000) =>
   typeof value === "string" && value.trim().length >= min && value.length <= max;
-const isoDate = value =>
-  typeof value === "string" &&
-  /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/.test(value) &&
-  Number.isFinite(Date.parse(value));
+const isoDate = value => {
+  if (typeof value !== "string" ||
+      !/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,3})?Z$/.test(value)) return false;
+  const parsed = Date.parse(value);
+  return Number.isFinite(parsed) && new Date(parsed).toISOString().slice(0, 19) === value.slice(0, 19);
+};
 const safeHttps = value => {
   if (typeof value !== "string" || value.length > 2048) return false;
   try {
