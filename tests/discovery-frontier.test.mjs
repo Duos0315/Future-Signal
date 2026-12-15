@@ -36,6 +36,13 @@ const evidence = [{
   }
 }];
 
+test("frontier timestamps reject impossible calendar dates and invalid clock values", () => {
+  const record = base();
+  assert.equal(validateFrontierRecord({ ...record, createdAt: "2026-02-30T09:00:00Z" }), false);
+  assert.equal(validateFrontierRecord({ ...record, createdAt: "2026-12-15T25:00:00Z" }), false);
+  assert.equal(validateFrontierRecord({ ...record, createdAt: "2026-12-15T09:00:00Z" }), true);
+});
+
 test("a new frontier record is explicitly not assessed for novelty", () => {
   const record = base();
   assert.equal(validateFrontierRecord(record), true);
