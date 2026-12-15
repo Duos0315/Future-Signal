@@ -1,6 +1,51 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "items": [
+    {
+      "date": "2026-12-15",
+      "id": "FS-20261215",
+      "domain": "OCEANS + SENSORS",
+      "family": "swarm",
+      "world": {
+        "version": 1,
+        "cycle": "2026-12-15",
+        "biome": "NEON BIOSPHERE",
+        "anomaly": "Dormant network transmission",
+        "modifier": {
+          "parameter": "pressure",
+          "delta": -5,
+          "label": "Dormant network transmission",
+          "description": "A calmer cycle reduces the default pressure setting."
+        }
+      },
+      "title": "Can low-power sensors work with less control?",
+      "hook": "What changes when coordination is distributed instead of directed from one central point? Separate measurable behavior from the metaphor.",
+      "experiment": "Represent mobile sensors as agents exploring a synthetic ocean-observation grid. Vary agent count, local exploration bias and blocked regions; measure reachable area covered.",
+      "variables": [
+        "sensor count",
+        "local exploration bias",
+        "unobserved-region density"
+      ],
+      "question": "How can distributed sensors improve coverage when direct measurements are sparse?",
+      "caveat": "Synthetic coverage analogy only; it does not simulate ocean currents or reconstruct real measurements.",
+      "lenses": [
+        {
+          "role": "Systems mapper",
+          "task": "Map the system boundary, key components, feedback loops and possible bottlenecks."
+        },
+        {
+          "role": "Skeptic",
+          "task": "State one observation that would weaken this hypothesis. Identify a competing explanation."
+        },
+        {
+          "role": "Experimentalist",
+          "task": "Choose a control condition, change one variable, and define a measurable outcome before running the test."
+        }
+      ],
+      "generated_by": "FUTURE//SIGNAL deterministic rules engine",
+      "model": "rules-v4",
+      "status": "hypothesis-prompt"
+    },
     {
       "date": "2026-12-14",
       "id": "FS-20261214",
