@@ -1,5 +1,8 @@
+import { SPECIALIST_ROLES } from "./agent-council.mjs";
+
 const count = value => Array.isArray(value) ? value.length : 0;
 const nonEmpty = value => typeof value === "string" && value.trim().length > 0;
+const expectedCouncilNames = new Set(SPECIALIST_ROLES.map(role => role.name));
 const validDate = value => {
   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const parsed = new Date(value + "T00:00:00Z");
@@ -30,8 +33,10 @@ export function isValidDailySignal(signal) {
 export function getWorldHealth({ signal, state }) {
   const report = state?.agentReports?.find(item => item?.signalId === signal?.id);
   const validCouncilReport = Boolean(report && Array.isArray(report.outputs) &&
-    report.outputs.length === 4 && report.outputs.every(output =>
-      output && nonEmpty(output.name) && nonEmpty(output.title) && nonEmpty(output.text)
+    report.outputs.length === expectedCouncilNames.size &&
+    new Set(report.outputs.map(output => output?.name)).size === expectedCouncilNames.size &&
+    report.outputs.every(output => output && expectedCouncilNames.has(output.name) &&
+      nonEmpty(output.title) && nonEmpty(output.text)
     ));
   const blueprints = Array.isArray(state?.blueprints) ? state.blueprints : [];
   const blueprintCount = blueprints.length;
