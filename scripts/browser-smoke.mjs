@@ -222,6 +222,7 @@ try {
 
   await page.evaluate(() => localStorage.setItem("future-signal:research-notebook:v1", "{corrupted-json"));
   await page.reload({ waitUntil: "domcontentloaded" });
+  if (browserName === "chromium") await page.addScriptTag({ path: resolve(root, "node_modules/axe-core/axe.min.js") });
   await page.waitForFunction(() => document.querySelector("#research-notebook-status")?.textContent.includes("Recovery required"));
   assert.equal(await page.locator("#export-research-records").isDisabled(), true, "corrupt notebook must not be exported as an empty backup");
   await page.locator("#research-field").selectOption("ai");
