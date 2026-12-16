@@ -68,7 +68,7 @@ try {
     const cards = [...document.querySelectorAll("#world-health-grid .world-health-item")];
     return cards.find(item => item.querySelector("b")?.textContent === "DAILY SIGNAL")?.dataset.state === "READY";
   });
-  assert.equal(await page.locator("#world-cycle-status").innerText(), "WORLD CYCLE LOADED");
+  assert.equal((await page.locator("#world-cycle-status").innerText()).trim(), "WORLD CYCLE LOADED");
   assert.equal(await page.locator("#world-health-grid .world-health-item").filter({ hasText: "AGENT COUNCIL" }).locator("strong").innerText(), "READY");
   await page.locator("#learning-field").selectOption("ai");
   await page.locator("#learning-level").selectOption("BEGINNER");
