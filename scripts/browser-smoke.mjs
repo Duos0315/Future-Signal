@@ -64,6 +64,12 @@ try {
   await page.goto("http://127.0.0.1:" + address.port + "/", { waitUntil: "domcontentloaded" });
   if (browserName === "chromium") await page.addScriptTag({ path: resolve(root, "node_modules/axe-core/axe.min.js") });
   await page.locator("#technology-network .technology-node").first().waitFor();
+  await page.waitForFunction(() => {
+    const cards = [...document.querySelectorAll("#world-health-grid .world-health-item")];
+    return cards.find(item => item.querySelector("b")?.textContent === "DAILY SIGNAL")?.dataset.state === "READY";
+  });
+  assert.equal(await page.locator("#world-cycle-status").innerText(), "WORLD CYCLE LOADED");
+  assert.equal(await page.locator("#world-health-grid .world-health-item").filter({ hasText: "AGENT COUNCIL" }).locator("strong").innerText(), "READY");
   await page.locator("#learning-field").selectOption("ai");
   await page.locator("#learning-level").selectOption("BEGINNER");
   assert.ok((await page.locator("#learning-lesson").innerText()).includes("PLAIN-LANGUAGE EXPLANATION"));
@@ -151,6 +157,10 @@ try {
   await page.locator("#run-council").click();
   await page.waitForFunction(() => document.querySelector("#council-quality")?.textContent.includes("STRUCTURE COMPLETE NOT VALIDATED"));
   assert.equal(await page.locator("#agent-council .agent-card").count(), 4, "all four specialists must produce handoffs");
+  await page.waitForFunction(() => {
+    const card = [...document.querySelectorAll("#world-health-grid .world-health-item")].find(item => item.querySelector("b")?.textContent === "AGENT COUNCIL");
+    return card?.dataset.state === "COMPLETED";
+  });
   assert.ok((await page.locator("#world-achievements").innerText()).includes("Frontier Scout"), "council completion should unlock its local achievement");
   await auditAccessibility("agent council and achievement state");
 
@@ -208,6 +218,7 @@ try {
   await page.waitForFunction(() => document.querySelector("#evidence-feedback")?.textContent.includes("Validated world backup imported"));
   assert.equal(await page.locator("#discovery-log .discovery-entry").count(), 1, "malformed event entries must be skipped safely");
   assert.equal(await page.locator("#agent-council .agent-card").count(), 1, "malformed agent handoffs must be skipped safely");
+  assert.equal(await page.locator("#world-health-grid .world-health-item").filter({ hasText: "AGENT COUNCIL" }).locator("strong").innerText(), "READY", "a partial imported report must not be shown as a completed council");
   assert.deepEqual(pageErrors, [], "malformed but structurally valid imported entries must not crash the UI");
 
   await page.setViewportSize({ width: 390, height: 844 });
