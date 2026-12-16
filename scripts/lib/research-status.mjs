@@ -2,7 +2,19 @@ export const KNOWLEDGE_STATES=["ESTABLISHED","KNOWN_UNKNOWN","UNMAPPED","POTENTI
 export const DATA_STATES=["OBSERVED","DERIVED","IMPUTED","SYNTHETIC","HYPOTHETICAL","UNKNOWN"];
 export const EVIDENCE_STATES=["UNREVIEWED","SOURCE_CHECKED","METHOD_REVIEWED","INDEPENDENTLY_REPLICATED"];
 const text=(value,max=10000)=>typeof value==="string"&&value.trim().length>0&&value.length<=max;
-const isoDate=value=>typeof value==="string"&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/.test(value)&&Number.isFinite(Date.parse(value));
+const validCalendarDateTime=value=>{
+ if(typeof value!=="string")return false;
+ const match=/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.\d{1,3})?(Z|[+-]\d{2}:\d{2})$/.exec(value);
+ if(!match)return false;
+ const [,yearText,monthText,dayText,hourText,minuteText,secondText,zone]=match;
+ const year=Number(yearText),month=Number(monthText),day=Number(dayText),hour=Number(hourText),minute=Number(minuteText),second=Number(secondText);
+ const leap=year%4===0&&(year%100!==0||year%400===0);
+ const monthDays=[31,leap?29:28,31,30,31,30,31,31,30,31,30,31];
+ if(month<1||month>12||day<1||day>monthDays[month-1]||hour>23||minute>59||second>59)return false;
+ if(zone!=="Z"){const offsetHour=Number(zone.slice(1,3)),offsetMinute=Number(zone.slice(4,6));if(offsetHour>23||offsetMinute>59)return false;}
+ return Number.isFinite(Date.parse(value));
+};
+const isoDate=value=>validCalendarDateTime(value)&&value.endsWith("Z");
 const exact=(value,keys)=>value&&typeof value==="object"&&!Array.isArray(value)&&Object.keys(value).length===keys.length&&keys.every(key=>Object.hasOwn(value,key));
 const https=value=>{if(typeof value!=="string"||value.length>2048)return false;try{const url=new URL(value);return url.protocol==="https:"&&Boolean(url.hostname)&&!url.username&&!url.password;}catch{return false;}};
 const sourceValid=source=>exact(source,Object.hasOwn(source||{},"sourceType")?["title","url","sourceType"]:["title","url"])&&text(source.title,500)&&https(source.url)&&(!Object.hasOwn(source,"sourceType")||typeof source.sourceType==="string"&&source.sourceType.length<=100);

@@ -2,7 +2,19 @@ export const TASK_SCHEMA="https://future-signal.github.io/schemas/agent-task.v1.
 export const RESULT_SCHEMA="https://future-signal.github.io/schemas/agent-result.v1.json";
 const idPattern=/^[A-Za-z0-9][A-Za-z0-9._:-]{2,119}$/;
 const safeText=(value,max=12000)=>typeof value==="string"&&value.trim().length>0&&value.length<=max;
-const dateTime=value=>typeof value==="string"&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?(?:Z|[+-]\d{2}:\d{2})$/.test(value)&&Number.isFinite(Date.parse(value));
+const validCalendarDateTime=value=>{
+ if(typeof value!=="string")return false;
+ const match=/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.\d{1,3})?(Z|[+-]\d{2}:\d{2})$/.exec(value);
+ if(!match)return false;
+ const [,yearText,monthText,dayText,hourText,minuteText,secondText,zone]=match;
+ const year=Number(yearText),month=Number(monthText),day=Number(dayText),hour=Number(hourText),minute=Number(minuteText),second=Number(secondText);
+ const leap=year%4===0&&(year%100!==0||year%400===0);
+ const monthDays=[31,leap?29:28,31,30,31,30,31,31,30,31,30,31];
+ if(month<1||month>12||day<1||day>monthDays[month-1]||hour>23||minute>59||second>59)return false;
+ if(zone!=="Z"){const offsetHour=Number(zone.slice(1,3)),offsetMinute=Number(zone.slice(4,6));if(offsetHour>23||offsetMinute>59)return false;}
+ return Number.isFinite(Date.parse(value));
+};
+const dateTime=validCalendarDateTime;
 const httpsUrl=value=>{
  if(typeof value!=="string"||value.length>2048)return false;
  try{const url=new URL(value);return url.protocol==="https:"&&Boolean(url.hostname)&&!url.username&&!url.password;}catch{return false;}
