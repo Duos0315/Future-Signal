@@ -1,5 +1,20 @@
+import { SPECIALIST_ROLES } from "./agent-council.mjs";
+
+const hasCompleteCouncilReport = state => Array.isArray(state?.agentReports) &&
+  state.agentReports.some(report => {
+    if (!report || typeof report.signalId !== "string" || !report.signalId.trim() ||
+        !Array.isArray(report.outputs) || report.outputs.length !== SPECIALIST_ROLES.length) return false;
+    const names = report.outputs.map(output => output?.name);
+    return new Set(names).size === SPECIALIST_ROLES.length &&
+      SPECIALIST_ROLES.every(role => report.outputs.some(output =>
+        output?.name === role.name &&
+        typeof output.title === "string" && output.title.trim() &&
+        typeof output.text === "string" && output.text.trim()
+      ));
+  });
+
 const definitions=[
- {id:"first-scan",name:"Frontier Scout",description:"Run the specialist council at least once.",requirement:"Complete a frontier scan",reward:15,done:s=>s.agentReports.length>=1},
+ {id:"first-scan",name:"Frontier Scout",description:"Run the specialist council at least once.",requirement:"Complete a frontier scan",reward:15,done:hasCompleteCouncilReport},
  {id:"blueprint-maker",name:"Blueprint Maker",description:"Create your first system blueprint.",requirement:"Create one blueprint",reward:15,done:s=>s.blueprints.length>=1},
  {id:"modular-architect",name:"Modular Architect",description:"Expand a blueprint to at least four modules.",requirement:"Build four modules in one blueprint",reward:25,done:s=>s.blueprints.some(b=>b.components.length>=4)},
  {id:"system-integrator",name:"System Integrator",description:"Connect the first and latest modules with a cross-link.",requirement:"Add a cross-link to a blueprint",reward:25,done:s=>s.blueprints.some(b=>b.connections.some(link=>link.relation==="cross-link"))},
