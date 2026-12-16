@@ -219,6 +219,27 @@ try {
   assert.equal(await page.locator("#discovery-log .discovery-entry").count(), 1, "malformed event entries must be skipped safely");
   assert.equal(await page.locator("#agent-council .agent-card").count(), 1, "malformed agent handoffs must be skipped safely");
   assert.equal(await page.locator("#world-health-grid .world-health-item").filter({ hasText: "AGENT COUNCIL" }).locator("strong").innerText(), "READY", "a partial imported report must not be shown as a completed council");
+
+  await page.evaluate(() => localStorage.setItem("future-signal:research-notebook:v1", "{corrupted-json"));
+  await page.reload({ waitUntil: "domcontentloaded" });
+  if (browserName === "chromium") await page.addScriptTag({ path: resolve(root, "node_modules/axe-core/axe.min.js") });
+  await page.waitForFunction(() => document.querySelector("#research-notebook-status")?.textContent.includes("Recovery required"));
+  assert.equal(await page.locator("#export-research-records").isDisabled(), true, "corrupt notebook must not be exported as an empty backup");
+  await page.locator("#research-field").selectOption("ai");
+  await page.locator("#research-knowledge-state").selectOption("KNOWN_UNKNOWN");
+  await page.locator("#research-data-status").selectOption("OBSERVED");
+  await page.locator("#research-evidence-status").selectOption("UNREVIEWED");
+  await page.locator("#research-statement").fill("Attempted write while notebook recovery is required.");
+  await page.locator("#research-sources").fill("Test dataset | https://example.org/dataset | dataset");
+  await page.locator("#research-record-form button[type=submit]").click();
+  await page.waitForFunction(() => document.querySelector("#research-notebook-status")?.textContent.includes("Import a valid research backup"));
+  assert.equal(await page.evaluate(() => localStorage.getItem("future-signal:research-notebook:v1")), "{corrupted-json", "new writes must not overwrite unreadable notebook data");
+  await page.locator("#import-research-records").setInputFiles({
+    name: "recovery-backup.json", mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify({ schemaVersion: 1, records: JSON.parse(backupText) }))
+  });
+  await page.waitForFunction(() => document.querySelector("#research-notebook-status")?.textContent.includes("imported or updated locally"));
+  assert.equal(JSON.parse(await page.evaluate(() => localStorage.getItem("future-signal:research-notebook:v1"))).length, 1, "a valid backup must recover the notebook");
   assert.deepEqual(pageErrors, [], "malformed but structurally valid imported entries must not crash the UI");
 
   await page.setViewportSize({ width: 390, height: 844 });

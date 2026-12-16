@@ -22,6 +22,7 @@ function buildRecord(){
 }
 function render(){
  const list=$("research-record-list");list.replaceChildren();
+ $("export-research-records").disabled=storageRecoveryRequired;
  $("research-record-count").textContent=records.length+" LOCAL RECORDS";
  if(!records.length){list.append(el("p","No research records saved on this device yet."));return;}
  for(const record of records.slice().reverse().slice(0,30)){
@@ -55,11 +56,18 @@ function updateDataGuidance(){
 function init(){
  if(!$("research-notebook"))return;
  fillSelect("research-field",fields);fillSelect("research-knowledge-state",KNOWLEDGE_STATES);fillSelect("research-data-status",DATA_STATES);fillSelect("research-evidence-status",EVIDENCE_STATES);
- try{const saved=JSON.parse(localStorage.getItem(KEY)||"[]");if(Array.isArray(saved))records=saved.filter(validateResearchRecord);}catch{records=[];}
+ try{
+  const raw=localStorage.getItem(KEY);
+  if(raw!==null){
+   const saved=JSON.parse(raw);
+   if(!Array.isArray(saved)||saved.length>200||!saved.every(validateResearchRecord)||new Set(saved.map(record=>record.recordId)).size!==saved.length)throw new Error("Stored notebook is invalid.");
+   records=saved;
+  }
+ }catch{records=[];storageRecoveryRequired=true;}
  $("research-data-status").addEventListener("change",updateDataGuidance);
  $("research-record-form").addEventListener("submit",event=>{
   event.preventDefault();
-  try{const record=buildRecord();if(!validateResearchRecord(record))throw new Error("Record is incomplete or violates the selected evidence/data policy. Check the required provenance fields.");const previous=records;records=[...records,record].slice(-200);if(!persist()){records=previous;throw new Error("Browser storage is unavailable or full. Existing records were preserved; export a backup before continuing.");}$("research-notebook-status").textContent="Record saved locally as "+record.recordId+". It has not been independently verified or published.";event.target.reset();updateDataGuidance();render();}
+  try{if(storageRecoveryRequired)throw new Error("Stored research data is unreadable. Import a valid research backup to recover it; the original stored data has been preserved.");const record=buildRecord();if(!validateResearchRecord(record))throw new Error("Record is incomplete or violates the selected evidence/data policy. Check the required provenance fields.");const previous=records;records=[...records,record].slice(-200);if(!persist()){records=previous;throw new Error("Browser storage is unavailable or full. Existing records were preserved; export a backup before continuing.");}$("research-notebook-status").textContent="Record saved locally as "+record.recordId+". It has not been independently verified or published.";event.target.reset();updateDataGuidance();render();}
   catch(error){$("research-notebook-status").textContent=error.message;}
  });
  $("export-research-records").addEventListener("click",()=>download("future-signal-research-records.json",JSON.stringify({product:"FUTURE//SIGNAL",schemaVersion:1,exportedAt:new Date().toISOString(),records},null,2)));
@@ -77,5 +85,6 @@ function init(){
   finally{event.target.value="";}
  });
  render();updateDataGuidance();
+ if(storageRecoveryRequired)$("research-notebook-status").textContent="Recovery required: saved notebook data is unreadable. Import a valid backup before creating new records. The original stored data has not been overwritten.";
 }
 init();
