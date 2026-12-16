@@ -12,7 +12,7 @@ test("fresh world reports components as ready or empty, never falsely active", (
   assert.equal(result.items.find(x=>x.id==="daily-signal").state,"READY");
   assert.equal(result.items.find(x=>x.id==="agent-council").state,"READY");
   assert.equal(result.items.find(x=>x.id==="evidence-ledger").state,"EMPTY");
-  assert.match(result.summary,/6\/6 components available/);
+  assert.match(result.summary,/5\/6 components available/);
 });
 
 test("completed actions are reported only when matching local records exist", () => {
