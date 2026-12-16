@@ -305,7 +305,7 @@ test("research record merge deduplicates by ID and only accepts validated record
 
 
 test("mission arcade achievements unlock once and award permanent XP",()=>{
- const state={achievements:[],agentReports:[{signalId:"FS-1"}],blueprints:[],events:[],evidence:[],missions:[],exportCount:0};
+ const state={achievements:[],agentReports:[{signalId:"FS-1",outputs:SPECIALIST_ROLES.map(role=>({name:role.name,title:role.title,text:"A completed role output."}))}],blueprints:[],events:[],evidence:[],missions:[],exportCount:0};
  const first=evaluateAchievements(state);
  assert.deepEqual(first.unlocked.map(x=>x.id),["first-scan"]);
  assert.equal(first.xpAwarded,15);
