@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { getWorldHealth, isValidDailySignal } from "../scripts/lib/world-health.mjs";
+import { SPECIALIST_ROLES } from "../scripts/lib/agent-council.mjs";
 
 const signal = { id:"FS-20261215", date:"2026-12-15", domain:"SYSTEMS", family:"network",
   title:"Test", hook:"A test prompt", experiment:"Test experiment", variables:["a","b","c"],
@@ -34,7 +35,7 @@ test("malformed dates, IDs, variables, lenses and world metadata are unavailable
 });
 
 test("completed actions require a complete four-role council report and matching signal", () => {
-  const complete = ["NOVA","ATLAS","ECHO","FORGE"].map(name=>({name,title:"Role",text:"Output"}));
+  const complete = SPECIALIST_ROLES.map(role=>({name:role.name,title:role.title,text:"Output"}));
   const state = { ...empty, agentReports:[{signalId:signal.id,outputs:complete}], missions:["scan"],
     blueprints:[{tests:2}], events:[{text:"Simulation result recorded"}],
     evidence:[{verification:"unverified"}] };
@@ -46,6 +47,10 @@ test("completed actions require a complete four-role council report and matching
   assert.equal(result.items.find(x=>x.id==="evidence-ledger").state,"UNVERIFIED");
   assert.equal(getWorldHealth({signal:{...signal,id:"FS-OTHER"},state}).items.find(x=>x.id==="agent-council").state,"READY");
   assert.equal(getWorldHealth({signal,state:{...state,agentReports:[{signalId:signal.id,outputs:complete.slice(0,2)}]}}).items.find(x=>x.id==="agent-council").state,"READY");
+  const duplicateRole = [...complete.slice(0,3), {...complete[0]}];
+  assert.equal(getWorldHealth({signal,state:{...state,agentReports:[{signalId:signal.id,outputs:duplicateRole}]}}).items.find(x=>x.id==="agent-council").state,"READY");
+  const unknownRole = [...complete.slice(0,3), {name:"UNREGISTERED / ROLE",title:"Role",text:"Output"}];
+  assert.equal(getWorldHealth({signal,state:{...state,agentReports:[{signalId:signal.id,outputs:unknownRole}]}}).items.find(x=>x.id==="agent-council").state,"READY");
 });
 
 test("empty evidence is not misreported as verified or completed", () => {
