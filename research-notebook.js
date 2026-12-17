@@ -29,7 +29,9 @@ function render(){
  for(const record of records.slice().reverse().slice(0,30)){
   const article=el("article");article.className="research-record-card";
   const heading=el("h4",record.statement);const meta=el("p",record.fieldId.toUpperCase()+" · "+record.knowledgeState+" · "+record.dataStatus+" · "+record.evidenceStatus);
-  const sourceChecks=record.sources.map(assessSourceAuthenticity);\n  const sourceState=sourceChecks.length&&sourceChecks.every(item=>item.humanReviewRecorded)?"HUMAN REVIEW RECORDED · NOT AUTHENTICATED":"SOURCE METADATA UNVERIFIED";\n  const summary=el("p",record.sources.length+" source(s) · "+record.provenance.inputRecordIds.length+" lineage input(s) · "+record.limitations.length+" limitation(s) · "+sourceState);
+  const sourceChecks=record.sources.map(assessSourceAuthenticity);
+  const sourceState=sourceChecks.length&&sourceChecks.every(item=>item.humanReviewRecorded)?"HUMAN REVIEW RECORDED · NOT AUTHENTICATED":"SOURCE METADATA UNVERIFIED";
+  const summary=el("p",record.sources.length+" source(s) · "+record.provenance.inputRecordIds.length+" lineage input(s) · "+record.limitations.length+" limitation(s) · "+sourceState);
   const button=el("button","Export record JSON");button.type="button";button.addEventListener("click",()=>download(record.recordId+".json",JSON.stringify(record,null,2)));
   article.append(heading,meta,summary,button);list.append(article);
  }
