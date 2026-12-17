@@ -1,4 +1,5 @@
 import { validateResearchRecord, DATA_STATES, KNOWLEDGE_STATES, EVIDENCE_STATES } from "./scripts/lib/research-status.mjs";
+import { assessSourceAuthenticity } from "./scripts/lib/research-trust.mjs";
 import { parseResearchSources, validateResearchBackup, mergeResearchRecords } from "./scripts/lib/research-notebook.mjs";
 const $=id=>document.getElementById(id),KEY="future-signal:research-notebook:v1";
 const fields=["ai","robotics","quantum","iot","electronics","nanotech","energy","space","biotech"];
@@ -28,7 +29,7 @@ function render(){
  for(const record of records.slice().reverse().slice(0,30)){
   const article=el("article");article.className="research-record-card";
   const heading=el("h4",record.statement);const meta=el("p",record.fieldId.toUpperCase()+" · "+record.knowledgeState+" · "+record.dataStatus+" · "+record.evidenceStatus);
-  const summary=el("p",record.sources.length+" source(s) · "+record.provenance.inputRecordIds.length+" lineage input(s) · "+record.limitations.length+" limitation(s)");
+  const sourceChecks=record.sources.map(assessSourceAuthenticity);\n  const sourceState=sourceChecks.length&&sourceChecks.every(item=>item.humanReviewRecorded)?"HUMAN REVIEW RECORDED · NOT AUTHENTICATED":"SOURCE METADATA UNVERIFIED";\n  const summary=el("p",record.sources.length+" source(s) · "+record.provenance.inputRecordIds.length+" lineage input(s) · "+record.limitations.length+" limitation(s) · "+sourceState);
   const button=el("button","Export record JSON");button.type="button";button.addEventListener("click",()=>download(record.recordId+".json",JSON.stringify(record,null,2)));
   article.append(heading,meta,summary,button);list.append(article);
  }
@@ -67,7 +68,7 @@ function init(){
  $("research-data-status").addEventListener("change",updateDataGuidance);
  $("research-record-form").addEventListener("submit",event=>{
   event.preventDefault();
-  try{if(storageRecoveryRequired)throw new Error("Stored research data is unreadable. Import a valid research backup to recover it; the original stored data has been preserved.");const record=buildRecord();if(!validateResearchRecord(record))throw new Error("Record is incomplete or violates the selected evidence/data policy. Check the required provenance fields.");const previous=records;records=[...records,record].slice(-200);if(!persist()){records=previous;throw new Error("Browser storage is unavailable or full. Existing records were preserved; export a backup before continuing.");}$("research-notebook-status").textContent="Record saved locally as "+record.recordId+". It has not been independently verified or published.";event.target.reset();updateDataGuidance();render();}
+  try{if(storageRecoveryRequired)throw new Error("Stored research data is unreadable. Import a valid research backup to recover it; the original stored data has been preserved.");const record=buildRecord();if(!validateResearchRecord(record))throw new Error("Record is incomplete or violates the selected evidence/data policy. Check the required provenance fields.");const previous=records;records=[...records,record].slice(-200);if(!persist()){records=previous;throw new Error("Browser storage is unavailable or full. Existing records were preserved; export a backup before continuing.");}$("research-notebook-status").textContent="Record saved locally as "+record.recordId+". Source links are references only; publisher authenticity and scientific validity are not established. Use the shared submission form to contribute it for human review.";event.target.reset();updateDataGuidance();render();}
   catch(error){$("research-notebook-status").textContent=error.message;}
  });
  $("export-research-records").addEventListener("click",()=>download("future-signal-research-records.json",JSON.stringify({product:"FUTURE//SIGNAL",schemaVersion:1,exportedAt:new Date().toISOString(),records},null,2)));
@@ -79,7 +80,7 @@ function init(){
    if(!checked.valid)throw new Error(checked.error+" No records were imported.");
    const incoming=checked.records,previous=records,wasRecoveryRequired=storageRecoveryRequired;records=mergeResearchRecords(storageRecoveryRequired?[]:records,incoming);storageRecoveryRequired=false;
    if(!persist()){records=previous;storageRecoveryRequired=wasRecoveryRequired;throw new Error("Could not save imported records to browser storage. Existing records were preserved.");}
-   $("research-notebook-status").textContent=incoming.length+" validated record(s) imported or updated locally. Their evidence remains unverified.";
+   $("research-notebook-status").textContent=incoming.length+" structurally valid record(s) imported or updated locally. Source authenticity and scientific validity remain unestablished.";
    render();
   }catch(error){$("research-notebook-status").textContent=error.message||"Could not import research backup.";}
   finally{event.target.value="";}
