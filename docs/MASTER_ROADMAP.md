@@ -154,7 +154,7 @@ These are bounded static-site capabilities, not autonomous scientific discovery.
 
 ## Current verified baseline
 
-The current `main` branch plus the proposed PR #27 release candidate contains the following baseline (PR #27 items are not live on Pages until merged):
+The current `main` branch includes PR #27 (Learning Universe and Discovery Frontier), PR #43 (repository-wide verification), and PR #44 (shared specialist-report integrity). PR #45 is a pending World Bank data-integrity hardening change:
 - Static HTML/CSS/JavaScript frontend.
 - Searchable nine-field Technology Atlas and interactive conceptual cross-field graph, with typed research-record and source links in the Discovery Network.
 - Frontier research prompts, with no unsupported originality claims.
@@ -166,11 +166,11 @@ The current `main` branch plus the proposed PR #27 release candidate contains th
 - Paired deterministic baseline/intervention comparisons and sensitivity analysis.
 - Browser-local universe progress, missions, blueprints, evidence entries and eleven permanent Mission Arcade achievements.
 - World Bank Indicators API v2 data explorer with CSV/JSON exports.
-- Learning Universe with Beginner, Intermediate, Advanced and Expert paths across all nine fields (PR #27 candidate).
+- Learning Universe with Beginner, Intermediate, Advanced and Expert paths across all nine fields.
 - Discovery Frontier with documented search protocol, multiple source references, human-declared methods review, scoped novelty assessment and local JSON backup/restore (PR #27 candidate).
 - GitHub Actions generation and regression workflow.
 - GitHub Issue Forms for proposals and bug reports.
-- PR #27 candidate regression verification: 92 Node tests passed; Chromium, Firefox and WebKit browser smoke suites passed; the initial interactive-page axe-core WCAG 2.0/2.1/2.2 A/AA scan reported zero violations. This is automated evidence, not a complete manual accessibility audit.
+- Merged PR #44 verification: repository-wide source/JSON checks, the Node regression suite, and Chromium, Firefox and WebKit browser smoke suites passed. Chromium axe-core audits are automated regression evidence, not a complete manual accessibility audit. This is automated evidence, not a complete manual accessibility audit.
 
 The current platform does **not** provide a permanent backend, shared identity, multiplayer state, autonomous literature review, semantic novelty detection, validated real-world forecasts or independently verified discoveries. Feed records are source-linked leads until human review; the field graph is conceptual, not an empirical citation or causal graph. The repository is public but currently has no LICENSE file, so open-source reuse rights remain pending an owner-selected license.
 

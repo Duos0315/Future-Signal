@@ -25,24 +25,53 @@ export function buildWorldBankUrl({country="PAK",indicator="SP.POP.TOTL",startYe
 export async function fetchWorldBankIndicator({country="PAK",indicator="SP.POP.TOTL",startYear=2000,endYear=new Date().getUTCFullYear(),fetchImpl=globalThis.fetch,signal,timeoutMs=15000}={}){
  if(typeof fetchImpl!=="function")throw new TypeError("A Fetch-compatible function is required");
  if(!Number.isInteger(timeoutMs)||timeoutMs<1000||timeoutMs>60000)throw new RangeError("timeoutMs must be an integer from 1000 to 60000");
+ const countryCode=String(country).trim().toUpperCase();
  const seriesCode=String(indicator).trim().toUpperCase();
- const url=buildWorldBankUrl({country,indicator:seriesCode,startYear,endYear});
+ const url=buildWorldBankUrl({country:countryCode,indicator:seriesCode,startYear,endYear});
  const timeoutSignal=AbortSignal.timeout(timeoutMs);
  const requestSignal=signal?AbortSignal.any([signal,timeoutSignal]):timeoutSignal;
  const response=await fetchImpl(url,{headers:{Accept:"application/json"},signal:requestSignal});
  if(!response||response.ok!==true)throw new Error("World Bank request failed"+(response?.status?" (HTTP "+response.status+")":""));
  let payload;try{payload=await response.json();}catch{throw new Error("World Bank returned invalid JSON");}
  if(!Array.isArray(payload)||!payload[0]||!Array.isArray(payload[1]))throw new Error(payload?.[0]?.message?.[0]?.value||"World Bank response did not contain an indicator series");
- const rows=payload[1],first=rows.find(x=>x&&x.indicator&&x.country);
- if(!first)throw new Error("No observations were returned for this country and indicator");
+ const rows=payload[1];
+ if(!rows.length)throw new Error("No observations were returned for this country and indicator");
+ const first=rows[0];
+ if(!first||!first.indicator||!first.country||
+    String(first.country.id||"").toUpperCase()!==countryCode||
+    String(first.indicator.id||"").toUpperCase()!==seriesCode){
+  throw new Error("World Bank response identity did not match the requested country and indicator");
+ }
  const catalog=INDICATOR_CATALOG.find(x=>x.code===seriesCode);
- const observations=rows.filter(x=>x&&/^\d{4}$/.test(String(x.date))).map(x=>({year:Number(x.date),value:x.value===null?null:Number(x.value),unit:x.unit||catalog?.unit||"",observationStatus:x.obs_status||null,footnote:x.note||null})).filter(x=>x.value===null||Number.isFinite(x.value)).sort((a,b)=>a.year-b.year);
+ const seenYears=new Set();
+ const observations=rows.map((row,index)=>{
+  if(!row||!row.country||!row.indicator||
+     String(row.country.id||"").toUpperCase()!==countryCode||
+     String(row.indicator.id||"").toUpperCase()!==seriesCode){
+   throw new Error("World Bank returned a row for an unexpected country or indicator at index "+index);
+  }
+  if(typeof row.date!=="string"||!/^\d{4}$/.test(row.date)){
+   throw new Error("World Bank returned an invalid observation year at index "+index);
+  }
+  const year=Number(row.date);
+  if(year<startYear||year>endYear)throw new Error("World Bank returned an observation outside the requested period");
+  if(seenYears.has(year))throw new Error("World Bank returned a duplicate observation year: "+year);
+  seenYears.add(year);
+  let value=null;
+  if(row.value!==null){
+   if(typeof row.value==="number")value=row.value;
+   else if(typeof row.value==="string"&&row.value.trim()!=="")value=Number(row.value);
+   else throw new Error("World Bank returned an invalid observation value for "+year);
+   if(!Number.isFinite(value))throw new Error("World Bank returned a non-finite observation value for "+year);
+  }
+  return{year,value,unit:row.unit||catalog?.unit||"",observationStatus:row.obs_status||null,footnote:row.note||null};
+ }).sort((a,b)=>a.year-b.year);
  const valid=observations.filter(x=>x.value!==null);
  return{
   provider:"The World Bank",
   dataset:"World Development Indicators",
   sourceId:WORLD_BANK_SOURCE_ID,
-  country:{code:String(first.country.id||country).toUpperCase(),name:first.country.value||country},
+  country:{code:countryCode,name:first.country.value||countryCode},
   indicator:{code:seriesCode,name:first.indicator.value||catalog?.name||indicator,unit:catalog?.unit||first.unit||""},
   requestedPeriod:{startYear,endYear},
   retrievedAt:new Date().toISOString(),

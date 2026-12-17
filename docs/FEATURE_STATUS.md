@@ -1,7 +1,7 @@
 # FUTURE//SIGNAL — Verified Feature Status
 
 **Last reviewed:** 2026-12-17  
-**Review scope:** `main` includes PR #27 (Learning Universe and Discovery Frontier) and PR #43 (repository-wide source/JSON verification and initial achievement gate). PR #44 proposes a canonical role-ID report validator shared by achievements and World Cycle health; it is not merged until its CI checks pass. This document does not certify scientific validity.
+**Review scope:** `main` includes PR #27 (Learning Universe and Discovery Frontier), PR #43 (repository-wide source/JSON verification), and PR #44 (canonical specialist-report validation shared by achievements and World Cycle health). PR #45 proposes stricter World Bank observation validation and is pending CI. This document does not certify scientific validity.
 
 ## Core product feature matrix
 
@@ -28,7 +28,7 @@
 | Software regression tests | **Implemented** | Node test suite and pull-request CI cover core models, provenance, feeds, graph relationships, exports and specialist handoffs. |
 | Browser end-to-end tests | **Implemented — Chromium, Firefox and WebKit verified** | Pull-request CI passes the smoke suite in Chromium, Firefox and WebKit, including Technology Atlas, Agent Council, Mission Arcade, Learning Universe quiz, Discovery Frontier source review and backup import/export, World Bank mock-data CSV/JSON, Research Notebook, world export and mobile graph text fallback. | Edge coverage and deeper keyboard/assistive-technology journeys remain outstanding.
 | Scientific validation | **Partial / not established** | Software tests and deterministic reproducibility are not empirical validation. Each model needs suitable benchmarks, calibration/held-out data where applicable, uncertainty analysis and independent domain review. |
-| Accessibility | **Partial — multi-state scan remediation in progress** | Chromium pull-request smoke runs axe-core against WCAG 2.0/2.1/2.2 A/AA tags across learning/frontier/data, agent, simulation and mobile states. The World Bank table region is focusable, labelled and visibly focused, with a browser assertion. The latest merged main verification (2026-12-17) passed the core Node suite and cross-browser smoke matrix; the current PR #44 run adds regression coverage for the shared council validator. | Automated scans are not a full manual WCAG audit; manual keyboard-only, screen-reader, zoom/reflow and expert review remain outstanding. |
+| Accessibility | **Partial — multi-state scan remediation in progress** | Chromium pull-request smoke runs axe-core against WCAG 2.0/2.1/2.2 A/AA tags across learning/frontier/data, agent, simulation and mobile states. The World Bank table region is focusable, labelled and visibly focused, with a browser assertion. The latest merged main verification (2026-12-17) passed the core Node suite and cross-browser smoke matrix; the merged PR #44 run passed all three browser smoke suites and the shared council-validator regression suite. | Automated scans are not a full manual WCAG audit; manual keyboard-only, screen-reader, zoom/reflow and expert review remain outstanding. |
 | Security and privacy | **Implemented for current static boundary; review ongoing** | No credentials or remote agent execution; imported results are untrusted; local notebook data stays in browser storage. Continue security review as features evolve. |
 | Open-source licensing | **Owner decision required** | Repository is public, but no `LICENSE` file is present. Public visibility alone does not grant reuse rights. The owner must choose and add a license before claiming legally licensed open-source distribution. |
 | Digital FTE / autonomous orchestration | **Deferred by product decision** | Not part of the current Digital Universe scope. Do not build a parallel FTE subsystem unless the owner reopens that decision. |
@@ -53,7 +53,7 @@ The overall project must **not** be described as a scientifically validated disc
 - [x] Pull-request regression checks pass for merged feature batches.
 - [x] Chromium end-to-end smoke suite for core user journeys.
 - [x] Cross-browser smoke coverage for Chromium, Firefox and WebKit.
-- [x] Expanded multi-state axe-core WCAG 2.0/2.1/2.2 A/AA scan passed in the latest merged PR #43 verification; keep it as a regression gate.
+- [x] Expanded multi-state axe-core WCAG 2.0/2.1/2.2 A/AA scan passed in the latest merged PR #44 verification; keep it as a regression gate.
 - [ ] Add Edge coverage and deeper interaction journeys.
 - [ ] Model-specific benchmark and external validation plans.
 - [ ] Complete manual accessibility review: keyboard-only operation, screen-reader semantics/announcements, zoom/reflow and expert WCAG review.

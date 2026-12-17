@@ -18,3 +18,14 @@ test("World Bank requests always receive a bounded timeout signal",async()=>{
  assert.equal(requestOptions.signal.aborted,false);
  await assert.rejects(()=>fetchWorldBankIndicator({timeoutMs:100,fetchImpl:async()=>({ok:true,json:async()=>[]})}),/timeoutMs must be/);
 });
+
+test("World Bank adapter rejects mismatched identities, invalid years, duplicate years and non-finite values",async()=>{
+ const row=(date,value=1,overrides={})=>({country:{id:"PAK",value:"Pakistan"},indicator:{id:"SP.POP.TOTL",value:"Population, total"},date,value,...overrides});
+ const respond=rows=>async()=>({ok:true,json:async()=>[{page:1,pages:1,total:rows.length},rows]});
+ await assert.rejects(()=>fetchWorldBankIndicator({startYear:2020,endYear:2022,fetchImpl:respond([row("2020",1,{country:{id:"IND",value:"India"}})])}),/identity did not match/);
+ await assert.rejects(()=>fetchWorldBankIndicator({startYear:2020,endYear:2022,fetchImpl:respond([row("2019")])}),/outside the requested period/);
+ await assert.rejects(()=>fetchWorldBankIndicator({startYear:2020,endYear:2022,fetchImpl:respond([row("2020"),row("2020",2)])}),/duplicate observation year/);
+ await assert.rejects(()=>fetchWorldBankIndicator({startYear:2020,endYear:2022,fetchImpl:respond([row("2020","not-a-number")])}),/non-finite observation value/);
+ await assert.rejects(()=>fetchWorldBankIndicator({startYear:2020,endYear:2022,fetchImpl:respond([row("20x0")])}),/invalid observation year/);
+ await assert.rejects(()=>fetchWorldBankIndicator({startYear:2020,endYear:2022,fetchImpl:respond([row("2020",1,{indicator:{id:"NY.GDP.MKTP.CD",value:"GDP"}})])}),/identity did not match/);
+});
