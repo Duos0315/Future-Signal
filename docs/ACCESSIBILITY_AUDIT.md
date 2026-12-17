@@ -10,7 +10,7 @@ The pull-request browser suite runs axe-core in Chromium against the following W
 
 The browser journey covers the Learning Universe, Discovery Frontier, World Bank data explorer, Agent Council, simulation results and the mobile text alternative for the technology graph. Automated checks are a useful regression gate, not proof of full WCAG conformance.
 
-The earlier PR #27 CI run (2026-12-05) reported zero axe-core violations in the single audited interactive state. The expanded multi-state run on 2026-12-10 exposed a serious keyboard-access issue on the horizontally scrollable World Bank table at mobile width. The table region has keyboard focus, a region label and a visible focus indicator, and the browser test asserts that it receives focus. The merged PR #43 verification run passed the full Chromium, Firefox and WebKit smoke matrix, including the Chromium axe-core audits. Continue treating automated scans as a regression gate, not a substitute for manual review.
+The earlier PR #27 CI run (2026-12-05) reported zero axe-core violations in the single audited interactive state. The expanded multi-state run on 2026-12-10 exposed a serious keyboard-access issue on the horizontally scrollable World Bank table at mobile width. The table region has keyboard focus, a region label and a visible focus indicator, and the browser test asserts that it receives focus. The merged PR #44 verification run passed the full Chromium, Firefox and WebKit smoke matrix, including the Chromium axe-core audits. Continue treating automated scans as a regression gate, not a substitute for manual review.
 
 ## Manual release checklist
 
