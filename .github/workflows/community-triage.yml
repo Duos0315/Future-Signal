@@ -22,6 +22,9 @@ jobs:
             if (title.startsWith("[Signal proposal]")) {
               labels = ["community-proposal", "needs-review"];
               message = "Thanks for proposing a signal. This submission is queued for **human review**. It is not automatically published or scientifically verified. A maintainer will assess the hypothesis, method, evidence, limitations and safety before deciding whether it can enter the project.";
+            } else if (title.startsWith("[Research submission]")) {
+              labels = ["research-submission", "needs-review"];
+              message = "Thanks for contributing a research record. This issue is now part of the shared repository intake ledger and is queued for **human review**. The submitted sources and claims are not authenticated or scientifically verified by this workflow. Please keep confidential or sensitive information out of public issues.";
             } else if (title.startsWith("[Bug]")) {
               labels = ["bug", "needs-triage"];
               message = "Thanks for the reproducible report. It has been labelled for maintainer triage. If possible, please add browser details and the smallest set of steps that reproduces the issue.";
