@@ -15,7 +15,7 @@ test("valid daily signal passes the same structural contract as the generator", 
   assert.equal(isValidDailySignal(signal), true);
   const result = getWorldHealth({signal,state:empty});
   assert.equal(result.items[0].state,"READY");
-  assert.match(result.summary,/5\/6 components available/);
+  assert.match(result.summary,/6\/6 components available/);
 });
 
 test("malformed dates, IDs, variables, lenses and world metadata are unavailable", () => {
