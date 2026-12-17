@@ -1,0 +1,111 @@
+name: Research submission
+description: Submit a research record for shared, human-reviewed project storage.
+title: "[Research submission] "
+labels: ["research-submission", "needs-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Public research intake
+        Submissions are stored as GitHub Issues in the FUTURE//SIGNAL repository so maintainers and contributors can review a shared record. This is a public repository: do not include private, personal, confidential, patient, security-sensitive or copyrighted full-text material.
+
+        A submitted URL is not authenticated by this form. A complete submission is not a verified discovery. Maintainers may request evidence, methods, independent replication or corrections.
+  - type: input
+    id: record_id
+    attributes:
+      label: Research record ID
+      description: Stable ID from the Research Notebook, if available.
+      placeholder: FS-REC-...
+    validations:
+      required: true
+  - type: dropdown
+    id: field
+    attributes:
+      label: Research field
+      options:
+        - AI
+        - Robotics
+        - Quantum computing
+        - Internet of Things
+        - Electronics
+        - Nanotechnology
+        - Energy and climate
+        - Space
+        - Biotechnology
+        - Cross-disciplinary / other
+    validations:
+      required: true
+  - type: dropdown
+    id: data_class
+    attributes:
+      label: Data class
+      options:
+        - OBSERVED
+        - DERIVED
+        - IMPUTED
+        - SYNTHETIC
+        - HYPOTHETICAL
+        - UNKNOWN
+    validations:
+      required: true
+  - type: textarea
+    id: statement
+    attributes:
+      label: Research statement or question
+      description: Separate observation, interpretation and hypothesis.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: method
+    attributes:
+      label: Method, inputs and reproducibility
+      description: Include model/version, data identifiers, units, parameters, seeds, trial count and exact reproduction steps where applicable.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Source register
+      description: For each source provide title, publisher, canonical URL, version/release, publication/update date and retrieval date. State what you personally checked. Do not claim platform verification.
+    validations:
+      required: false
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Results, benchmark and uncertainty
+      description: Include baseline, sample size, metrics/units, uncertainty, sensitivity, negative results and known failure cases.
+    validations:
+      required: false
+  - type: textarea
+    id: limitations
+    attributes:
+      label: Limitations, assumptions and unsupported uses
+    validations:
+      required: true
+  - type: textarea
+    id: independent_review
+    attributes:
+      label: Independent review or replication
+      description: Reviewer role/affiliation (no private contact details), review date, outcome and public evidence URL; write "not yet performed" if none.
+    validations:
+      required: true
+  - type: textarea
+    id: record_json
+    attributes:
+      label: Research Notebook JSON record
+      description: Paste the exported single-record JSON if available. Do not paste secrets or sensitive data.
+      render: json
+    validations:
+      required: false
+  - type: checkboxes
+    id: declarations
+    attributes:
+      label: Submission declarations
+      options:
+        - label: I understand this submission will be public and may be retained in the repository issue history.
+          required: true
+        - label: I have not included confidential, sensitive personal, patient or security-sensitive information.
+          required: true
+        - label: I understand that structural checks and source links do not establish authenticity or scientific validity.
+          required: true
