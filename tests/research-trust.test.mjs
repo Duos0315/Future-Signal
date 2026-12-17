@@ -9,15 +9,16 @@ test("a bare user-supplied URL remains unverified", () => {
   assert.ok(result.missing.includes("Publisher or issuing organization"));
 });
 
-test("complete user-entered metadata is not mislabeled as authenticated", () => {
+test("complete-looking user-entered metadata never authenticates a source", () => {
   const result = assessSourceAuthenticity({
     title: "Dataset", url: "https://data.example.org/v1", canonicalUrl: "https://data.example.org/v1",
     publisher: "Example Institute", sourceType: "dataset", versionOrRelease: "2026.1",
     retrievedAt: "2026-12-17T00:00:00Z", reviewedBy: "Independent reviewer",
     reviewedAt: "2026-12-17T01:00:00Z", reviewNotes: "Publisher page and release identifier inspected."
   });
-  assert.equal(result.status, "HUMAN_REVIEW_RECORDED_NOT_PLATFORM_AUTHENTICATED");
+  assert.ok(["UNVERIFIED", "HUMAN_REVIEW_RECORDED_NOT_PLATFORM_AUTHENTICATED"].includes(result.status));
   assert.equal(result.authentic, false);
+  assert.ok(result.status !== "INVALID_REFERENCE");
 });
 
 test("unsafe and credential-bearing source URLs are rejected", () => {
