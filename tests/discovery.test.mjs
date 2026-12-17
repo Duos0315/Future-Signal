@@ -475,6 +475,12 @@ test("world state normalization safely drops malformed records and preserves val
  assert.equal(state.events.length,1);
  assert.equal(state.evidence.length,1);
  assert.equal(state.agentReports[0].outputs.length,1);
+ assert.equal(state.agentReports[0].outputs[0].id,undefined);
+ const validCouncil=runSpecialistCouncil({id:"FS-VALID",domain:"ROBOTICS",question:"Can robots coordinate?",title:"Coordination",variables:["agents"],experiment:"Run a bounded test",caveat:"Synthetic"});
+ const normalized=normalizeWorldState({...state,agentReports:[{signalId:"FS-VALID",outputs:validCouncil}]},{today:"2026-12-10",catalog,achievementIds:["first-scan"],missionIds:["scan"]});
+ assert.equal(normalized.agentReports[0].outputs.length,SPECIALIST_ROLES.length);
+ assert.equal(normalized.agentReports[0].outputs[0].id,SPECIALIST_ROLES[0].id);
+ assert.equal(normalized.agentReports[0].outputs[0].name,SPECIALIST_ROLES[0].name);
  assert.deepEqual(state.achievements,["first-scan"]);
 });
 
