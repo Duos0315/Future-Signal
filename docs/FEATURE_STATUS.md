@@ -1,14 +1,14 @@
 # FUTURE//SIGNAL — Verified Feature Status
 
-**Last reviewed:** 2026-12-10  
-**Review scope:** `main` plus proposed PR #27 (`engineering/frontier-learning-foundation`). Entries marked “PR #27 — pending merge” are implemented on that branch, not yet part of the deployed `main` site. This document does not certify scientific validity.
+**Last reviewed:** 2026-12-17  
+**Review scope:** `main` includes PR #27 (Learning Universe and Discovery Frontier) and PR #43 (repository-wide source/JSON verification and initial achievement gate). PR #44 proposes a canonical role-ID report validator shared by achievements and World Cycle health; it is not merged until its CI checks pass. This document does not certify scientific validity.
 
 ## Core product feature matrix
 
 | Product feature | Status | What exists now | Boundary / remaining work |
 |---|---|---|---|
-| Learning Universe | **PR #27 — pending merge** | Four learning levels across all nine curated fields, with plain-language explanations, objectives, worked examples, guided activities, research questions and knowledge checks. | Content breadth and subject-matter accuracy need ongoing expert review; checks are not certification. |
-| Discovery Frontier | **PR #27 — pending merge** | Versioned frontier records, complete search protocol, multiple HTTPS sources, auditable user-declared source reviews, scoped human novelty outcomes, local storage and JSON backup/restore. | No automated literature search, identity authentication, source authenticity check, universal novelty detector or cloud collaboration. |
+| Learning Universe | **Implemented** | Four learning levels across all nine curated fields, with plain-language explanations, objectives, worked examples, guided activities, research questions and knowledge checks. | Content breadth and subject-matter accuracy need ongoing expert review; checks are not certification. |
+| Discovery Frontier | **Implemented** | Versioned frontier records, complete search protocol, multiple HTTPS sources, auditable user-declared source reviews, scoped human novelty outcomes, local storage and JSON backup/restore. | No automated literature search, identity authentication, source authenticity check, universal novelty detector or cloud collaboration. |
 | Technology Universe | **Implemented** | Searchable nine-field atlas: AI, robotics, quantum, IoT, electronics, nanotechnology, energy/climate, space and biotechnology; subtopics, frontier prompts, starting sources and curated links. | Coverage is curated, not exhaustive. New domains and specialist literature reviews remain future work. |
 | Mission Arcade | **Implemented** | Three daily directives (scan, prototype, discover), local XP/stages, blueprints, synthetic stress tests and eleven permanent achievements. | No multiplayer, cloud identity, seasonal competition or large campaign/level editor. |
 | Simulation Lab | **Implemented — teaching scope** | Network, swarm and bounded-resource/energy models; deterministic seeds, 100-trial runs, paired baseline/intervention comparisons, one-factor sensitivity, CSV and JSON exports. | Models are synthetic teaching abstractions. They are not calibrated physical simulators, validated forecasts or safety tools. |
@@ -28,7 +28,7 @@
 | Software regression tests | **Implemented** | Node test suite and pull-request CI cover core models, provenance, feeds, graph relationships, exports and specialist handoffs. |
 | Browser end-to-end tests | **Implemented — Chromium, Firefox and WebKit verified** | Pull-request CI passes the smoke suite in Chromium, Firefox and WebKit, including Technology Atlas, Agent Council, Mission Arcade, Learning Universe quiz, Discovery Frontier source review and backup import/export, World Bank mock-data CSV/JSON, Research Notebook, world export and mobile graph text fallback. | Edge coverage and deeper keyboard/assistive-technology journeys remain outstanding.
 | Scientific validation | **Partial / not established** | Software tests and deterministic reproducibility are not empirical validation. Each model needs suitable benchmarks, calibration/held-out data where applicable, uncertainty analysis and independent domain review. |
-| Accessibility | **Partial — multi-state scan remediation in progress** | Chromium pull-request smoke runs axe-core against WCAG 2.0/2.1/2.2 A/AA tags across learning/frontier/data, agent, simulation and mobile states. The first expanded run found one serious keyboard-access issue on the horizontally scrollable World Bank table; the region is now focusable, labelled and visibly focused, with a browser assertion added. | The fix awaits the latest CI rerun. Automated scans are not a full manual WCAG audit; manual keyboard-only, screen-reader, zoom/reflow and expert review remain outstanding. |
+| Accessibility | **Partial — multi-state scan remediation in progress** | Chromium pull-request smoke runs axe-core against WCAG 2.0/2.1/2.2 A/AA tags across learning/frontier/data, agent, simulation and mobile states. The World Bank table region is focusable, labelled and visibly focused, with a browser assertion. The latest merged main verification (2026-12-17) passed the core Node suite and cross-browser smoke matrix; the current PR #44 run adds regression coverage for the shared council validator. | Automated scans are not a full manual WCAG audit; manual keyboard-only, screen-reader, zoom/reflow and expert review remain outstanding. |
 | Security and privacy | **Implemented for current static boundary; review ongoing** | No credentials or remote agent execution; imported results are untrusted; local notebook data stays in browser storage. Continue security review as features evolve. |
 | Open-source licensing | **Owner decision required** | Repository is public, but no `LICENSE` file is present. Public visibility alone does not grant reuse rights. The owner must choose and add a license before claiming legally licensed open-source distribution. |
 | Digital FTE / autonomous orchestration | **Deferred by product decision** | Not part of the current Digital Universe scope. Do not build a parallel FTE subsystem unless the owner reopens that decision. |
@@ -42,14 +42,14 @@ The overall project must **not** be described as a scientifically validated disc
 ## Release checklist
 
 - [x] Main feature modules and their explicit boundaries documented.
-- [x] Learning and frontier workflow documented on PR #27; browser workflows verified in Chromium, Firefox and WebKit.
+- [x] Learning and frontier workflow merged through PR #27; browser workflows verified in Chromium, Firefox and WebKit.
 - [x] Research data classes and provenance rules documented.
 - [x] Synthetic-model limitations disclosed.
 - [x] CSV and JSON export paths remain separate.
 - [x] Pull-request regression checks pass for merged feature batches.
 - [x] Chromium end-to-end smoke suite for core user journeys.
 - [x] Cross-browser smoke coverage for Chromium, Firefox and WebKit.
-- [ ] Expanded multi-state axe-core WCAG 2.0/2.1/2.2 A/AA scan passes after the scrollable-table keyboard-accessibility fix.
+- [x] Expanded multi-state axe-core WCAG 2.0/2.1/2.2 A/AA scan passed in the latest merged PR #43 verification; keep it as a regression gate.
 - [ ] Add Edge coverage and deeper interaction journeys.
 - [ ] Model-specific benchmark and external validation plans.
 - [ ] Complete manual accessibility review: keyboard-only operation, screen-reader semantics/announcements, zoom/reflow and expert WCAG review.
