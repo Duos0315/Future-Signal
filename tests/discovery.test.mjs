@@ -264,7 +264,7 @@ test("research notebook is wired to provenance validation and local-only persist
  assert.ok(module.includes("validateResearchRecord"));
  assert.ok(module.includes("localStorage"));
  assert.ok(module.includes("application/json"));
- assert.ok(module.includes("has not been independently verified"));
+ assert.ok(module.includes("Source links are references only"));
  assert.ok(module.includes("parseResearchSources"));
  assert.ok(contracts.includes("parseResearchSources"));
  assert.ok(contracts.includes("must use a safe HTTPS URL"));
