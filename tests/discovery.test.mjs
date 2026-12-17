@@ -305,7 +305,8 @@ test("research record merge deduplicates by ID and only accepts validated record
 
 
 test("mission arcade achievements unlock once and award permanent XP",()=>{
- const state={achievements:[],agentReports:[{signalId:"FS-1",outputs:SPECIALIST_ROLES.map(role=>({name:role.name,title:role.title,text:"A completed role output."}))}],blueprints:[],events:[],evidence:[],missions:[],exportCount:0};
+ const signal={id:"FS-1",domain:"ROBOTICS",question:"Can local robots coordinate?",title:"Coordination",variables:["agent count","coverage"],experiment:"Run a bounded grid trial",caveat:"Synthetic grid model only"};
+ const state={achievements:[],agentReports:[{signalId:"FS-1",outputs:runSpecialistCouncil(signal)}],blueprints:[],events:[],evidence:[],missions:[],exportCount:0};
  const first=evaluateAchievements(state);
  assert.deepEqual(first.unlocked.map(x=>x.id),["first-scan"]);
  assert.equal(first.xpAwarded,15);
@@ -313,6 +314,19 @@ test("mission arcade achievements unlock once and award permanent XP",()=>{
  assert.equal(evaluateAchievements(state).unlocked.length,0);
  assert.equal(getAchievementStatus(state).length,ARCADE_ACHIEVEMENTS.length);
  assert.equal(getAchievementStatus(state).find(x=>x.id==="first-scan").unlocked,true);
+});
+
+test("mission arcade refuses partial, renamed, duplicate and mismatched council reports",()=>{
+ const signal={id:"FS-2",domain:"ROBOTICS",question:"Can local robots coordinate?",title:"Coordination",variables:["agent count"],experiment:"Run a bounded grid trial",caveat:"Synthetic grid model only"};
+ const complete=runSpecialistCouncil(signal);
+ const base={achievements:[],blueprints:[],events:[],evidence:[],missions:[],exportCount:0};
+ const report=outputs=>({signalId:signal.id,outputs});
+ for(const outputs of [complete.slice(0,3),[...complete.slice(0,3),complete[0]],[...complete.slice(0,3),{...complete[3],id:"external",name:"UNREGISTERED / ROLE"}],complete.map((item,index)=>index===0?{...item,title:"Renamed role"}:item)]) {
+  assert.deepEqual(evaluateAchievements({...base,agentReports:[report(outputs)]}).unlocked,[]);
+ }
+ assert.deepEqual(evaluateAchievements({...base,agentReports:[report(complete)]}).unlocked.map(item=>item.id),["first-scan"]);
+ assert.deepEqual(evaluateAchievements({...base,agentReports:[report(complete)]}).xpAwarded,15);
+ assert.deepEqual(evaluateAchievements({...base,agentReports:[{...report(complete),signalId:" " }]}).unlocked,[]);
 });
 
 test("mission arcade rewards reflect design, testing and critical evidence milestones",()=>{
@@ -461,6 +475,12 @@ test("world state normalization safely drops malformed records and preserves val
  assert.equal(state.events.length,1);
  assert.equal(state.evidence.length,1);
  assert.equal(state.agentReports[0].outputs.length,1);
+ assert.equal(state.agentReports[0].outputs[0].id,undefined);
+ const validCouncil=runSpecialistCouncil({id:"FS-VALID",domain:"ROBOTICS",question:"Can robots coordinate?",title:"Coordination",variables:["agents"],experiment:"Run a bounded test",caveat:"Synthetic"});
+ const normalized=normalizeWorldState({...state,agentReports:[{signalId:"FS-VALID",outputs:validCouncil}]},{today:"2026-12-10",catalog,achievementIds:["first-scan"],missionIds:["scan"]});
+ assert.equal(normalized.agentReports[0].outputs.length,SPECIALIST_ROLES.length);
+ assert.equal(normalized.agentReports[0].outputs[0].id,SPECIALIST_ROLES[0].id);
+ assert.equal(normalized.agentReports[0].outputs[0].name,SPECIALIST_ROLES[0].name);
  assert.deepEqual(state.achievements,["first-scan"]);
 });
 

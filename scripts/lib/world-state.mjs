@@ -78,7 +78,7 @@ export function normalizeWorldState(raw, { today, catalog, achievementIds, missi
     if (!report || !safeId(report.signalId) || !Array.isArray(report.outputs) || report.outputs.length > 8) return [];
     const outputs = report.outputs.flatMap(output =>
       output && text(output.name, 120) && text(output.title, 120) && text(output.text, 12000)
-        ? [{ name: output.name, title: output.title, text: output.text }] : []
+        ? [{ ...(safeId(output.id) ? { id: output.id } : {}), name: output.name, title: output.title, text: output.text }] : []
     );
     return outputs.length ? [{
       date: text(report.date, 40) ? report.date : "",

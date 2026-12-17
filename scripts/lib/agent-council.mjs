@@ -24,6 +24,28 @@ export const SPECIALIST_ROLES = [
   }
 ];
 
+export function isCompleteCouncilReport(report, expectedSignalId = null) {
+  if (!report || typeof report !== "object" ||
+      typeof report.signalId !== "string" || !report.signalId.trim() ||
+      (expectedSignalId !== null && report.signalId !== expectedSignalId) ||
+      !Array.isArray(report.outputs) || report.outputs.length !== SPECIALIST_ROLES.length) return false;
+
+  const outputs = new Map();
+  for (const output of report.outputs) {
+    if (!output || typeof output !== "object" ||
+        typeof output.id !== "string" || outputs.has(output.id)) return false;
+    outputs.set(output.id, output);
+  }
+
+  return SPECIALIST_ROLES.every(role => {
+    const output = outputs.get(role.id);
+    return Boolean(output &&
+      output.name === role.name &&
+      output.title === role.title &&
+      typeof output.text === "string" && output.text.trim());
+  });
+}
+
 function buildDeliverable(roleId, signal, prior) {
   const variables = list(signal.variables);
   const question = clean(signal.question, clean(signal.title, "Define a research question"));

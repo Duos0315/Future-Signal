@@ -75,6 +75,7 @@ Open http://localhost:8000.
 Run tests and generate a deterministic daily signal:
 
 ```bash
+npm run check
 npm test
 npm run generate
 ```
@@ -102,6 +103,7 @@ npm run fetch:discoveries
 - `data/daily.json`, `data/archive/index.json` — daily signal and rolling history
 - `data/discoveries.json` — source-linked, unreviewed discovery leads
 - `schemas/` — versioned external agent task/result JSON schemas
+- `scripts/check-project.mjs` — repository-wide JavaScript syntax and JSON parsing checks (`npm run check`)
 - `tests/` — zero-dependency Node.js regression tests
 - `scripts/browser-smoke.mjs` — Chromium/Firefox/WebKit end-to-end smoke suite including mocked World Bank CSV/JSON exports, plus a Chromium axe-core WCAG A/AA gate blocking critical/serious violations (run in pull-request CI)
 - `scripts/lib/discovery-network.mjs` — typed graph builder for explicit field, archive, research-record and source relationships

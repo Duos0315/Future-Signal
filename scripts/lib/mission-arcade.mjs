@@ -1,17 +1,7 @@
-import { SPECIALIST_ROLES } from "./agent-council.mjs";
+import { isCompleteCouncilReport } from "./agent-council.mjs";
 
 const hasCompleteCouncilReport = state => Array.isArray(state?.agentReports) &&
-  state.agentReports.some(report => {
-    if (!report || typeof report.signalId !== "string" || !report.signalId.trim() ||
-        !Array.isArray(report.outputs) || report.outputs.length !== SPECIALIST_ROLES.length) return false;
-    const names = report.outputs.map(output => output?.name);
-    return new Set(names).size === SPECIALIST_ROLES.length &&
-      SPECIALIST_ROLES.every(role => report.outputs.some(output =>
-        output?.name === role.name &&
-        typeof output.title === "string" && output.title.trim() &&
-        typeof output.text === "string" && output.text.trim()
-      ));
-  });
+  state.agentReports.some(report => isCompleteCouncilReport(report));
 
 const definitions=[
  {id:"first-scan",name:"Frontier Scout",description:"Run the specialist council at least once.",requirement:"Complete a frontier scan",reward:15,done:hasCompleteCouncilReport},
