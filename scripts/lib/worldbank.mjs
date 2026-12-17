@@ -50,7 +50,7 @@ export async function fetchWorldBankIndicator({country="PAK",indicator="SP.POP.T
      String(row.indicator.id||"").toUpperCase()!==seriesCode){
    throw new Error("World Bank returned a row for an unexpected country or indicator at index "+index);
   }
-  if(typeof row.date!=="string"||!/^\\d{4}$/.test(row.date)){
+  if(typeof row.date!=="string"||!/^\d{4}$/.test(row.date)){
    throw new Error("World Bank returned an invalid observation year at index "+index);
   }
   const year=Number(row.date);
