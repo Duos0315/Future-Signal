@@ -51,6 +51,10 @@ test("completed actions require a complete four-role council report and matching
   assert.equal(getWorldHealth({signal,state:{...state,agentReports:[{signalId:signal.id,outputs:duplicateRole}]}}).items.find(x=>x.id==="agent-council").state,"READY");
   const unknownRole = [...complete.slice(0,3), {...complete[3],id:"external",name:"UNREGISTERED / ROLE"}];
   assert.equal(getWorldHealth({signal,state:{...state,agentReports:[{signalId:signal.id,outputs:unknownRole}]}}).items.find(x=>x.id==="agent-council").state,"READY");
+  const reportWithWrongTitle = complete.map((output,index)=>index===0?{...output,title:"Forged title"}:output);
+  assert.equal(getWorldHealth({signal,state:{...state,agentReports:[{signalId:signal.id,outputs:reportWithWrongTitle}]}}).items.find(x=>x.id==="agent-council").state,"READY");
+  const twoReports = [{signalId:signal.id,outputs:complete.slice(0,2)},{signalId:signal.id,outputs:complete.slice(2)}];
+  assert.equal(getWorldHealth({signal,state:{...state,agentReports:twoReports}}).items.find(x=>x.id==="agent-council").state,"READY");
   const renamedRole = complete.map((output,index)=>index===0?{...output,name:"Pretend Scout"}:output);
   assert.equal(isCompleteCouncilReport({signalId:signal.id,outputs:renamedRole},signal.id),false);
   assert.equal(isCompleteCouncilReport({signalId:signal.id,outputs:complete.slice(0,3)},signal.id),false);
