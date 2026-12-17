@@ -1,30 +1,30 @@
 {
-  "date": "2026-12-16",
-  "id": "FS-20261216",
-  "domain": "NETWORKS + PHYSICS",
-  "family": "network",
+  "date": "2026-12-17",
+  "id": "FS-20261217",
+  "domain": "AGRICULTURE + WATER",
+  "family": "energy",
   "world": {
     "version": 1,
-    "cycle": "2026-12-16",
-    "biome": "ORBITAL FRONTIER",
-    "anomaly": "Resource loop instability",
+    "cycle": "2026-12-17",
+    "biome": "QUANTUM GARDENS",
+    "anomaly": "Hidden dependency detected",
     "modifier": {
       "parameter": "pressure",
       "delta": 5,
-      "label": "Resource loop instability",
-      "description": "A volatile cycle raises the default pressure setting."
+      "label": "Hidden dependency detected",
+      "description": "A dependency anomaly raises the default pressure setting."
     }
   },
-  "title": "Can resilient networks work with less control?",
+  "title": "Can distributed irrigation work with less control?",
   "hook": "What changes when coordination is distributed instead of directed from one central point? Separate measurable behavior from the metaphor.",
-  "experiment": "Build a ring network with local links. Remove nodes randomly, then measure the largest surviving connected component across repeated trials.",
+  "experiment": "Treat stored water as a bounded resource reservoir. Vary replenishment rate and demand volatility; measure the share of time demand is fully served and the reserve left over.",
   "variables": [
-    "network size",
-    "local connection radius",
-    "node failure rate"
+    "storage capacity",
+    "replenishment rate",
+    "demand volatility"
   ],
-  "question": "When does a connected system stop being connected?",
-  "caveat": "A simplified graph model; not a validated model of real infrastructure.",
+  "question": "How reliably can a distributed water reserve meet changing irrigation demand?",
+  "caveat": "Illustrative resource-balance model; it does not model soil, crop physiology or field irrigation.",
   "lenses": [
     {
       "role": "Systems mapper",

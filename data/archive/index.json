@@ -1,6 +1,51 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "items": [
+    {
+      "date": "2026-12-17",
+      "id": "FS-20261217",
+      "domain": "AGRICULTURE + WATER",
+      "family": "energy",
+      "world": {
+        "version": 1,
+        "cycle": "2026-12-17",
+        "biome": "QUANTUM GARDENS",
+        "anomaly": "Hidden dependency detected",
+        "modifier": {
+          "parameter": "pressure",
+          "delta": 5,
+          "label": "Hidden dependency detected",
+          "description": "A dependency anomaly raises the default pressure setting."
+        }
+      },
+      "title": "Can distributed irrigation work with less control?",
+      "hook": "What changes when coordination is distributed instead of directed from one central point? Separate measurable behavior from the metaphor.",
+      "experiment": "Treat stored water as a bounded resource reservoir. Vary replenishment rate and demand volatility; measure the share of time demand is fully served and the reserve left over.",
+      "variables": [
+        "storage capacity",
+        "replenishment rate",
+        "demand volatility"
+      ],
+      "question": "How reliably can a distributed water reserve meet changing irrigation demand?",
+      "caveat": "Illustrative resource-balance model; it does not model soil, crop physiology or field irrigation.",
+      "lenses": [
+        {
+          "role": "Systems mapper",
+          "task": "Map the system boundary, key components, feedback loops and possible bottlenecks."
+        },
+        {
+          "role": "Skeptic",
+          "task": "State one observation that would weaken this hypothesis. Identify a competing explanation."
+        },
+        {
+          "role": "Experimentalist",
+          "task": "Choose a control condition, change one variable, and define a measurable outcome before running the test."
+        }
+      ],
+      "generated_by": "FUTURE//SIGNAL deterministic rules engine",
+      "model": "rules-v4",
+      "status": "hypothesis-prompt"
+    },
     {
       "date": "2026-12-16",
       "id": "FS-20261216",
