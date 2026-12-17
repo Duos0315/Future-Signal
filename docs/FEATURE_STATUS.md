@@ -33,6 +33,10 @@
 | Open-source licensing | **Owner decision required** | Repository is public, but no `LICENSE` file is present. Public visibility alone does not grant reuse rights. The owner must choose and add a license before claiming legally licensed open-source distribution. |
 | Digital FTE / autonomous orchestration | **Deferred by product decision** | Not part of the current Digital Universe scope. Do not build a parallel FTE subsystem unless the owner reopens that decision. |
 
+### World Cycle status semantics
+
+The six World Cycle cards report component availability separately from completion. A valid daily prompt, a ready-to-run council, an empty evidence ledger and unused tools are available states; they are not completed work. The evidence ledger remains explicitly empty or unverified until a person reviews its sources. The council is completed only when one report for the active signal contains exactly one non-empty output for each registered specialist ID, name and title. Fragmented, renamed, unknown-role, partial or mismatched-signal reports do not count. This is a structural integrity check, not a scientific-quality score.
+
 ## What “complete” can honestly mean
 
 The current static Digital Universe baseline is designed for GitHub Pages and does not require paid APIs, an always-on backend or an LLM. These are current implementation choices, not permanent product prohibitions.
