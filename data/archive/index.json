@@ -1,6 +1,51 @@
 {
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "items": [
+    {
+      "date": "2026-12-20",
+      "id": "FS-20261220",
+      "domain": "BIOLOGY + COMPUTING",
+      "family": "network",
+      "world": {
+        "version": 1,
+        "cycle": "2026-12-20",
+        "biome": "NEON BIOSPHERE",
+        "anomaly": "Dormant network transmission",
+        "modifier": {
+          "parameter": "pressure",
+          "delta": -5,
+          "label": "Dormant network transmission",
+          "description": "A calmer cycle reduces the default pressure setting."
+        }
+      },
+      "title": "What can mycelium networks teach us about distributed computers?",
+      "hook": "A mechanism from one field may offer a useful lens for another. The point is to make the analogy precise enough to test—and identify where it breaks.",
+      "experiment": "Represent modules as a ring graph with local dependencies. Remove nodes at random and measure the largest surviving connected subsystem across repeated trials.",
+      "variables": [
+        "module count",
+        "dependency radius",
+        "module failure rate"
+      ],
+      "question": "Can local rules create robust global coordination?",
+      "caveat": "Graph-connectivity analogy only; it does not simulate packet routing, delivery success, neural activity or biological adaptation.",
+      "lenses": [
+        {
+          "role": "Systems mapper",
+          "task": "Map the system boundary, key components, feedback loops and possible bottlenecks."
+        },
+        {
+          "role": "Skeptic",
+          "task": "State one observation that would weaken this hypothesis. Identify a competing explanation."
+        },
+        {
+          "role": "Experimentalist",
+          "task": "Choose a control condition, change one variable, and define a measurable outcome before running the test."
+        }
+      ],
+      "generated_by": "FUTURE//SIGNAL deterministic rules engine",
+      "model": "rules-v4",
+      "status": "hypothesis-prompt"
+    },
     {
       "date": "2026-12-19",
       "id": "FS-20261219",
