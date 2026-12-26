@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T14:00:27.264Z",
-  "retrievedAt": "2026-12-25T14:00:27.264Z",
+  "generatedAt": "2026-12-26T13:25:56.576Z",
+  "retrievedAt": "2026-12-26T13:25:56.576Z",
   "notice": "These are source-linked discovery leads, not verified discoveries. Preprints may not be peer reviewed. Review the original source before relying on any claim.",
   "sources": [
     {
@@ -14,7 +14,7 @@
       "sourceId": "nasa",
       "status": "ok",
       "error": null,
-      "itemCount": 5
+      "itemCount": 4
     },
     {
       "sourceId": "nist",
