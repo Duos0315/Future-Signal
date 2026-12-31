@@ -1,6 +1,51 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "items": [
+    {
+      "date": "2026-12-31",
+      "id": "FS-20261231",
+      "domain": "AGRICULTURE + WATER",
+      "family": "energy",
+      "world": {
+        "version": 1,
+        "cycle": "2026-12-31",
+        "biome": "ORBITAL FRONTIER",
+        "anomaly": "Resource loop instability",
+        "modifier": {
+          "parameter": "pressure",
+          "delta": 5,
+          "label": "Resource loop instability",
+          "description": "A volatile cycle raises the default pressure setting."
+        }
+      },
+      "title": "Find the tipping point in root systems",
+      "hook": "Many systems change gradually until one threshold causes a disproportionate shift. This prompt asks where that threshold might be.",
+      "experiment": "Treat stored water as a bounded resource reservoir. Vary replenishment rate and demand volatility; measure the share of time demand is fully served and the reserve left over.",
+      "variables": [
+        "storage capacity",
+        "replenishment rate",
+        "demand volatility"
+      ],
+      "question": "How reliably can a distributed water reserve meet changing irrigation demand?",
+      "caveat": "Illustrative resource-balance model; it does not model soil, crop physiology or field irrigation.",
+      "lenses": [
+        {
+          "role": "Systems mapper",
+          "task": "Map the system boundary, key components, feedback loops and possible bottlenecks."
+        },
+        {
+          "role": "Skeptic",
+          "task": "State one observation that would weaken this hypothesis. Identify a competing explanation."
+        },
+        {
+          "role": "Experimentalist",
+          "task": "Choose a control condition, change one variable, and define a measurable outcome before running the test."
+        }
+      ],
+      "generated_by": "FUTURE//SIGNAL deterministic rules engine",
+      "model": "rules-v4",
+      "status": "hypothesis-prompt"
+    },
     {
       "date": "2026-12-30",
       "id": "FS-20261230",
