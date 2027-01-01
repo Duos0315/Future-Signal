@@ -7,6 +7,7 @@ import {validateResearchRecord} from "../scripts/lib/research-status.mjs";
 import {TECHNOLOGY_FIELDS,TECHNOLOGY_GRAPH_POSITIONS,validateTechnologyCatalog,validateTechnologyGraphPositions} from "../scripts/lib/technology-catalog.mjs";
 import {createAgentTask,validateAgentTask,validateAgentResult,TASK_SCHEMA,RESULT_SCHEMA} from "../scripts/lib/agent-exchange.mjs";
 import {DISCOVERY_FEEDS,parseDiscoveryFeed,decodeXml,fetchDiscoveryFeeds,mergeDiscoveryItems} from "../scripts/lib/discovery-feeds.mjs";
+import {readAndVerifyFeedResponse} from "../scripts/lib/source-verification.mjs";
 import {parseResearchSources,validateResearchBackup,mergeResearchRecords} from "../scripts/lib/research-notebook.mjs";
 import {ARCADE_ACHIEVEMENTS,evaluateAchievements,getAchievementStatus} from "../scripts/lib/mission-arcade.mjs";
 import {buildDiscoveryNetwork} from "../scripts/lib/discovery-network.mjs";
@@ -58,10 +59,10 @@ test("discovery feed parser rejects credential-bearing and non-default-port URLs
 
 test("discovery merge drops unsafe, credential-bearing and non-HTTPS historical URLs",()=>{
  const items=mergeDiscoveryItems([
-  {id:"safe",url:"https://arxiv.org/abs/1",title:"Safe"},
-  {id:"credentials",url:"https://user:secret@arxiv.org/abs/2",title:"Credentials"},
-  {id:"port",url:"https://arxiv.org:8443/abs/3",title:"Port"},
-  {id:"http",url:"http://arxiv.org/abs/4",title:"HTTP"}
+  {id:"safe",sourceId:"arxiv-frontier",url:"https://arxiv.org/abs/1",title:"Safe"},
+  {id:"credentials",sourceId:"arxiv-frontier",url:"https://user:secret@arxiv.org/abs/2",title:"Credentials"},
+  {id:"port",sourceId:"arxiv-frontier",url:"https://arxiv.org:8443/abs/3",title:"Port"},
+  {id:"http",sourceId:"arxiv-frontier",url:"http://arxiv.org/abs/4",title:"HTTP"}
  ],[],{limit:10});
  assert.deepEqual(items.map(item=>item.id),["safe"]);
 });
@@ -108,6 +109,37 @@ test("discovery collector keeps successful feeds when another source is unavaila
  assert.equal(snapshot.sources.filter(x=>x.status==="ok").length,1);
  assert.equal(snapshot.sources.find(x=>x.sourceId==="arxiv-frontier").itemCount,1);
  assert.equal(snapshot.sources.filter(x=>x.status==="unavailable").length,1);
+});
+test("discovery snapshots include byte-level SHA-256 provenance for each fetched feed",async()=>{
+ const source=DISCOVERY_FEEDS[0];
+ const xml='<feed><entry><title>Integrity fixture</title><link href="https://arxiv.org/abs/2601.01236"/><updated>2026-11-30T10:00:00Z</updated></entry></feed>';
+ const snapshot=await fetchDiscoveryFeeds({sources:[source],now:()=>"2026-11-30T11:00:00.000Z",fetchImpl:async()=>({ok:true,text:async()=>xml})});
+ const record=snapshot.sources[0].integrity;
+ assert.equal(record.status,"FETCHED_FROM_ALLOWLISTED_HTTPS_HOST");
+ assert.equal(record.scope,"retrieved_feed_payload");
+ assert.match(record.sha256,/^[a-f0-9]{64}$/);
+ assert.equal(record.publisherAuthenticated,false);
+ assert.equal(record.claimsValidated,false);
+ assert.equal(snapshot.items[0].sourceIntegrity.sha256,record.sha256);
+});
+test("feed transport verification rejects redirects to untrusted hosts and non-XML content",async()=>{
+ const source=DISCOVERY_FEEDS[0];
+ await assert.rejects(()=>readAndVerifyFeedResponse({ok:true,url:"https://evil.example/feed",headers:{get:()=> "application/atom+xml"},text:async()=>"x"},source),/allow-listed HTTPS host/);
+ await assert.rejects(()=>readAndVerifyFeedResponse({ok:true,url:source.url,headers:{get:()=> "text/html"},text:async()=>"x"},source),/XML content type/);
+});
+test("feed transport verification rejects oversized payloads and malformed UTF-8",async()=>{
+ const source=DISCOVERY_FEEDS[0];
+ await assert.rejects(()=>readAndVerifyFeedResponse({ok:true,text:async()=>"12345"},source,{maxBytes:4}),/byte limit/);
+ await assert.rejects(()=>readAndVerifyFeedResponse({ok:true,arrayBuffer:async()=>new Uint8Array([0xff,0xfe]).buffer},source),/UTF-8/);
+});
+test("feed transport verification records final allow-listed URL and exact content hash",async()=>{
+ const source=DISCOVERY_FEEDS[0];
+ const bytes=new TextEncoder().encode("abc");
+ const result=await readAndVerifyFeedResponse({ok:true,url:"https://arxiv.org/api/feed",redirected:true,headers:{get:name=>name==="content-type"?"application/atom+xml; charset=utf-8":null},arrayBuffer:async()=>bytes.buffer},source,{retrievedAt:"2027-01-01T00:00:00.000Z"});
+ assert.equal(result.integrity.finalUrl,"https://arxiv.org/api/feed");
+ assert.equal(result.integrity.redirected,true);
+ assert.equal(result.integrity.sha256,"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
+ assert.equal(result.integrity.retrievedAt,"2027-01-01T00:00:00.000Z");
 });
 test("discovery collector fails closed when every configured feed is unavailable",async()=>{
  await assert.rejects(()=>fetchDiscoveryFeeds({sources:DISCOVERY_FEEDS.slice(0,2),fetchImpl:async()=>({ok:false,status:503})}),/All discovery feeds were unavailable/);
@@ -157,6 +189,17 @@ test("CSV serializer neutralizes formula-like untrusted text without altering nu
  assert.ok(csv.includes('"\'@cmd"'));
 });
 
+test("shared research ledger has public issue intake, read-only listing and safe rendering entry points",async()=>{
+ const html=await readFile("index.html","utf8");
+ const module=await readFile("research-community.js","utf8");
+ for(const id of ["research-community","research-community-status","research-community-list","refresh-research-community"])assert.ok(html.includes('id="'+id+'"'),"missing "+id);
+ assert.ok(html.includes('src="research-community.js"'));
+ assert.ok(module.includes("textContent"));
+ assert.ok(module.includes("pull_request"));
+ assert.ok(module.includes("research-submission"));
+ assert.ok(module.includes("AbortSignal.timeout"));
+ assert.ok(!module.includes("innerHTML"));
+});
 test("research records keep observed, synthetic and unknown data classes separate",()=>{
  const base={schemaVersion:"1.0.0",recordId:"FS-REC-001",fieldId:"ai",createdAt:"2026-11-30T00:00:00.000Z",knowledgeState:"ESTABLISHED",evidenceStatus:"SOURCE_CHECKED",statement:"Example research record",sources:[{title:"Primary source",url:"https://example.org/data"}],provenance:{inputRecordIds:[],assumptions:[],isRealObservation:true,isSynthetic:false},limitations:["Illustrative test fixture."]};
  assert.equal(validateResearchRecord({...base,dataStatus:"OBSERVED"}),true);
@@ -173,26 +216,32 @@ test("derived and imputed research records require lineage and method",()=>{
  assert.equal(validateResearchRecord({...record,dataStatus:"IMPUTED",provenance:{...record.provenance,assumptions:["Missing at random assumption"]}}),true);
 });
 
-test("discovery parser supports RDF-style arXiv item URLs and upgrades trusted HTTP links",()=>{
+test("discovery parser rejects insecure HTTP RDF item URLs",()=>{
  const source=DISCOVERY_FEEDS.find(x=>x.id==="arxiv-frontier");
  const xml='<rdf:RDF><item rdf:about="http://arxiv.org/abs/2601.01011"><title>ArXiv RDF example</title><dc:date>2026-11-30T04:00:00Z</dc:date><description>Research abstract.</description></item></rdf:RDF>';
  const items=parseDiscoveryFeed(xml,source);
- assert.equal(items.length,1);
- assert.equal(items[0].url,"https://arxiv.org/abs/2601.01011");
- assert.equal(items[0].title,"ArXiv RDF example");
+ assert.equal(items.length,0);
 });
 
 test("Atom feed parser falls back to a trusted canonical entry ID when link is omitted",()=>{
  const source=DISCOVERY_FEEDS.find(x=>x.id==="arxiv-frontier");
- const xml='<feed><entry><id>http://arxiv.org/abs/2601.01012</id><title>Quantum entry ID fallback</title><published>2026-11-30T04:00:00Z</published><summary>Example.</summary></entry></feed>';
+ const xml='<feed><entry><id>http://arxiv.org/abs/2601.01012</id><title>Quantum entry ID fallback</title><published>2026-11-30T04:00:00Z</published><summary>Example.</summary></entry><entry><id>https://arxiv.org/abs/2601.01013</id><title>Secure entry ID</title><published>2026-11-30T04:00:00Z</published><summary>Example.</summary></entry></feed>';
  const items=parseDiscoveryFeed(xml,source);
  assert.equal(items.length,1);
- assert.equal(items[0].url,"https://arxiv.org/abs/2601.01012");
+ assert.equal(items[0].url,"https://arxiv.org/abs/2601.01013");
 });
 
+test("discovery history merge rejects unknown source identities and unapproved hosts",()=>{
+ const items=mergeDiscoveryItems([
+  {id:"trusted",sourceId:"arxiv-frontier",url:"https://arxiv.org/abs/10",title:"Trusted"},
+  {id:"unapproved-host",sourceId:"arxiv-frontier",url:"https://evil.example/paper",title:"Unapproved"},
+  {id:"unknown-source",sourceId:"made-up-source",url:"https://arxiv.org/abs/11",title:"Unknown source"}
+ ],[],{limit:10});
+ assert.deepEqual(items.map(item=>item.id),["trusted"]);
+});
 test("discovery merge deduplicates canonical URLs and prefers fresh source metadata",()=>{
- const fresh=[{id:"new:https://arxiv.org/abs/1",url:"https://arxiv.org/abs/1",title:"Updated title",publishedAt:"2026-11-30T00:00:00Z"}];
- const old=[{id:"old:https://arxiv.org/abs/1",url:"https://arxiv.org/abs/1",title:"Old title",publishedAt:"2026-11-29T00:00:00Z"},{id:"old:https://nasa.gov/a",url:"https://nasa.gov/a",title:"NASA item",publishedAt:"2026-11-28T00:00:00Z"}];
+ const fresh=[{id:"new:https://arxiv.org/abs/1",sourceId:"arxiv-frontier",url:"https://arxiv.org/abs/1",title:"Updated title",publishedAt:"2026-11-30T00:00:00Z"}];
+ const old=[{id:"old:https://arxiv.org/abs/1",sourceId:"arxiv-frontier",url:"https://arxiv.org/abs/1",title:"Old title",publishedAt:"2026-11-29T00:00:00Z"},{id:"old:https://nasa.gov/a",sourceId:"nasa",url:"https://www.nasa.gov/a",title:"NASA item",publishedAt:"2026-11-28T00:00:00Z"}];
  const merged=mergeDiscoveryItems(fresh,old,{limit:10});
  assert.equal(merged.length,2);
  assert.equal(merged.find(x=>x.url==="https://arxiv.org/abs/1").title,"Updated title");

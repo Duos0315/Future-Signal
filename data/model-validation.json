@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2027-01-01T00:00:00.000Z",
+  "overallStatus": "SCIENTIFIC_VALIDATION_NOT_ESTABLISHED",
+  "models": [
+    {
+      "id": "network-resilience",
+      "name": "Network resilience teaching model",
+      "version": "1.3.0",
+      "intendedUse": "Reproducible educational exploration of a ring-lattice network under independent node removal.",
+      "unsupportedUses": ["Real infrastructure risk assessment", "Operational network design", "Safety or resilience certification"],
+      "primaryMetric": { "name": "largest component share of original nodes", "unit": "percent", "range": [0, 100] },
+      "secondaryMetrics": [
+        { "name": "node survival rate", "unit": "percent", "range": [0, 100] },
+        { "name": "conditional connectivity", "unit": "percent", "range": [0, 100] },
+        { "name": "mean largest component", "unit": "nodes", "range": [0, 120] }
+      ],
+      "internalBenchmarkCases": [
+        { "id": "all-nodes-survive", "input": { "failureRate": 0 }, "expectedInvariant": "all nodes survive and the ring-lattice remains connected; primary metric is 100%" },
+        { "id": "all-nodes-fail", "input": { "failureRate": 100 }, "expectedInvariant": "zero survivors and zero largest component" },
+        { "id": "replay", "input": { "sameSeed": true }, "expectedInvariant": "identical model version, parameters and per-trial outputs" }
+      ],
+      "externalBenchmarkDataset": null,
+      "acceptanceThresholds": null,
+      "independentReview": { "status": "NOT_PERFORMED", "reviewer": null, "date": null, "evidenceUrl": null }
+    },
+    {
+      "id": "swarm-exploration",
+      "name": "Swarm exploration teaching model",
+      "version": "1.3.0",
+      "intendedUse": "Explore how agent count, exploration bias and obstacle density affect visited reachable grid area in a deterministic toy environment.",
+      "unsupportedUses": ["Real robot navigation", "Collision-safety certification", "Field deployment or path-planning claims"],
+      "primaryMetric": { "name": "explored reachable area", "unit": "percent of unblocked grid cells", "range": [0, 100] },
+      "secondaryMetrics": [
+        { "name": "agents", "unit": "agents", "range": [12, 120] },
+        { "name": "obstacle density", "unit": "percent", "range": [0, 80] }
+      ],
+      "internalBenchmarkCases": [
+        { "id": "fully-blocked-grid", "input": { "obstacleDensity": 100 }, "expectedInvariant": "zero free cells and zero explored-area score" },
+        { "id": "replay", "input": { "sameSeed": true }, "expectedInvariant": "identical model version, parameters and per-trial outputs" }
+      ],
+      "externalBenchmarkDataset": null,
+      "acceptanceThresholds": null,
+      "independentReview": { "status": "NOT_PERFORMED", "reviewer": null, "date": null, "evidenceUrl": null }
+    },
+    {
+      "id": "energy-resilience",
+      "name": "Energy and resource resilience teaching model",
+      "version": "1.3.0",
+      "intendedUse": "Explore normalized storage, generation and demand interactions over a bounded 120-step synthetic scenario.",
+      "unsupportedUses": ["Electrical grid planning", "Battery sizing", "Energy yield forecasting", "Electrical or infrastructure safety decisions"],
+      "primaryMetric": { "name": "steps where full demand is served", "unit": "percent of 120 model steps", "range": [0, 100] },
+      "secondaryMetrics": [
+        { "name": "mean stored reserve", "unit": "percent of model capacity", "range": [0, 100] },
+        { "name": "unmet demand", "unit": "normalized model units", "range": [0, null] }
+      ],
+      "internalBenchmarkCases": [
+        { "id": "replay", "input": { "sameSeed": true }, "expectedInvariant": "identical model version, parameters and per-trial outputs" },
+        { "id": "bounded-state", "input": { "all-supported-controls": true }, "expectedInvariant": "storage and reserve remain within capacity bounds; service score remains 0-100%" }
+      ],
+      "externalBenchmarkDataset": null,
+      "acceptanceThresholds": null,
+      "independentReview": { "status": "NOT_PERFORMED", "reviewer": null, "date": null, "evidenceUrl": null }
+    }
+  ],
+  "uncertaintyPolicy": {
+    "currentInterval": "Approximate normal 95% interval using 1.96 times the sample standard error.",
+    "interpretation": "Descriptive variability across deterministic seeded simulation trials only; not a confidence guarantee about a real-world process.",
+    "limitations": ["No empirical calibration", "No external validation dataset", "No independently established sampling model", "No validated causal interpretation"]
+  },
+  "releaseGate": "Do not describe any current teaching model as scientifically validated until model-specific external benchmark evidence and independent domain review are attached to this version."
+}

@@ -13,11 +13,11 @@ FUTURE//SIGNAL is a static digital research and learning ecosystem designed for 
 - **Mission Arcade:** daily scan, prototype and discovery missions, local XP progression, eleven permanent achievements, named system blueprints and stress tests.
 - **Simulation Lab:** three deterministic browser-side teaching models — network resilience, swarm exploration and bounded-resource/energy resilience. Runs use seeded trials and support baseline comparisons, one-factor sensitivity analysis, CSV export, JSON reproducibility records and shareable setup URLs.
 - **Agent Collaboration:** four deterministic specialist roles — NOVA / Scout, ATLAS / Systems Architect, ECHO / Skeptic and FORGE / Builder — with structured frontier maps, system maps, falsification plans and controlled-test blueprints. A completeness gate checks research-plan structure, never scientific validity. The current implementation is rule-based; optional AI-backed capabilities may be evaluated separately with explicit provenance, human oversight and safeguards.
-- **Daily Discoveries:** scheduled collection of source-linked RSS/Atom research leads from selected arXiv, NASA and NIST feeds. Feed items are unreviewed leads, not verified discoveries; preprints may not be peer reviewed.
+- **Daily Discoveries:** scheduled collection of source-linked RSS/Atom research leads from selected arXiv, NASA and NIST feeds. The collector checks the final HTTPS host against a source-specific allow-list, enforces XML content types and response-size limits, and stores a SHA-256 digest of the exact retrieved feed bytes. This proves the integrity of the captured feed payload for that retrieval, not publisher identity or the truth of an article; feed items remain unreviewed leads.
 - **Agent Export:** versioned JSON task and result schemas. Export a research task for an external agent, import a result for structural checks and human review. This is not a remote execution API or agent runtime.
 - **Research provenance contract:** separate knowledge states (established, known unknown, unmapped, potential unexplored, anomaly), data states (observed, derived, imputed, synthetic, hypothetical, unknown) and evidence review states.
 - **Public Data Explorer:** retrieve selected World Development Indicators through the official World Bank API v2 with source URL, retrieval time, observation coverage, missing values, descriptive trend statistics, an accessible annual chart, CSV and JSON export.
-- **Research Notebook:** create locally stored, provenance-aware records for observations, derived values, imputations, synthetic runs, hypothetical scenarios and unknowns. Export and restore validated research backups as JSON, with multiple source references per record.
+- **Research Notebook and Community Ledger:** create locally stored, provenance-aware records and export/restore validated JSON backups. Contributors can submit records to a public GitHub Issue ledger; the site displays recent submissions from that shared ledger. Local records do not silently upload, and public issues are not private storage or scientific approval.
 - **Archive and evidence trail:** daily signal history, saved signals, local discovery log, user-submitted evidence references, world-record backup/restore and GitHub Issue Forms for community proposals.
 
 ## The research loop
@@ -46,7 +46,7 @@ The three simulation families are simplified synthetic teaching models. They are
 - GitHub Actions for scheduled signal generation, source-feed refresh and regression tests.
 - FUTURE//SIGNAL has an extensible integration architecture: AI/LLM providers, public or commercial APIs, hosted services and local deterministic capabilities can be evaluated and integrated as the product evolves. Each integration must pass architecture, cost, privacy, security, reliability, licensing and human-oversight review. GitHub Pages remains a supported low-cost deployment profile, not a product-wide limitation.
 - Research simulations run locally in the visitor's browser.
-- Personal progression, saved signals and evidence entries are browser-local; there is no account, cloud sync or multiplayer state.
+- Personal progression, saved signals and notebook records remain browser-local unless a contributor explicitly submits a record to the public GitHub Issue ledger. The issue ledger is shared public intake, not automatic notebook sync, private cloud storage or multiplayer state.
 - External agent exchange is file-based JSON. No external agent is called automatically and imported results are not auto-published.
 - No credentials or private user data are required in the static client.
 
@@ -58,7 +58,7 @@ The World Bank explorer and public discovery collector require internet access a
 - **Refresh public discovery leads:** scheduled daily at 06:17 UTC, with manual workflow dispatch.
 - **Verify pull requests:** JavaScript syntax checks and Node.js regression tests run for pull requests targeting `main`; a Playwright end-to-end matrix also exercises the core journeys in Chromium, Firefox and WebKit.
 
-The discovery collector retains prior records when an individual feed is unavailable. If every configured feed fails, it exits without replacing the existing snapshot.
+The discovery collector retains prior records when an individual feed is unavailable. If every configured feed fails, it exits without replacing the existing snapshot. Each successful feed snapshot includes its retrieval URL, final allow-listed host, response content type, byte length, retrieval time and SHA-256 payload digest; this is transport/payload provenance, not publisher authentication.
 
 ## Run locally
 
@@ -89,17 +89,17 @@ npm run fetch:discoveries
 ## Project map
 
 - `index.html`, `styles.css` — responsive application interface (accessibility improvements and manual assistive-technology review are ongoing)
-- `app.js`, `universe.js`, `data-explorer.js`, `technology-universe.js`, `research-notebook.js` — signals, simulations, universe, trend explorer, technology atlas, research notebook, typed discovery graph and agent exchange
+- `app.js`, `universe.js`, `data-explorer.js`, `technology-universe.js`, `research-notebook.js`, `research-community.js` — signals, simulations, universe, trend explorer, technology atlas, local notebook and public shared research ledger
 - `scripts/lib/mission-arcade.mjs` — permanent achievement rules and XP rewards
 - `scripts/lib/technology-catalog.mjs` — technology field catalogue and conceptual graph
 - `scripts/lib/agent-council.mjs` — sequential specialist handoffs, structured deliverables and a non-validation plan completeness gate
 - `scripts/lib/agent-exchange.mjs` — task/result validation contracts
 - `scripts/lib/research-status.mjs`, `scripts/lib/research-notebook.mjs`, `scripts/lib/series-analysis.mjs` and `schemas/research-record.v1.schema.json` — research provenance, validated multi-source notebook backups, annual trend analysis and knowledge/data/evidence states
 - `scripts/lib/discovery-frontier.mjs`, `scripts/lib/learning-paths.mjs`, `learning-frontier.js` — frontier research records, human review gates, local backup/restore and structured learning content
-- `scripts/lib/discovery-feeds.mjs`, `scripts/fetch-discoveries.mjs` — public RSS/Atom ingestion
+- `scripts/lib/discovery-feeds.mjs`, `scripts/lib/source-verification.mjs`, `scripts/fetch-discoveries.mjs` — allow-listed RSS/Atom ingestion, bounded payload retrieval and SHA-256 feed integrity records
 - `scripts/lib/csv.mjs` — CSV-safe export serialization
 - `scripts/lib/worldbank.mjs` — World Bank Indicators API v2 adapter
-- `scripts/lib/network.mjs`, `scripts/lib/labs.mjs` — deterministic simulation engines
+- `scripts/lib/network.mjs`, `scripts/lib/labs.mjs`, `data/model-validation.json` — versioned deterministic teaching models and explicit model-validation evidence status
 - `data/daily.json`, `data/archive/index.json` — daily signal and rolling history
 - `data/discoveries.json` — source-linked, unreviewed discovery leads
 - `schemas/` — versioned external agent task/result JSON schemas
@@ -113,7 +113,7 @@ npm run fetch:discoveries
 - `docs/DISCOVERY_FEEDS.md` — source ingestion and review policy
 - `docs/AGENT_EXCHANGE.md` — external agent interchange contract
 - `docs/AGENT_COUNCIL.md` — specialist responsibilities, sequential handoffs and plan-completeness gate
-- `docs/RESEARCH_PROTOCOL.md`, `docs/NETWORK_MODEL.md` — evidence and model limitations
+- `docs/RESEARCH_PROTOCOL.md`, `docs/NETWORK_MODEL.md`, `docs/SCIENTIFIC_MODEL_VALIDATION.md`, `docs/RESEARCH_TRUST_AND_SHARED_RECORDS.md` — evidence, model-specific validation requirements, source integrity and public shared-record boundaries
 - `docs/MASTER_ROADMAP.md`, `docs/UNIVERSE_ARCHITECTURE.md` — product and system design
 - `docs/FEATURE_STATUS.md` — verified implementation matrix, known limitations and release acceptance gates
 
