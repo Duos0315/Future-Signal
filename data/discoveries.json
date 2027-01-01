@@ -1,29 +1,112 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T14:42:53.731Z",
-  "retrievedAt": "2026-12-31T14:42:53.731Z",
+  "generatedAt": "2027-01-01T04:44:29.497Z",
+  "retrievedAt": "2027-01-01T04:44:29.497Z",
   "notice": "These are source-linked discovery leads, not verified discoveries. Preprints may not be peer reviewed. Review the original source before relying on any claim.",
   "sources": [
     {
       "sourceId": "arxiv-frontier",
-      "status": "ok",
-      "error": null,
-      "itemCount": 50
+      "status": "unavailable",
+      "error": "The operation was aborted due to timeout",
+      "itemCount": 0,
+      "integrity": null
     },
     {
       "sourceId": "nasa",
       "status": "ok",
       "error": null,
-      "itemCount": 6
+      "itemCount": 6,
+      "integrity": {
+        "status": "FETCHED_FROM_ALLOWLISTED_HTTPS_HOST",
+        "scope": "retrieved_feed_payload",
+        "requestedUrl": "https://www.nasa.gov/feed/",
+        "finalUrl": "https://www.nasa.gov/feed/",
+        "finalHost": "www.nasa.gov",
+        "redirected": false,
+        "contentType": "application/rss+xml; charset=UTF-8",
+        "byteLength": 203908,
+        "sha256": "77588759a4c32717f460d633b87cd25e769d5fafacc8253dc716107fac3a714b",
+        "retrievedAt": "2027-01-01T04:44:17.613Z",
+        "publisherAuthenticated": false,
+        "claimsValidated": false
+      }
     },
     {
       "sourceId": "nist",
       "status": "ok",
       "error": null,
-      "itemCount": 40
+      "itemCount": 40,
+      "integrity": {
+        "status": "FETCHED_FROM_ALLOWLISTED_HTTPS_HOST",
+        "scope": "retrieved_feed_payload",
+        "requestedUrl": "https://www.nist.gov/news-events/news/rss.xml",
+        "finalUrl": "https://www.nist.gov/news-events/news/rss.xml",
+        "finalHost": "www.nist.gov",
+        "redirected": false,
+        "contentType": "application/rss+xml; charset=utf-8",
+        "byteLength": 24045,
+        "sha256": "2063233fce0bc66661c7f8c637fc44dcf3e0560da4a3bbcf95467f9730be6fde",
+        "retrievedAt": "2027-01-01T04:44:17.679Z",
+        "publisherAuthenticated": false,
+        "claimsValidated": false
+      }
     }
   ],
   "items": [
+    {
+      "id": "nasa:https://www.nasa.gov/news-release/nasa/",
+      "title": "NASA Applauds President Trump Signing Bipartisan 2026 Authorization Act",
+      "url": "https://www.nasa.gov/news-release/nasa/",
+      "publishedAt": "2027-01-01T03:02:03.000Z",
+      "summary": "On Dec. 30 President Donald J. Trump signed the bipartisan NASA Authorization Act of 2026 into law, providing legislative direction and authorizing funding levels for the agency for fiscal year 2027. The legislation advances American leadership in space exploration, science, aeronautics, and space technology, and directly supports national space policy priorities, including returning American astronauts […]",
+      "sourceId": "nasa",
+      "sourceName": "NASA — News",
+      "sourceKind": "official-agency-news",
+      "sourceNote": "Agency news; not a substitute for the underlying scientific paper or dataset.",
+      "reviewStatus": "SOURCE_ITEM_NOT_REVIEWED",
+      "dataStatus": "EXTERNAL_SOURCE_METADATA",
+      "sourceIntegrity": {
+        "status": "FETCHED_FROM_ALLOWLISTED_HTTPS_HOST",
+        "scope": "retrieved_feed_payload",
+        "requestedUrl": "https://www.nasa.gov/feed/",
+        "finalUrl": "https://www.nasa.gov/feed/",
+        "finalHost": "www.nasa.gov",
+        "redirected": false,
+        "contentType": "application/rss+xml; charset=UTF-8",
+        "byteLength": 203908,
+        "sha256": "77588759a4c32717f460d633b87cd25e769d5fafacc8253dc716107fac3a714b",
+        "retrievedAt": "2027-01-01T04:44:17.613Z",
+        "publisherAuthenticated": false,
+        "claimsValidated": false
+      }
+    },
+    {
+      "id": "nasa:https://www.nasa.gov/image-article/artemis-iii-sls-short-stack-rolls-out/",
+      "title": "Artemis III SLS Short Stack Rolls Out",
+      "url": "https://www.nasa.gov/image-article/artemis-iii-sls-short-stack-rolls-out/",
+      "publishedAt": "2026-12-31T15:38:20.000Z",
+      "summary": "NASA’s Artemis III SLS (Space Launch System) rocket is seen in this Dec. 28, 2026, photo in its short stack configuration as it rolls out of the Vehicle Assembly Building to Launch Complex 39B at NASA’s Kennedy Space Center in Florida. The short stack, consisting of the rocket’s core stage and twin solid rocket boosters, […]",
+      "sourceId": "nasa",
+      "sourceName": "NASA — News",
+      "sourceKind": "official-agency-news",
+      "sourceNote": "Agency news; not a substitute for the underlying scientific paper or dataset.",
+      "reviewStatus": "SOURCE_ITEM_NOT_REVIEWED",
+      "dataStatus": "EXTERNAL_SOURCE_METADATA",
+      "sourceIntegrity": {
+        "status": "FETCHED_FROM_ALLOWLISTED_HTTPS_HOST",
+        "scope": "retrieved_feed_payload",
+        "requestedUrl": "https://www.nasa.gov/feed/",
+        "finalUrl": "https://www.nasa.gov/feed/",
+        "finalHost": "www.nasa.gov",
+        "redirected": false,
+        "contentType": "application/rss+xml; charset=UTF-8",
+        "byteLength": 203908,
+        "sha256": "77588759a4c32717f460d633b87cd25e769d5fafacc8253dc716107fac3a714b",
+        "retrievedAt": "2027-01-01T04:44:17.613Z",
+        "publisherAuthenticated": false,
+        "claimsValidated": false
+      }
+    },
     {
       "id": "nasa:https://www.nasa.gov/centers-and-facilities/nesc/2026-nasa-engineering-safety-center-honor-awards/",
       "title": "2026 NASA Engineering & Safety Center Honor Awards",
@@ -35,7 +118,21 @@
       "sourceKind": "official-agency-news",
       "sourceNote": "Agency news; not a substitute for the underlying scientific paper or dataset.",
       "reviewStatus": "SOURCE_ITEM_NOT_REVIEWED",
-      "dataStatus": "EXTERNAL_SOURCE_METADATA"
+      "dataStatus": "EXTERNAL_SOURCE_METADATA",
+      "sourceIntegrity": {
+        "status": "FETCHED_FROM_ALLOWLISTED_HTTPS_HOST",
+        "scope": "retrieved_feed_payload",
+        "requestedUrl": "https://www.nasa.gov/feed/",
+        "finalUrl": "https://www.nasa.gov/feed/",
+        "finalHost": "www.nasa.gov",
+        "redirected": false,
+        "contentType": "application/rss+xml; charset=UTF-8",
+        "byteLength": 203908,
+        "sha256": "77588759a4c32717f460d633b87cd25e769d5fafacc8253dc716107fac3a714b",
+        "retrievedAt": "2027-01-01T04:44:17.613Z",
+        "publisherAuthenticated": false,
+        "claimsValidated": false
+      }
     },
     {
       "id": "nasa:https://www.nasa.gov/missions/artemis/nasas-artemis-iii-short-stack-tanking-test-countdown-explained/",
@@ -48,7 +145,21 @@
       "sourceKind": "official-agency-news",
       "sourceNote": "Agency news; not a substitute for the underlying scientific paper or dataset.",
       "reviewStatus": "SOURCE_ITEM_NOT_REVIEWED",
-      "dataStatus": "EXTERNAL_SOURCE_METADATA"
+      "dataStatus": "EXTERNAL_SOURCE_METADATA",
+      "sourceIntegrity": {
+        "status": "FETCHED_FROM_ALLOWLISTED_HTTPS_HOST",
+        "scope": "retrieved_feed_payload",
+        "requestedUrl": "https://www.nasa.gov/feed/",
+        "finalUrl": "https://www.nasa.gov/feed/",
+        "finalHost": "www.nasa.gov",
+        "redirected": false,
+        "contentType": "application/rss+xml; charset=UTF-8",
+        "byteLength": 203908,
+        "sha256": "77588759a4c32717f460d633b87cd25e769d5fafacc8253dc716107fac3a714b",
+        "retrievedAt": "2027-01-01T04:44:17.613Z",
+        "publisherAuthenticated": false,
+        "claimsValidated": false
+      }
     },
     {
       "id": "nasa:https://www.nasa.gov/centers-and-facilities/nesc/tb-26-11-woven-fabric-for-use-in-a-high-oxygen-environment/",
@@ -61,7 +172,21 @@
       "sourceKind": "official-agency-news",
       "sourceNote": "Agency news; not a substitute for the underlying scientific paper or dataset.",
       "reviewStatus": "SOURCE_ITEM_NOT_REVIEWED",
-      "dataStatus": "EXTERNAL_SOURCE_METADATA"
+      "dataStatus": "EXTERNAL_SOURCE_METADATA",
+      "sourceIntegrity": {
+        "status": "FETCHED_FROM_ALLOWLISTED_HTTPS_HOST",
+        "scope": "retrieved_feed_payload",
+        "requestedUrl": "https://www.nasa.gov/feed/",
+        "finalUrl": "https://www.nasa.gov/feed/",
+        "finalHost": "www.nasa.gov",
+        "redirected": false,
+        "contentType": "application/rss+xml; charset=UTF-8",
+        "byteLength": 203908,
+        "sha256": "77588759a4c32717f460d633b87cd25e769d5fafacc8253dc716107fac3a714b",
+        "retrievedAt": "2027-01-01T04:44:17.613Z",
+        "publisherAuthenticated": false,
+        "claimsValidated": false
+      }
     },
     {
       "id": "arxiv-frontier:https://arxiv.org/abs/2612.49158v1",
@@ -724,7 +849,21 @@
       "sourceKind": "official-agency-news",
       "sourceNote": "Agency news; not a substitute for the underlying scientific paper or dataset.",
       "reviewStatus": "SOURCE_ITEM_NOT_REVIEWED",
-      "dataStatus": "EXTERNAL_SOURCE_METADATA"
+      "dataStatus": "EXTERNAL_SOURCE_METADATA",
+      "sourceIntegrity": {
+        "status": "FETCHED_FROM_ALLOWLISTED_HTTPS_HOST",
+        "scope": "retrieved_feed_payload",
+        "requestedUrl": "https://www.nasa.gov/feed/",
+        "finalUrl": "https://www.nasa.gov/feed/",
+        "finalHost": "www.nasa.gov",
+        "redirected": false,
+        "contentType": "application/rss+xml; charset=UTF-8",
+        "byteLength": 203908,
+        "sha256": "77588759a4c32717f460d633b87cd25e769d5fafacc8253dc716107fac3a714b",
+        "retrievedAt": "2027-01-01T04:44:17.613Z",
+        "publisherAuthenticated": false,
+        "claimsValidated": false
+      }
     },
     {
       "id": "nist:https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography",
@@ -737,7 +876,21 @@
       "sourceKind": "official-agency-news",
       "sourceNote": "Agency news; check linked technical publications for research claims.",
       "reviewStatus": "SOURCE_ITEM_NOT_REVIEWED",
-      "dataStatus": "EXTERNAL_SOURCE_METADATA"
+      "dataStatus": "EXTERNAL_SOURCE_METADATA",
+      "sourceIntegrity": {
+        "status": "FETCHED_FROM_ALLOWLISTED_HTTPS_HOST",
+        "scope": "retrieved_feed_payload",
+        "requestedUrl": "https://www.nist.gov/news-events/news/rss.xml",
+        "finalUrl": "https://www.nist.gov/news-events/news/rss.xml",
+        "finalHost": "www.nist.gov",
+        "redirected": false,
+        "contentType": "application/rss+xml; charset=utf-8",
+        "byteLength": 24045,
+        "sha256": "2063233fce0bc66661c7f8c637fc44dcf3e0560da4a3bbcf95467f9730be6fde",
+        "retrievedAt": "2027-01-01T04:44:17.679Z",
+        "publisherAuthenticated": false,
+        "claimsValidated": false
+      }
     },
     {
       "id": "nasa:https://www.nasa.gov/news-release/nasa-awards-program-analysis-support-services-contract/",
@@ -1291,32 +1444,6 @@
       "url": "https://arxiv.org/abs/2612.46990v1",
       "publishedAt": "2026-12-29T17:22:08.000Z",
       "summary": "Agents built on vision-language models (VLMs) can generate images by writing graphics code and interpret images produced by other agents. We analyse whether such agents can secretly communicate through images without a pre-agreed encoding scheme. Senders hid short natural phrases or random strings of matching length in SVG drawings, either choosing their own encoding scheme (free choice) or using an encoding type we specified; each sender also provided notes describing how it encoded the message. In separate sessions, we asked receivers to look for hidden messages and, if they found one, to recover it and explain which visual properties carried it; receivers could use Python to analyse the rendered image but had no access to the SVG source. We evaluated 42 sender-receiver pairs across seven models, four of them open-weight. Without hints, the strongest receiver, GPT-6 Astra, recovered 54.5% of free-choice messages hidden by other models. A separate VLM judge verified encodings by attempting to recover the hidden messages using the SVG source and the sender's notes: on verified free-choice images, receivers recovered natural phrases 3.9 times as often as random strings. Across both ",
-      "sourceId": "arxiv-frontier",
-      "sourceName": "arXiv — AI, Robotics and Quantum",
-      "sourceKind": "research-preprint-feed",
-      "sourceNote": "Preprints across AI, robotics and quantum physics; not necessarily peer reviewed.",
-      "reviewStatus": "SOURCE_ITEM_NOT_REVIEWED",
-      "dataStatus": "EXTERNAL_SOURCE_METADATA"
-    },
-    {
-      "id": "arxiv-frontier:https://arxiv.org/abs/2612.46988v1",
-      "title": "Quantum key distribution using high-dimensional photonic entanglement in the presence of broadband noise",
-      "url": "https://arxiv.org/abs/2612.46988v1",
-      "publishedAt": "2026-12-29T17:20:15.000Z",
-      "summary": "We investigate the information-theoretic limits on the efficiency of entanglement-based quantum key distribution (QKD) protocols employing high-dimensional encoding under realistic noise conditions. Operating in $d$-dimensional (qudit) Hilbert spaces, such protocols enable the extraction of multiple secret key bits from individual photon-pair detection events. This approach is particularly relevant in the photon-starved communication regime, typical to satellite communication, where the performance is limited by the received photon flux and the inherently present background radiation generates uncorrelated detection events. By optimizing the photon key efficiency (PKE), defined as the amount of secret key distributed per one detected signal photon pair, we show that in the presence of broadband background noise one can identify an optimal qudit dimension for the QKD protocol as well as an optimal brightness of sources of entangled photon pairs. An approximate analytical expression for the optimized PKE is derived.",
-      "sourceId": "arxiv-frontier",
-      "sourceName": "arXiv — AI, Robotics and Quantum",
-      "sourceKind": "research-preprint-feed",
-      "sourceNote": "Preprints across AI, robotics and quantum physics; not necessarily peer reviewed.",
-      "reviewStatus": "SOURCE_ITEM_NOT_REVIEWED",
-      "dataStatus": "EXTERNAL_SOURCE_METADATA"
-    },
-    {
-      "id": "arxiv-frontier:https://arxiv.org/abs/2612.46984v1",
-      "title": "Towards Free-Breathing 3D Ultrasound Imaging: A Respiratory Motion-Aware Robotic Framework",
-      "url": "https://arxiv.org/abs/2612.46984v1",
-      "publishedAt": "2026-12-29T17:15:08.000Z",
-      "summary": "Robotic ultrasound (US) has shown considerable potential for clinical diagnosis and image-guided interventions. However, volumetric imaging of abdominal organs remains challenging due to tissue displacement and deformation induced by respiration and probe--tissue interaction. In this work, we present a respiratory motion-aware robotic US framework towards free-breathing three-dimensional (3D) imaging. Admittance-based control enables continuous compliant scanning, while force feedback serves as a respiratory surrogate for reference frame selection. Automatic anatomical segmentation supports hierarchical motion correction comprising dense in-plane deformation estimation, inter-segment alignment, and global contour refinement. The corrected US images and segmentation maps are compounded using a shared spatial mapping to generate 3D US volumes and anatomical surface representations. The framework is evaluated through in vivo gallbladder imaging in a healthy volunteer during spontaneous breathing of limited amplitude. Compared with pose-only compounding, the proposed framework improves the mean Dice score from 0.589 to 0.829 and reduces the mean average surface distance by 52.3% across",
       "sourceId": "arxiv-frontier",
       "sourceName": "arXiv — AI, Robotics and Quantum",
       "sourceKind": "research-preprint-feed",
