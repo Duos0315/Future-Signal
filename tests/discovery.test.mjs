@@ -240,8 +240,8 @@ test("discovery history merge rejects unknown source identities and unapproved h
  assert.deepEqual(items.map(item=>item.id),["trusted"]);
 });
 test("discovery merge deduplicates canonical URLs and prefers fresh source metadata",()=>{
- const fresh=[{id:"new:https://arxiv.org/abs/1",url:"https://arxiv.org/abs/1",title:"Updated title",publishedAt:"2026-11-30T00:00:00Z"}];
- const old=[{id:"old:https://arxiv.org/abs/1",url:"https://arxiv.org/abs/1",title:"Old title",publishedAt:"2026-11-29T00:00:00Z"},{id:"old:https://nasa.gov/a",url:"https://nasa.gov/a",title:"NASA item",publishedAt:"2026-11-28T00:00:00Z"}];
+ const fresh=[{id:"new:https://arxiv.org/abs/1",sourceId:"arxiv-frontier",url:"https://arxiv.org/abs/1",title:"Updated title",publishedAt:"2026-11-30T00:00:00Z"}];
+ const old=[{id:"old:https://arxiv.org/abs/1",sourceId:"arxiv-frontier",url:"https://arxiv.org/abs/1",title:"Old title",publishedAt:"2026-11-29T00:00:00Z"},{id:"old:https://nasa.gov/a",sourceId:"nasa",url:"https://www.nasa.gov/a",title:"NASA item",publishedAt:"2026-11-28T00:00:00Z"}];
  const merged=mergeDiscoveryItems(fresh,old,{limit:10});
  assert.equal(merged.length,2);
  assert.equal(merged.find(x=>x.url==="https://arxiv.org/abs/1").title,"Updated title");
