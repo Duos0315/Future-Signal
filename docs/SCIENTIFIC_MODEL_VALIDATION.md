@@ -2,7 +2,7 @@
 
 **Review date:** 2027-01-01  
 **Overall result:** `SCIENTIFIC_VALIDATION_NOT_ESTABLISHED`  
-**Scope:** the three deterministic teaching models currently implemented in `scripts/lib/labs.mjs` version `1.2.0`.
+**Scope:** the three deterministic teaching models currently implemented in `scripts/lib/labs.mjs` version `1.3.0`.
 
 This dossier establishes reproducible internal software checks and makes the scientific limits explicit. It does not claim that any model is empirically accurate, calibrated, predictive or suitable for real-world decisions.
 
