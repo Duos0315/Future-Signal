@@ -6,7 +6,7 @@
     {
       "id": "network-resilience",
       "name": "Network resilience teaching model",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "intendedUse": "Reproducible educational exploration of a ring-lattice network under independent node removal.",
       "unsupportedUses": ["Real infrastructure risk assessment", "Operational network design", "Safety or resilience certification"],
       "primaryMetric": { "name": "largest component share of original nodes", "unit": "percent", "range": [0, 100] },
@@ -27,7 +27,7 @@
     {
       "id": "swarm-exploration",
       "name": "Swarm exploration teaching model",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "intendedUse": "Explore how agent count, exploration bias and obstacle density affect visited reachable grid area in a deterministic toy environment.",
       "unsupportedUses": ["Real robot navigation", "Collision-safety certification", "Field deployment or path-planning claims"],
       "primaryMetric": { "name": "explored reachable area", "unit": "percent of unblocked grid cells", "range": [0, 100] },
@@ -46,7 +46,7 @@
     {
       "id": "energy-resilience",
       "name": "Energy and resource resilience teaching model",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "intendedUse": "Explore normalized storage, generation and demand interactions over a bounded 120-step synthetic scenario.",
       "unsupportedUses": ["Electrical grid planning", "Battery sizing", "Energy yield forecasting", "Electrical or infrastructure safety decisions"],
       "primaryMetric": { "name": "steps where full demand is served", "unit": "percent of 120 model steps", "range": [0, 100] },
