@@ -189,6 +189,17 @@ test("CSV serializer neutralizes formula-like untrusted text without altering nu
  assert.ok(csv.includes('"\'@cmd"'));
 });
 
+test("shared research ledger has public issue intake, read-only listing and safe rendering entry points",async()=>{
+ const html=await readFile("index.html","utf8");
+ const module=await readFile("research-community.js","utf8");
+ for(const id of ["research-community","research-community-status","research-community-list","refresh-research-community"])assert.ok(html.includes('id="'+id+'"'),"missing "+id);
+ assert.ok(html.includes('src="research-community.js"'));
+ assert.ok(module.includes("textContent"));
+ assert.ok(module.includes("pull_request"));
+ assert.ok(module.includes("research-submission"));
+ assert.ok(module.includes("AbortSignal.timeout"));
+ assert.ok(!module.includes("innerHTML"));
+});
 test("research records keep observed, synthetic and unknown data classes separate",()=>{
  const base={schemaVersion:"1.0.0",recordId:"FS-REC-001",fieldId:"ai",createdAt:"2026-11-30T00:00:00.000Z",knowledgeState:"ESTABLISHED",evidenceStatus:"SOURCE_CHECKED",statement:"Example research record",sources:[{title:"Primary source",url:"https://example.org/data"}],provenance:{inputRecordIds:[],assumptions:[],isRealObservation:true,isSynthetic:false},limitations:["Illustrative test fixture."]};
  assert.equal(validateResearchRecord({...base,dataStatus:"OBSERVED"}),true);
