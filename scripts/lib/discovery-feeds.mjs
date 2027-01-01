@@ -26,7 +26,6 @@ export function parseDiscoveryFeed(xml,source,{limit=30}={}){
   const block=entry.content;
   const title=tagValue(block,"title"),rawLink=linkValue(block,entry.attributes),published=tagValue(block,"pubDate")||tagValue(block,"published")||tagValue(block,"updated")||tagValue(block,"dc:date"),summary=tagValue(block,"description")||tagValue(block,"summary")||tagValue(block,"content");
   let url;try{url=new URL(rawLink);}catch{continue;}
-  if(url.protocol==="http:"&&source.hosts.includes(url.hostname))url.protocol="https:";
   if(url.protocol!=="https:"||url.username||url.password||url.port||!source.hosts.includes(url.hostname)||!title)continue;
   const publishedAt=published&&!Number.isNaN(Date.parse(published))?new Date(published).toISOString():null;
   const id=source.id+":"+url.href;
