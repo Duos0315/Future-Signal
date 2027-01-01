@@ -7,6 +7,7 @@ import {validateResearchRecord} from "../scripts/lib/research-status.mjs";
 import {TECHNOLOGY_FIELDS,TECHNOLOGY_GRAPH_POSITIONS,validateTechnologyCatalog,validateTechnologyGraphPositions} from "../scripts/lib/technology-catalog.mjs";
 import {createAgentTask,validateAgentTask,validateAgentResult,TASK_SCHEMA,RESULT_SCHEMA} from "../scripts/lib/agent-exchange.mjs";
 import {DISCOVERY_FEEDS,parseDiscoveryFeed,decodeXml,fetchDiscoveryFeeds,mergeDiscoveryItems} from "../scripts/lib/discovery-feeds.mjs";
+import {readAndVerifyFeedResponse} from "../scripts/lib/source-verification.mjs";
 import {parseResearchSources,validateResearchBackup,mergeResearchRecords} from "../scripts/lib/research-notebook.mjs";
 import {ARCADE_ACHIEVEMENTS,evaluateAchievements,getAchievementStatus} from "../scripts/lib/mission-arcade.mjs";
 import {buildDiscoveryNetwork} from "../scripts/lib/discovery-network.mjs";
@@ -108,6 +109,37 @@ test("discovery collector keeps successful feeds when another source is unavaila
  assert.equal(snapshot.sources.filter(x=>x.status==="ok").length,1);
  assert.equal(snapshot.sources.find(x=>x.sourceId==="arxiv-frontier").itemCount,1);
  assert.equal(snapshot.sources.filter(x=>x.status==="unavailable").length,1);
+});
+test("discovery snapshots include byte-level SHA-256 provenance for each fetched feed",async()=>{
+ const source=DISCOVERY_FEEDS[0];
+ const xml='<feed><entry><title>Integrity fixture</title><link href="https://arxiv.org/abs/2601.01236"/><updated>2026-11-30T10:00:00Z</updated></entry></feed>';
+ const snapshot=await fetchDiscoveryFeeds({sources:[source],now:()=>"2026-11-30T11:00:00.000Z",fetchImpl:async()=>({ok:true,text:async()=>xml})});
+ const record=snapshot.sources[0].integrity;
+ assert.equal(record.status,"FETCHED_FROM_ALLOWLISTED_HTTPS_HOST");
+ assert.equal(record.scope,"retrieved_feed_payload");
+ assert.match(record.sha256,/^[a-f0-9]{64}$/);
+ assert.equal(record.publisherAuthenticated,false);
+ assert.equal(record.claimsValidated,false);
+ assert.equal(snapshot.items[0].sourceIntegrity.sha256,record.sha256);
+});
+test("feed transport verification rejects redirects to untrusted hosts and non-XML content",async()=>{
+ const source=DISCOVERY_FEEDS[0];
+ await assert.rejects(()=>readAndVerifyFeedResponse({ok:true,url:"https://evil.example/feed",headers:{get:()=> "application/atom+xml"},text:async()=>"x"},source),/allow-listed HTTPS host/);
+ await assert.rejects(()=>readAndVerifyFeedResponse({ok:true,url:source.url,headers:{get:()=> "text/html"},text:async()=>"x"},source),/XML content type/);
+});
+test("feed transport verification rejects oversized payloads and malformed UTF-8",async()=>{
+ const source=DISCOVERY_FEEDS[0];
+ await assert.rejects(()=>readAndVerifyFeedResponse({ok:true,text:async()=>"12345"},source,{maxBytes:4}),/byte limit/);
+ await assert.rejects(()=>readAndVerifyFeedResponse({ok:true,arrayBuffer:async()=>new Uint8Array([0xff,0xfe]).buffer},source),/UTF-8/);
+});
+test("feed transport verification records final allow-listed URL and exact content hash",async()=>{
+ const source=DISCOVERY_FEEDS[0];
+ const bytes=new TextEncoder().encode("abc");
+ const result=await readAndVerifyFeedResponse({ok:true,url:"https://arxiv.org/api/feed",redirected:true,headers:{get:name=>name==="content-type"?"application/atom+xml; charset=utf-8":null},arrayBuffer:async()=>bytes.buffer},source,{retrievedAt:"2027-01-01T00:00:00.000Z"});
+ assert.equal(result.integrity.finalUrl,"https://arxiv.org/api/feed");
+ assert.equal(result.integrity.redirected,true);
+ assert.equal(result.integrity.sha256,"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
+ assert.equal(result.integrity.retrievedAt,"2027-01-01T00:00:00.000Z");
 });
 test("discovery collector fails closed when every configured feed is unavailable",async()=>{
  await assert.rejects(()=>fetchDiscoveryFeeds({sources:DISCOVERY_FEEDS.slice(0,2),fetchImpl:async()=>({ok:false,status:503})}),/All discovery feeds were unavailable/);
