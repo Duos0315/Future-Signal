@@ -1,7 +1,7 @@
 # FUTURE//SIGNAL — Verified Feature Status
 
 **Last reviewed:** 2027-01-01  
-**Review scope:** `main` includes PR #27 (Learning Universe and Discovery Frontier), PR #43 (repository-wide source/JSON verification), and PR #44 (canonical specialist-report validation shared by achievements and World Cycle health). PR #45 (World Bank observation identity and numeric integrity checks) is merged. PR #46 (research trust gates and public shared submission intake) is merged. PR #46 (research trust gates and public shared submission intake) and PR #47 (source-feed integrity verification, public ledger display and model benchmark hardening) are merged. This document does not certify scientific validity.
+**Review scope:** `main` includes PR #27 (Learning Universe and Discovery Frontier), PR #43 (repository-wide source/JSON verification), PR #44 (canonical specialist-report validation), PR #45 (World Bank observation integrity), PR #46 (research trust gates and public shared submission intake), and PR #47 (source-feed payload integrity, public ledger display and model benchmark hardening). All are merged. This document does not certify scientific validity.
 
 ## Core product feature matrix
 
