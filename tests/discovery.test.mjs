@@ -59,10 +59,10 @@ test("discovery feed parser rejects credential-bearing and non-default-port URLs
 
 test("discovery merge drops unsafe, credential-bearing and non-HTTPS historical URLs",()=>{
  const items=mergeDiscoveryItems([
-  {id:"safe",url:"https://arxiv.org/abs/1",title:"Safe"},
-  {id:"credentials",url:"https://user:secret@arxiv.org/abs/2",title:"Credentials"},
-  {id:"port",url:"https://arxiv.org:8443/abs/3",title:"Port"},
-  {id:"http",url:"http://arxiv.org/abs/4",title:"HTTP"}
+  {id:"safe",sourceId:"arxiv-frontier",url:"https://arxiv.org/abs/1",title:"Safe"},
+  {id:"credentials",sourceId:"arxiv-frontier",url:"https://user:secret@arxiv.org/abs/2",title:"Credentials"},
+  {id:"port",sourceId:"arxiv-frontier",url:"https://arxiv.org:8443/abs/3",title:"Port"},
+  {id:"http",sourceId:"arxiv-frontier",url:"http://arxiv.org/abs/4",title:"HTTP"}
  ],[],{limit:10});
  assert.deepEqual(items.map(item=>item.id),["safe"]);
 });
@@ -231,6 +231,14 @@ test("Atom feed parser falls back to a trusted canonical entry ID when link is o
  assert.equal(items[0].url,"https://arxiv.org/abs/2601.01013");
 });
 
+test("discovery history merge rejects unknown source identities and unapproved hosts",()=>{
+ const items=mergeDiscoveryItems([
+  {id:"trusted",sourceId:"arxiv-frontier",url:"https://arxiv.org/abs/10",title:"Trusted"},
+  {id:"unapproved-host",sourceId:"arxiv-frontier",url:"https://evil.example/paper",title:"Unapproved"},
+  {id:"unknown-source",sourceId:"made-up-source",url:"https://arxiv.org/abs/11",title:"Unknown source"}
+ ],[],{limit:10});
+ assert.deepEqual(items.map(item=>item.id),["trusted"]);
+});
 test("discovery merge deduplicates canonical URLs and prefers fresh source metadata",()=>{
  const fresh=[{id:"new:https://arxiv.org/abs/1",url:"https://arxiv.org/abs/1",title:"Updated title",publishedAt:"2026-11-30T00:00:00Z"}];
  const old=[{id:"old:https://arxiv.org/abs/1",url:"https://arxiv.org/abs/1",title:"Old title",publishedAt:"2026-11-29T00:00:00Z"},{id:"old:https://nasa.gov/a",url:"https://nasa.gov/a",title:"NASA item",publishedAt:"2026-11-28T00:00:00Z"}];
