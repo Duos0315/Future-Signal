@@ -61,7 +61,7 @@ async function auditAccessibility(label) {
 }
 
 try {
-  await page.route("https://api.github.com/repos/Duos0315/Future-Signal/issues?*", route => route.fulfill({
+  await page.route(/^https:\/\/api\.github\.com\/repos\/Duos0315\/Future-Signal\/issues\?/, route => route.fulfill({
     status: 200,
     contentType: "application/json",
     body: JSON.stringify([{
