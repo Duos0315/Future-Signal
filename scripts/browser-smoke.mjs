@@ -61,7 +61,22 @@ async function auditAccessibility(label) {
 }
 
 try {
+  await page.route("https://api.github.com/repos/Duos0315/Future-Signal/issues?*", route => route.fulfill({
+    status: 200,
+    contentType: "application/json",
+    body: JSON.stringify([{
+      number: 123, title: "<script>not executable</script> Shared research fixture",
+      body: "A public test submission. <img src=x onerror=alert(1)>",
+      state: "open", updated_at: "2026-12-31T00:00:00Z",
+      labels: [{ name: "research-submission" }, { name: "needs-review" }]
+    }])
+  }));
   await page.goto("http://127.0.0.1:" + address.port + "/", { waitUntil: "domcontentloaded" });
+  await page.locator("#research-community-list .research-community-card").waitFor();
+  assert.equal(await page.locator("#research-community-list .research-community-card").count(), 1, "shared GitHub research submissions should render");
+  assert.ok((await page.locator("#research-community-list").innerText()).includes("Shared research fixture"));
+  assert.equal(await page.locator("#research-community-list img").count(), 0, "untrusted issue text must never become executable markup");
+  assert.ok((await page.locator("#research-community-status").innerText()).includes("Shared public ledger"));
   if (browserName === "chromium") await page.addScriptTag({ path: resolve(root, "node_modules/axe-core/axe.min.js") });
   await page.locator("#technology-network .technology-node").first().waitFor();
   await page.waitForFunction(() => {
