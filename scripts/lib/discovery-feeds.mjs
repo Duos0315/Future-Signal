@@ -1,3 +1,4 @@
+import { readAndVerifyFeedResponse } from "./source-verification.mjs";
 const ENTITIES={"amp":"&","lt":"<","gt":">","quot":'"',"apos":"'","nbsp":" "};
 export const DISCOVERY_FEEDS=[
 {id:"arxiv-frontier",name:"arXiv — AI, Robotics and Quantum",kind:"research-preprint-feed",url:"https://export.arxiv.org/api/query?search_query=cat:cs.AI%20OR%20cat:cs.RO%20OR%20cat:quant-ph&start=0&max_results=50&sortBy=submittedDate&sortOrder=descending",hosts:["arxiv.org","export.arxiv.org"],note:"Preprints across AI, robotics and quantum physics; not necessarily peer reviewed."},
@@ -37,16 +38,18 @@ export async function fetchDiscoveryFeeds({sources=DISCOVERY_FEEDS,fetchImpl=glo
  if(typeof fetchImpl!=="function")throw new TypeError("A Fetch-compatible function is required");
  const results=await Promise.all(sources.map(async source=>{
   try{
-   const response=await fetchImpl(source.url,{headers:{Accept:"application/rss+xml, application/atom+xml, application/xml, text/xml"},signal:AbortSignal.timeout(timeoutMs)});
+   const response=await fetchImpl(source.url,{headers:{Accept:"application/rss+xml, application/atom+xml, application/xml, text/xml"},redirect:"follow",cache:"no-store",signal:AbortSignal.timeout(timeoutMs)});
    if(!response||!response.ok)throw new Error("HTTP "+(response?.status||"request failed"));
-   const items=parseDiscoveryFeed(await response.text(),source,{limit:50});
-   return {sourceId:source.id,status:"ok",items};
+   const retrievedAt=now();
+   const verified=await readAndVerifyFeedResponse(response,source,{retrievedAt});
+   const items=parseDiscoveryFeed(verified.text,source,{limit:50}).map(item=>({...item,sourceIntegrity:verified.integrity}));
+   return {sourceId:source.id,status:"ok",items,integrity:verified.integrity};
   }catch(error){return {sourceId:source.id,status:"unavailable",error:String(error?.message||error).slice(0,240),items:[]};}
  }));
  const successful=results.filter(x=>x.status==="ok");
  if(!successful.length)throw new Error("All discovery feeds were unavailable; existing published data was not changed");
  const retrievedAt=now(),items=successful.flatMap(x=>x.items);
- return {schemaVersion:1,generatedAt:retrievedAt,retrievedAt,notice:"These are source-linked discovery leads, not verified discoveries. Preprints may not be peer reviewed. Review the original source before relying on any claim.",sources:results.map(({sourceId,status,error,items})=>({sourceId,status,error:error||null,itemCount:items.length})),items:items.sort((a,b)=>(b.publishedAt||"").localeCompare(a.publishedAt||"")).slice(0,100)};
+ return {schemaVersion:1,generatedAt:retrievedAt,retrievedAt,notice:"These are source-linked discovery leads, not verified discoveries. Preprints may not be peer reviewed. Review the original source before relying on any claim.",sources:results.map(({sourceId,status,error,items,integrity})=>({sourceId,status,error:error||null,itemCount:items.length,integrity:integrity||null})),items:items.sort((a,b)=>(b.publishedAt||"").localeCompare(a.publishedAt||"")).slice(0,100)};
 }
 
 export function mergeDiscoveryItems(freshItems=[],previousItems=[],{limit=100}={}){
