@@ -216,21 +216,19 @@ test("derived and imputed research records require lineage and method",()=>{
  assert.equal(validateResearchRecord({...record,dataStatus:"IMPUTED",provenance:{...record.provenance,assumptions:["Missing at random assumption"]}}),true);
 });
 
-test("discovery parser supports RDF-style arXiv item URLs and upgrades trusted HTTP links",()=>{
+test("discovery parser rejects insecure HTTP RDF item URLs",()=>{
  const source=DISCOVERY_FEEDS.find(x=>x.id==="arxiv-frontier");
  const xml='<rdf:RDF><item rdf:about="http://arxiv.org/abs/2601.01011"><title>ArXiv RDF example</title><dc:date>2026-11-30T04:00:00Z</dc:date><description>Research abstract.</description></item></rdf:RDF>';
  const items=parseDiscoveryFeed(xml,source);
- assert.equal(items.length,1);
- assert.equal(items[0].url,"https://arxiv.org/abs/2601.01011");
- assert.equal(items[0].title,"ArXiv RDF example");
+ assert.equal(items.length,0);
 });
 
 test("Atom feed parser falls back to a trusted canonical entry ID when link is omitted",()=>{
  const source=DISCOVERY_FEEDS.find(x=>x.id==="arxiv-frontier");
- const xml='<feed><entry><id>http://arxiv.org/abs/2601.01012</id><title>Quantum entry ID fallback</title><published>2026-11-30T04:00:00Z</published><summary>Example.</summary></entry></feed>';
+ const xml='<feed><entry><id>http://arxiv.org/abs/2601.01012</id><title>Quantum entry ID fallback</title><published>2026-11-30T04:00:00Z</published><summary>Example.</summary></entry><entry><id>https://arxiv.org/abs/2601.01013</id><title>Secure entry ID</title><published>2026-11-30T04:00:00Z</published><summary>Example.</summary></entry></feed>';
  const items=parseDiscoveryFeed(xml,source);
  assert.equal(items.length,1);
- assert.equal(items[0].url,"https://arxiv.org/abs/2601.01012");
+ assert.equal(items[0].url,"https://arxiv.org/abs/2601.01013");
 });
 
 test("discovery merge deduplicates canonical URLs and prefers fresh source metadata",()=>{
