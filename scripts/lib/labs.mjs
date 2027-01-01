@@ -1,5 +1,5 @@
 import { createRng, hashSeed, runExperiment } from "./network.mjs";
-export const MODEL_VERSION="1.2.0";
+export const MODEL_VERSION="1.3.0";
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const mean=a=>a.reduce((s,v)=>s+v,0)/Math.max(1,a.length);
 const sampleStats=values=>{const average=mean(values),variance=values.length>1?values.reduce((sum,value)=>sum+(value-average)**2,0)/(values.length-1):0,standardDeviation=Math.sqrt(variance),standardError=standardDeviation/Math.sqrt(values.length),margin=1.96*standardError;return{sampleStandardDeviation:standardDeviation,standardError,approximate95PercentInterval:{lower:average-margin,upper:average+margin,method:"normal approximation; descriptive simulation uncertainty only"}};};
