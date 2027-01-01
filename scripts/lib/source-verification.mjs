@@ -1,5 +1,3 @@
-import { createHash } from "node:crypto";
-
 export const DEFAULT_MAX_FEED_BYTES = 2_000_000;
 const XML_TYPES = /^(?:application\/(?:atom\+xml|rss\+xml|xml|rdf\+xml)|text\/xml)(?:\s*;|$)/i;
 
@@ -86,7 +84,9 @@ export async function readAndVerifyFeedResponse(response, source, {
   let text;
   try { text = new TextDecoder("utf-8", { fatal: true }).decode(bytes); }
   catch { throw new Error("Feed response is not valid UTF-8."); }
-  const sha256 = createHash("sha256").update(bytes).digest("hex");
+  if (!globalThis.crypto?.subtle) throw new Error("Web Crypto SHA-256 is unavailable in this runtime.");
+  const digest = await globalThis.crypto.subtle.digest("SHA-256", bytes);
+  const sha256 = Array.from(new Uint8Array(digest), value => value.toString(16).padStart(2, "0")).join("");
 
   return {
     text,
