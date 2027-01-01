@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-31",
-  "id": "FS-20261231",
-  "domain": "AGRICULTURE + WATER",
-  "family": "energy",
+  "date": "2027-01-01",
+  "id": "FS-20270101",
+  "domain": "OCEANS + SENSORS",
+  "family": "swarm",
   "world": {
     "version": 1,
-    "cycle": "2026-12-31",
+    "cycle": "2027-01-01",
     "biome": "ORBITAL FRONTIER",
     "anomaly": "Resource loop instability",
     "modifier": {
@@ -15,16 +15,16 @@
       "description": "A volatile cycle raises the default pressure setting."
     }
   },
-  "title": "Find the tipping point in root systems",
-  "hook": "Many systems change gradually until one threshold causes a disproportionate shift. This prompt asks where that threshold might be.",
-  "experiment": "Treat stored water as a bounded resource reservoir. Vary replenishment rate and demand volatility; measure the share of time demand is fully served and the reserve left over.",
+  "title": "Can low-power sensors work with less control?",
+  "hook": "What changes when coordination is distributed instead of directed from one central point? Separate measurable behavior from the metaphor.",
+  "experiment": "Represent mobile sensors as agents exploring a synthetic ocean-observation grid. Vary agent count, local exploration bias and blocked regions; measure reachable area covered.",
   "variables": [
-    "storage capacity",
-    "replenishment rate",
-    "demand volatility"
+    "sensor count",
+    "local exploration bias",
+    "unobserved-region density"
   ],
-  "question": "How reliably can a distributed water reserve meet changing irrigation demand?",
-  "caveat": "Illustrative resource-balance model; it does not model soil, crop physiology or field irrigation.",
+  "question": "How can distributed sensors improve coverage when direct measurements are sparse?",
+  "caveat": "Synthetic coverage analogy only; it does not simulate ocean currents or reconstruct real measurements.",
   "lenses": [
     {
       "role": "Systems mapper",
