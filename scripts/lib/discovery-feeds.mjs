@@ -59,7 +59,9 @@ export function mergeDiscoveryItems(freshItems=[],previousItems=[],{limit=100}={
   if(!item||typeof item!=="object")continue;
   let key=item.url||item.id;
   if(typeof key!=="string"||!key)continue;
-  try{const url=new URL(key);if(url.protocol!=="https:"||url.username||url.password||url.port)continue;key=url.href;}catch{continue;}
+  const source=DISCOVERY_FEEDS.find(candidate=>candidate.id===item.sourceId);
+  if(!source)continue;
+  try{const url=new URL(key);if(url.protocol!=="https:"||url.username||url.password||url.port||!source.hosts.includes(url.hostname))continue;key=url.href;}catch{continue;}
   if(!merged.has(key))merged.set(key,item);
  }
  return [...merged.values()].sort((a,b)=>(b.publishedAt||"").localeCompare(a.publishedAt||"")).slice(0,limit);
